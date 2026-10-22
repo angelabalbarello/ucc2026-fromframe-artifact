@@ -28,17 +28,20 @@ artifact/
                                 arm, A5, A1+F, max_skip controls, A2T/A1C, sensitivity,
                                 latency alternatives, SAR traces, E2 check)
   experiments/k1_generator_correction/  paired re-run under v7 and v7.1
+  experiments/e11_camera_ready/final_round/  analyses added for the final camera-ready
+                                (guard clock under v7.1, gates, executed trace, latent peaks)
   tests/                        integrity, mechanism, metric, reproduction, time-base and
                                 generator-isolation tests
 figures/                        Fig. 2 script and PDF
 docs/                           protocol and amendment trail, PROVENANCE.md (paper item -> file),
-                                RESULTS_MATRIX.md, GENERATOR_SPECIFICATION_NOTE.md
+                                RESULTS_MATRIX.md, GENERATOR_SPECIFICATION_NOTE.md, ERRATA.md
 paper/                          manuscript as submitted for review (anonymized; not the
                                 camera-ready version, see paper/README.md)
 ```
 
 Post-acceptance analyses (E11, v7.1) reuse the frozen code and configurations
-and select nothing. The paper labels them as post hoc. See `docs/PROVENANCE.md`
+and select nothing. The paper calls the v7 run the "original scenario" and the
+v7.1 run the "borderline-peak sensitivity analysis" (tables: "orig." / "peak"). The paper labels them as post hoc. See `docs/PROVENANCE.md`
 for the source of every table and figure.
 
 ## Requirements
@@ -79,6 +82,8 @@ python -m experiments.e11_camera_ready.posthoc aosc
 python -m experiments.e11_camera_ready.posthoc sens
 python -m experiments.e11_camera_ready.egs_audit
 python -m experiments.k1_generator_correction.run_k1 holdout  # also: aosc, s3, sens, resp
+python -I experiments/e11_camera_ready/final_round/egs_audit_by_generator.py $PWD out.json v7_1 2
+                                                            # see final_round/README.md
 python -m experiments.e10_eaml.bench_runtime_cost           # hardware-dependent
 ```
 
@@ -95,6 +100,8 @@ python figures/make_fig_aosc.py artifact/experiments/e10_eaml/outputs/summary_ao
   anonymized review version. They are kept unchanged so that the frozen
   manifests remain valid.
 - Some code comments are in Portuguese.
+- Docstrings of some frozen files disagree with the executed behavior; see
+  `docs/ERRATA.md`.
 
 ## Citation
 

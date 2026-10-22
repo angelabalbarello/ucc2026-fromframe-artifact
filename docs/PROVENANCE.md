@@ -1,28 +1,38 @@
 # Provenance: paper item → artifact file
 
-Paths are relative to the repository root. Classes:
+Numbering follows the camera-ready version. Paths are relative to the
+repository root (`e10` = `artifact/experiments/e10_eaml`, `e11` =
+`artifact/experiments/e11_camera_ready`, `k1` =
+`artifact/experiments/k1_generator_correction`).
 
-- **frozen**: E10 result, reported as run;
-- **re-analysis**: post-acceptance re-analysis of the frozen code or outputs;
-- **definition**: the text or equation was corrected, and the number is unchanged.
+**Classes:**
+- **frozen**: E10 result as run;
+- **re-analysis**: post-acceptance analysis of frozen code or outputs;
+- **definition**: text or equation corrected, number unchanged.
+
+**Scenarios:** "original scenario" = generator `v7`; "borderline-peak
+sensitivity analysis" (label "peak") = generator `v7_1`. See
+`docs/GENERATOR_SPECIFICATION_NOTE.md`.
 
 | Paper item | Source | Class |
 |---|---|---|
-| Table III: recall, TTA_ef, FAR, alerts, redundant re-alerts | `artifact/experiments/e10_eaml/outputs/results_holdout.csv`, `summary_holdout.json` | frozen |
-| Table III: SAR (uniform 12-frame window) and Inf./tr. | `artifact/experiments/e11_camera_ready/outputs/cost_by_arm.csv` | re-analysis |
-| Table IV (onset regimes), Table V (gates) | `e10_eaml/outputs/summary_holdout.json`; G5 SAR row from `e11_camera_ready/outputs/summary_e11.json` | frozen + re-analysis |
-| Eq. (1), TTA_ef as executed | `artifact/experiments/e10_eaml/metrics.py` (`episode_outcomes`); alternatives in `e11_camera_ready/outputs/latency_alternatives.json` | definition |
-| Algorithm 1, Table II, invariant E2 | `artifact/edge_runtime/{mheg,ossl,eaml,event_guard,runtime}.py`; `e10_eaml/arms.py` (`run_a2`); `e11_camera_ready/outputs/e2_check.json`, `refresh_followup.json` | code |
-| Table VI: A4, S3 | `e10_eaml/outputs/strongaccept/strongaccept_result.json`; uniform-window SAR in `e11_camera_ready/outputs/s3_uniform_sar.json` and `summary_e11.json` | frozen + re-analysis |
-| Table VI: SAR accounting threshold (0.50/0.60/0.70) | `e11_camera_ready/outputs/raw_holdout.json` (per-alert reuse fractions; pooled shares), `summary_e11.json` (`sar12_*`, cluster means), `sar_trace_counters.json` (25 of 11,907 A2 alerts) | re-analysis |
-| Table VI: A5, A1+F, A1 with max_skip 4/2 | `e11_camera_ready/outputs/cost_by_arm.csv` | re-analysis |
-| Table VI: A2T / A1C (guard time base) | `e11_camera_ready/outputs/egs_audit.json`, `raw_egs_audit.json` | re-analysis |
-| Table VII (sensitivity, seeds 7001–7010; all 25 variants) | `e11_camera_ready/outputs/sensitivity.csv`, `raw_sens.json`, `table_sensitivity.tex` | re-analysis |
-| Table VIII (v7 → v7.1) | `artifact/experiments/k1_generator_correction/outputs/summary_k1.json`; `docs/GENERATOR_SPECIFICATION_NOTE.md` | re-analysis |
-| Table IX (microbenchmark) | `e10_eaml/outputs/bench_runtime_cost.json` | frozen (hardware-dependent) |
-| Fig. 2 (A-OSC) | `e10_eaml/outputs/summary_aosc.json`; drawn by `figures/make_fig_aosc.py` | frozen |
-| Persona parameter ranges | `artifact/sim/driver_personas.py` | code |
-| 31-attribute inventory (24 vary) | `e11_camera_ready/outputs/feature_inventory.csv` | re-analysis |
-| Amendment trail (v1, v2, v3) | `e10_eaml/outputs_v1_strict/`, `outputs_v2_superiority/`, `outputs/spec_e10.json`, `docs/PROTOCOLO_E10_EAML_confirmatorio.md` | frozen |
+| Table II (decision fields vs. audit fields), Algorithm 1, invariant E2 | `artifact/edge_runtime/{mheg,ossl,eaml,event_guard,runtime}.py`; `e10/arms.py` (`run_a2`); `e11/outputs/e2_check.json`, `refresh_followup.json`; `docs/ERRATA.md` | code |
+| Table III (executed trace) | `e11/final_round/outputs/trace_a2_3001_P02_t1_s9.csv`, `trace_guard_state.txt` | re-analysis |
+| Eq. (1) (TTA_ef as executed), delay over detected episodes | `e10/metrics.py` (`episode_outcomes`); `k1/outputs/summary_k1.json` (`delay_detected`); `e11/outputs/latency_alternatives.json` | definition |
+| Eq. (2) and SAR values (uniform 12-frame window) | `e11/outputs/cost_by_arm.csv`, `summary_e11.json`, `sar_trace_counters.json` | re-analysis |
+| Sec. IV-B (latent peak of L02 and other recipes) | `e11/final_round/outputs/latent_peaks_seed3001.json`; `k1/outputs/summary_k1.json` (`by_recipe`) | re-analysis |
+| Table IV (holdout, orig. and peak) | orig.: `e10/outputs/results_holdout.csv`, `summary_holdout.json` (SAR from E11); peak: `k1/outputs/summary_k1.json` (`holdout.means.v7_1`) | frozen + re-analysis |
+| Table V (gates, orig., peak and A3) | `e10/outputs/summary_holdout.json`; `k1/outputs/summary_k1.json` (`e10_contrasts_uniformSAR`); `e11/final_round/outputs/gates_by_generator.txt` | frozen + re-analysis |
+| Sec. V-B, V-C (A3, A-OSC in both scenarios) | `k1/outputs/summary_k1.json` (`holdout`, `aosc`) | re-analysis |
+| Table VI (A4, A5, A1+F, max_skip, SAR thresholds, re-optimized EGS) | `e11/outputs/cost_by_arm.csv`, `raw_holdout.json`, `summary_e11.json`; `e10/outputs/strongaccept/strongaccept_result.json`; `e11/outputs/s3_uniform_sar.json`; `k1/outputs/summary_k1.json` (`s3`) | frozen + re-analysis |
+| Table VII (guard clock, orig.) | `e11/outputs/egs_audit.json` | re-analysis |
+| Table VII (guard clock, peak) | `e11/final_round/outputs/egs_audit_v7_1.json` (control: `egs_audit_v7.json` = `e11/outputs/egs_audit.json`) | re-analysis |
+| Table VIII (sensitivity, seeds 7001–7010; all 25 variants) | `e11/outputs/sensitivity.csv`, `raw_sens.json`; peak sentence: `k1/outputs/summary_k1.json` (`sens`) | re-analysis |
+| Sec. V-G cost (requests, served, net executions) | `k1/outputs/summary_k1.json` (`force_per_trip`, `exec_per_trip`); `e11/outputs/refresh_followup.json` | re-analysis |
+| Table IX (microbenchmark) | `e10/outputs/bench_runtime_cost.json` | frozen (hardware-dependent) |
+| Fig. 2 (A-OSC) | `e10/outputs/summary_aosc.json`; `figures/make_fig_aosc.py` | frozen |
+| Persona ranges; 31-attribute inventory | `artifact/sim/driver_personas.py`; `e11/outputs/feature_inventory.csv` | code + re-analysis |
+| Amendment trail | `e10/outputs_v1_strict/`, `outputs_v2_superiority/`, `outputs/spec_e10.json`; `docs/PROTOCOLO_E10_EAML_confirmatorio.md` | frozen |
 
-Consolidated values and their classes are listed in `docs/RESULTS_MATRIX.md`.
+Consolidated values: `docs/RESULTS_MATRIX.md`. Known docstring divergences:
+`docs/ERRATA.md`.

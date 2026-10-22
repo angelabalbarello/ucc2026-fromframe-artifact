@@ -1,6 +1,8 @@
 # Generator specification sensitivity (v7 and v7.1)
 
-This note documents Sec. V-E ("Generator specification") and Table VIII of the paper.
+This note documents Sec. IV-B ("Borderline-recipe peak") and the "peak" rows and columns of Tables IV, V and VII of the camera-ready.
+
+**Terminology in the paper.** The paper does not use version numbers. "Original scenario" = v7. "Borderline-peak sensitivity analysis" (tables: "peak") = v7.1.
 
 ## The difference
 
@@ -36,8 +38,30 @@ generator without modifying any E10 or E11 file.
 `run_k1.py` re-runs the v7-frozen arms on the same seeds (holdout 3001–3020,
 A-OSC 5001–5010, S3 6001–6010, sensitivity 7001–7010), with no re-selection.
 The re-run under v7 reproduces the frozen E10 and E11 outputs with zero
-mismatches (`outputs/summary_k1.json`, fields `reproduction`). Table VIII of
-the paper is taken from `outputs/summary_k1.json`.
+mismatches (`outputs/summary_k1.json`, fields `reproduction`). The paper's "peak" results are taken from `outputs/summary_k1.json`
+and `experiments/e11_camera_ready/final_round/outputs/`.
 
 The MHEG threshold τΔ was calibrated on v7 development data and kept frozen.
 This is a sensitivity analysis, not an independent confirmation.
+
+## History of the discrepancy (kept here, not in the paper)
+
+- The `peak_then_drop` floor `max(0.75, target + 0.05)` is present in every
+  generator version found. Until the April v7, L02 had a high target (0.78, then
+  0.72), so the floor had no effect.
+- In the May revision (identical to the v7 used here apart from line endings
+  and one print string), L02 became "radio adjustment" with target 0.35 and the
+  comment "short event (15 frames)". In the same revision, L01 and L03 were
+  lowered to 0.38 and 0.40; they use `low_bump`, which realizes their targets.
+- Attention recipes (A01–A03) contain no event segment, so their targets
+  (0.18–0.22) are not realized either (latent ≈ 0.06).
+- The generator's design note expects alert-recipe detector outputs of about
+  0.30–0.55 and the ordering Normal < Attention < Alert < Critical. The frozen
+  E10 protocol describes borderline recipes as the main source of false alerts,
+  crossing θ_on.
+- File dates are file-system modification times; the generator has no
+  version-control history.
+
+The evidence points both ways. No contemporaneous record establishes whether
+the original behavior was intended. Latent peaks per recipe (holdout seed
+3001): `experiments/e11_camera_ready/final_round/outputs/latent_peaks_seed3001.json`.

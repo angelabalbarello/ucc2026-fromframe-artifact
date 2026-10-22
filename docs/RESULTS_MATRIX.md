@@ -12,11 +12,11 @@ Every number below is reproduced by the code in this repository. Classes:
 | Arm | Recall | TTAef (s) [H, Alt A] | TTAef, miss = 10 s [X] | Delay if detected [X] | FAR/trip | Alerts/trip | SAR₁₂ | Red./trip | Inferences/trip [X] |
 |---|---|---|---|---|---|---|---|---|---|
 | A0 | 1.000 | 1.49 | 1.49 | 1.49 | 1.250 | 3.486 | 0.034 | — | 368.0 |
-| A1 | 0.825 | 4.14 | 2.98 | 1.47 | 0.874 | 2.898 | 0.030 | 1.33 | 368.0 |
+| A1 | 0.824 | 4.14 | 2.98 | 1.47 | 0.874 | 2.898 | 0.030 | 1.33 | 368.0 |
 | **A2** | 0.846 | 4.21 | 3.18 | 1.94 | 0.335 | 2.481 | **0.002** [C-acc; E10: 0.000] | 1.16 | 368.3 |
 | A3 | 0.830 | 4.42 | 3.30 | 1.93 | 0.321 | 2.539 | 0.007 | 1.22 | 368.0 |
 | A4 [H, post-hoc] | 0.846 | 4.20 | 3.18 | 1.94 | 0.336 | 2.478 | 0.003 | 1.16 | 368.0 |
-| A5 = A2 with age + reuse only [X] | identical to A2 in every cluster | | | | | | | | |
+| A5 = A2 with minimal OSS (provenance + carried p; age derived from the window) [X] | identical to A2 in every cluster | | | | | | | | |
 | A1+F: EGS + reuse/age + refresh [X] | 0.837 | 3.96 | 2.87 | 1.47 | 0.883 | 2.893 | 0.021 | 1.36 | 368.2 |
 | A1, max_skip 2 [X] | 0.824 | 4.15 | — | — | 0.877 | 2.899 | 0.0001 | 1.34 | 553.1 |
 | A2T: A2 + wall-clock guard [X] | 0.982 | 1.95 | — | — | 0.528 | 3.310 | 0.0035 | 1.60 | 368.3 |
@@ -89,4 +89,30 @@ FAR and SAR gains hold in all 25 one-at-a-time variants. Admissibility fails for
 
 ## 8. Items not re-run
 
-The runtime microbenchmark (Table VII) was not re-run: it is hardware-dependent, so the published values are kept and marked as such.
+The runtime microbenchmark (Table IX of the camera-ready) was not re-run: it is hardware-dependent, so the published values are kept and marked as such.
+
+## 9. Borderline-peak sensitivity analysis (generator `v7_1`) [X]
+
+Same holdout seeds, frozen arms, no re-selection (`experiments/k1_generator_correction/outputs/summary_k1.json`).
+
+| Arm | Recall | Rec. abrupt | TTAef | FAR/trip | Alerts/trip | SAR₁₂ | Red./trip |
+|---|---|---|---|---|---|---|---|
+| A0 | 1.000 | 1.000 | 1.49 | 0.639 | 2.875 | 0.022 | — |
+| A1 | 0.906 | 0.920 | 2.89 | 0.460 | 2.721 | 0.020 | 1.11 |
+| A2 | 0.889 | 0.894 | 3.47 | 0.003 | 2.347 | 0.002 | 0.95 |
+| A3 | 0.874 | 0.878 | 3.70 | 0.002 | 2.440 | 0.007 | 1.05 |
+
+A2−A1: recall −0.017 [−0.032, −0.001]; abrupt −0.025 [−0.040, −0.010] (G2 fails); TTAef +0.57 (U90 0.76); FAR −0.458; SAR −0.018. A2 is not admissible. A3 fails G1 (abrupt U90 1.15) and G2 (`experiments/e11_camera_ready/final_round/outputs/gates_by_generator.txt`).
+
+## 10. Guard clock contrasts [X]
+
+Original scenario: `experiments/e11_camera_ready/outputs/egs_audit.json`. Borderline-peak analysis: `experiments/e11_camera_ready/final_round/outputs/egs_audit_v7_1.json`.
+
+| Contrast | ΔRecall orig. / peak | ΔTTAef | ΔFAR | ΔAlerts/trip | ΔRed./trip |
+|---|---|---|---|---|---|
+| A2T−A2 (clock only) | +0.136 / +0.111 | −2.25 / −1.77 | +0.193 / +0.001 | +0.83 / +0.56 | +0.44 / +0.30 |
+| A1C−A1 (clock only) | −0.075 / −0.102 | +1.51 / +1.85 | −0.423 / −0.260 | −0.66 / −0.57 | −0.97 / −0.82 |
+| A2T−A1 (both frame clock) | +0.157 / +0.094 | −2.19 / −1.20 | −0.346 / −0.456 | +0.41 / +0.19 | +0.26 / +0.14 |
+| A2−A1C (both candidate clock) | +0.096 / +0.085 | −1.44 / −1.27 | −0.116 / −0.197 | +0.24 / +0.20 | +0.79 / +0.67 |
+
+A1C only approximates A2's candidate frames (it steps on p ≥ θon). Arms compared under equivalent clocks still differ in thresholds, cap and candidate selection.

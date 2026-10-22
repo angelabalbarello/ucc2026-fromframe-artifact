@@ -1,0 +1,11 @@
+recipe C10 Critico onset 40
+t,mheg,p_obs,p_used,R_E,top_k,peak,persistence,rho_W,age,rho12,risk,action,blocks,onset
+84,reuse,1.0,1.0,1.0,1.0,1.0,8,0.375,2,0.333,peak+top_k+persistence,hold,event_guard,40
+85,reuse,0.935,1.0,1.0,1.0,1.0,8,0.5,3,0.417,peak+top_k+persistence,hold,event_guard,40
+86,reuse,0.866,1.0,1.0,1.0,1.0,8,0.5,4,0.5,peak+top_k+persistence,hold,event_guard,40
+87,reuse,0.718,1.0,1.0,1.0,1.0,8,0.625,5,0.5,peak+top_k+persistence,force_compute_before_alert,stale_evidence,40
+88,force_compute,0.734,0.734,1.0,1.0,1.0,8,0.625,0,0.5,peak+top_k+persistence,hold,evidence_quality,40
+89,entropy,0.691,0.691,1.0,1.0,1.0,8,0.625,0,0.5,peak+top_k+persistence,hold,evidence_quality,40
+90,delta,0.498,0.498,1.0,1.0,1.0,0,0.625,0,0.417,peak+top_k,hold,evidence_quality,40
+91,entropy,0.462,0.462,1.0,1.0,1.0,0,0.5,0,0.417,peak+top_k,hold,event_guard,40
+92,delta,0.407,0.407,1.0,1.0,1.0,0,0.375,0,0.417,peak+top_k,alert,,40
