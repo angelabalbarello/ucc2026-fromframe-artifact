@@ -29,3 +29,8 @@ All arms receive the same inputs. The impact of these anticipated components on
 recall, latency, alert load and the admissibility verdicts has not been quantified, and
 the frozen evaluation has not been re-run.
 
+### Manuscript text vs. executed code
+
+| Location | Text says | Executed behavior | Evidence |
+|---|---|---|---|
+| Manuscript (submitted and camera-ready up to 2026-10-23), Level 1 description | "input variation over a kinematic subset" | `scenarios._dx_series` computes `dx` as the mean over **all 31 attributes** of `abs(x_t − x_{t−1}) / (1 + abs(x_{t−1}))`; frame 0 is forced to compute. The final manuscript states this. | `experiments/e10_eaml/scenarios.py` |
