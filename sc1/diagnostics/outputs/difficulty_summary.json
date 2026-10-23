@@ -1,0 +1,864 @@
+{
+ "E0": {
+  "N01": {
+   "n": 977,
+   "ref_peak_persona": [
+    0.055,
+    0.059,
+    0.064
+   ],
+   "ref_mean_persona": [
+    0.055,
+    0.059,
+    0.064
+   ],
+   "psim_frac_ge055": 0.0,
+   "psim_frac_ge065": 0.0,
+   "episodes_with_psim_ge065": 0.0
+  },
+  "N02": {
+   "n": 968,
+   "ref_peak_persona": [
+    0.055,
+    0.058,
+    0.064
+   ],
+   "ref_mean_persona": [
+    0.055,
+    0.058,
+    0.064
+   ],
+   "psim_frac_ge055": 0.0,
+   "psim_frac_ge065": 0.0,
+   "episodes_with_psim_ge065": 0.0
+  },
+  "N03": {
+   "n": 935,
+   "ref_peak_persona": [
+    0.055,
+    0.059,
+    0.064
+   ],
+   "ref_mean_persona": [
+    0.055,
+    0.059,
+    0.064
+   ],
+   "psim_frac_ge055": 0.0,
+   "psim_frac_ge065": 0.0,
+   "episodes_with_psim_ge065": 0.0
+  },
+  "A01": {
+   "n": 348,
+   "ref_peak_persona": [
+    0.055,
+    0.058,
+    0.064
+   ],
+   "ref_mean_persona": [
+    0.055,
+    0.058,
+    0.064
+   ],
+   "psim_frac_ge055": 0.0,
+   "psim_frac_ge065": 0.0,
+   "episodes_with_psim_ge065": 0.0
+  },
+  "A02": {
+   "n": 321,
+   "ref_peak_persona": [
+    0.055,
+    0.059,
+    0.064
+   ],
+   "ref_mean_persona": [
+    0.055,
+    0.059,
+    0.064
+   ],
+   "psim_frac_ge055": 0.0,
+   "psim_frac_ge065": 0.0,
+   "episodes_with_psim_ge065": 0.0
+  },
+  "A03": {
+   "n": 291,
+   "ref_peak_persona": [
+    0.055,
+    0.059,
+    0.064
+   ],
+   "ref_mean_persona": [
+    0.055,
+    0.059,
+    0.064
+   ],
+   "psim_frac_ge055": 0.0,
+   "psim_frac_ge065": 0.0,
+   "episodes_with_psim_ge065": 0.0
+  },
+  "L01": {
+   "n": 291,
+   "ref_peak_persona": [
+    0.467,
+    0.493,
+    0.544
+   ],
+   "ref_mean_persona": [
+    0.104,
+    0.11,
+    0.121
+   ],
+   "psim_frac_ge055": 0.0065,
+   "psim_frac_ge065": 0.0002,
+   "episodes_with_psim_ge065": 0.014
+  },
+  "L02": {
+   "n": 343,
+   "ref_peak_persona": [
+    0.803,
+    0.846,
+    0.934
+   ],
+   "ref_mean_persona": [
+    0.125,
+    0.132,
+    0.146
+   ],
+   "psim_frac_ge055": 0.0712,
+   "psim_frac_ge065": 0.0517,
+   "episodes_with_psim_ge065": 0.904
+  },
+  "L03": {
+   "n": 326,
+   "ref_peak_persona": [
+    0.487,
+    0.523,
+    0.567
+   ],
+   "ref_mean_persona": [
+    0.101,
+    0.109,
+    0.118
+   ],
+   "psim_frac_ge055": 0.0112,
+   "psim_frac_ge065": 0.0003,
+   "episodes_with_psim_ge065": 0.025
+  },
+  "C01": {
+   "n": 125,
+   "ref_peak_persona": [
+    0.77,
+    1.0,
+    1.0
+   ],
+   "ref_mean_persona": [
+    0.133,
+    0.143,
+    0.455
+   ],
+   "psim_frac_ge055": 0.2615,
+   "psim_frac_ge065": 0.2086,
+   "episodes_with_psim_ge065": 1.0,
+   "oracle_first_cross_055_s": [
+    0.208,
+    0.208,
+    0.312
+   ],
+   "oracle_first_cross_065_s": [
+    0.208,
+    0.312,
+    0.312
+   ],
+   "never_cross_065": 0.0
+  },
+  "C02": {
+   "n": 127,
+   "ref_peak_persona": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ref_mean_persona": [
+    0.212,
+    0.227,
+    0.523
+   ],
+   "psim_frac_ge055": 0.3859,
+   "psim_frac_ge065": 0.3401,
+   "episodes_with_psim_ge065": 1.0,
+   "oracle_first_cross_055_s": [
+    0.417,
+    0.417,
+    0.521
+   ],
+   "oracle_first_cross_065_s": [
+    0.417,
+    0.521,
+    0.625
+   ],
+   "never_cross_065": 0.0
+  },
+  "C03": {
+   "n": 113,
+   "ref_peak_persona": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ref_mean_persona": [
+    0.178,
+    0.191,
+    0.538
+   ],
+   "psim_frac_ge055": 0.3421,
+   "psim_frac_ge065": 0.3075,
+   "episodes_with_psim_ge065": 1.0,
+   "oracle_first_cross_055_s": [
+    0.312,
+    0.312,
+    0.312
+   ],
+   "oracle_first_cross_065_s": [
+    0.312,
+    0.312,
+    0.417
+   ],
+   "never_cross_065": 0.0
+  },
+  "C04": {
+   "n": 115,
+   "ref_peak_persona": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ref_mean_persona": [
+    0.199,
+    0.213,
+    0.522
+   ],
+   "psim_frac_ge055": 0.3,
+   "psim_frac_ge065": 0.245,
+   "episodes_with_psim_ge065": 1.0,
+   "oracle_first_cross_055_s": [
+    0.208,
+    0.312,
+    0.312
+   ],
+   "oracle_first_cross_065_s": [
+    0.312,
+    0.312,
+    0.417
+   ],
+   "never_cross_065": 0.0
+  },
+  "C05": {
+   "n": 74,
+   "ref_peak_persona": [
+    0.956,
+    1.0,
+    1.0
+   ],
+   "ref_mean_persona": [
+    0.186,
+    0.208,
+    0.338
+   ],
+   "psim_frac_ge055": 0.2978,
+   "psim_frac_ge065": 0.2555,
+   "episodes_with_psim_ge065": 1.0,
+   "oracle_first_cross_055_s": [
+    1.875,
+    2.083,
+    2.188
+   ],
+   "oracle_first_cross_065_s": [
+    2.083,
+    2.188,
+    2.396
+   ],
+   "never_cross_065": 0.0
+  },
+  "C06": {
+   "n": 82,
+   "ref_peak_persona": [
+    0.96,
+    1.0,
+    1.0
+   ],
+   "ref_mean_persona": [
+    0.245,
+    0.274,
+    0.364
+   ],
+   "psim_frac_ge055": 0.3301,
+   "psim_frac_ge065": 0.2896,
+   "episodes_with_psim_ge065": 1.0,
+   "oracle_first_cross_055_s": [
+    2.615,
+    3.021,
+    3.229
+   ],
+   "oracle_first_cross_065_s": [
+    2.823,
+    3.125,
+    3.333
+   ],
+   "never_cross_065": 0.0
+  },
+  "C07": {
+   "n": 65,
+   "ref_peak_persona": [
+    0.992,
+    1.0,
+    1.0
+   ],
+   "ref_mean_persona": [
+    0.215,
+    0.235,
+    0.364
+   ],
+   "psim_frac_ge055": 0.2996,
+   "psim_frac_ge065": 0.2592,
+   "episodes_with_psim_ge065": 1.0,
+   "oracle_first_cross_055_s": [
+    2.229,
+    2.604,
+    2.708
+   ],
+   "oracle_first_cross_065_s": [
+    2.604,
+    2.708,
+    2.917
+   ],
+   "never_cross_065": 0.0
+  },
+  "C08": {
+   "n": 95,
+   "ref_peak_persona": [
+    0.762,
+    1.0,
+    1.0
+   ],
+   "ref_mean_persona": [
+    0.226,
+    0.293,
+    0.397
+   ],
+   "psim_frac_ge055": 0.3091,
+   "psim_frac_ge065": 0.269,
+   "episodes_with_psim_ge065": 1.0,
+   "oracle_first_cross_055_s": [
+    2.812,
+    3.333,
+    3.646
+   ],
+   "oracle_first_cross_065_s": [
+    3.125,
+    3.438,
+    3.854
+   ],
+   "never_cross_065": 0.0
+  },
+  "C09": {
+   "n": 73,
+   "ref_peak_persona": [
+    0.961,
+    1.0,
+    1.0
+   ],
+   "ref_mean_persona": [
+    0.207,
+    0.232,
+    0.353
+   ],
+   "psim_frac_ge055": 0.3037,
+   "psim_frac_ge065": 0.2607,
+   "episodes_with_psim_ge065": 1.0,
+   "oracle_first_cross_055_s": [
+    2.188,
+    2.396,
+    2.5
+   ],
+   "oracle_first_cross_065_s": [
+    2.396,
+    2.5,
+    2.708
+   ],
+   "never_cross_065": 0.0
+  },
+  "C10": {
+   "n": 91,
+   "ref_peak_persona": [
+    0.934,
+    1.0,
+    1.0
+   ],
+   "ref_mean_persona": [
+    0.221,
+    0.246,
+    0.339
+   ],
+   "psim_frac_ge055": 0.3112,
+   "psim_frac_ge065": 0.2722,
+   "episodes_with_psim_ge065": 1.0,
+   "oracle_first_cross_055_s": [
+    2.5,
+    2.812,
+    3.021
+   ],
+   "oracle_first_cross_065_s": [
+    2.812,
+    3.021,
+    3.125
+   ],
+   "never_cross_065": 0.0
+  }
+ },
+ "SC1": {
+  "N01": {
+   "n": 977,
+   "ref_peak_persona": [
+    0.055,
+    0.059,
+    0.064
+   ],
+   "ref_mean_persona": [
+    0.055,
+    0.059,
+    0.064
+   ],
+   "psim_frac_ge055": 0.0,
+   "psim_frac_ge065": 0.0,
+   "episodes_with_psim_ge065": 0.0
+  },
+  "N02": {
+   "n": 968,
+   "ref_peak_persona": [
+    0.055,
+    0.058,
+    0.064
+   ],
+   "ref_mean_persona": [
+    0.055,
+    0.058,
+    0.064
+   ],
+   "psim_frac_ge055": 0.0,
+   "psim_frac_ge065": 0.0,
+   "episodes_with_psim_ge065": 0.0
+  },
+  "N03": {
+   "n": 935,
+   "ref_peak_persona": [
+    0.132,
+    0.142,
+    0.154
+   ],
+   "ref_mean_persona": [
+    0.132,
+    0.142,
+    0.154
+   ],
+   "psim_frac_ge055": 0.0,
+   "psim_frac_ge065": 0.0,
+   "episodes_with_psim_ge065": 0.0
+  },
+  "A01": {
+   "n": 348,
+   "ref_peak_persona": [
+    0.165,
+    0.174,
+    0.192
+   ],
+   "ref_mean_persona": [
+    0.165,
+    0.174,
+    0.192
+   ],
+   "psim_frac_ge055": 0.0,
+   "psim_frac_ge065": 0.0,
+   "episodes_with_psim_ge065": 0.0
+  },
+  "A02": {
+   "n": 321,
+   "ref_peak_persona": [
+    0.264,
+    0.283,
+    0.307
+   ],
+   "ref_mean_persona": [
+    0.264,
+    0.283,
+    0.307
+   ],
+   "psim_frac_ge055": 0.0,
+   "psim_frac_ge065": 0.0,
+   "episodes_with_psim_ge065": 0.0
+  },
+  "A03": {
+   "n": 291,
+   "ref_peak_persona": [
+    0.242,
+    0.26,
+    0.282
+   ],
+   "ref_mean_persona": [
+    0.242,
+    0.26,
+    0.282
+   ],
+   "psim_frac_ge055": 0.0,
+   "psim_frac_ge065": 0.0,
+   "episodes_with_psim_ge065": 0.0
+  },
+  "L01": {
+   "n": 291,
+   "ref_peak_persona": [
+    0.467,
+    0.493,
+    0.544
+   ],
+   "ref_mean_persona": [
+    0.104,
+    0.11,
+    0.121
+   ],
+   "psim_frac_ge055": 0.0065,
+   "psim_frac_ge065": 0.0002,
+   "episodes_with_psim_ge065": 0.014
+  },
+  "L02": {
+   "n": 343,
+   "ref_peak_persona": [
+    0.432,
+    0.455,
+    0.503
+   ],
+   "ref_mean_persona": [
+    0.095,
+    0.1,
+    0.111
+   ],
+   "psim_frac_ge055": 0.0007,
+   "psim_frac_ge065": 0.0,
+   "episodes_with_psim_ge065": 0.0
+  },
+  "L03": {
+   "n": 326,
+   "ref_peak_persona": [
+    0.487,
+    0.523,
+    0.567
+   ],
+   "ref_mean_persona": [
+    0.101,
+    0.109,
+    0.118
+   ],
+   "psim_frac_ge055": 0.0112,
+   "psim_frac_ge065": 0.0003,
+   "episodes_with_psim_ge065": 0.025
+  },
+  "C01": {
+   "n": 125,
+   "ref_peak_persona": [
+    0.77,
+    1.0,
+    1.0
+   ],
+   "ref_mean_persona": [
+    0.133,
+    0.143,
+    0.455
+   ],
+   "psim_frac_ge055": 0.2615,
+   "psim_frac_ge065": 0.2086,
+   "episodes_with_psim_ge065": 1.0,
+   "oracle_first_cross_055_s": [
+    0.208,
+    0.208,
+    0.312
+   ],
+   "oracle_first_cross_065_s": [
+    0.208,
+    0.312,
+    0.312
+   ],
+   "never_cross_065": 0.0,
+   "frames_ref_saturated": 0.0
+  },
+  "C02": {
+   "n": 127,
+   "ref_peak_persona": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ref_mean_persona": [
+    0.285,
+    0.304,
+    0.589
+   ],
+   "psim_frac_ge055": 0.4173,
+   "psim_frac_ge065": 0.3776,
+   "episodes_with_psim_ge065": 1.0,
+   "oracle_first_cross_055_s": [
+    0.312,
+    0.417,
+    0.417
+   ],
+   "oracle_first_cross_065_s": [
+    0.417,
+    0.417,
+    0.521
+   ],
+   "never_cross_065": 0.0,
+   "frames_ref_saturated": 0.026
+  },
+  "C03": {
+   "n": 113,
+   "ref_peak_persona": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ref_mean_persona": [
+    0.281,
+    0.302,
+    0.629
+   ],
+   "psim_frac_ge055": 0.3856,
+   "psim_frac_ge065": 0.3465,
+   "episodes_with_psim_ge065": 1.0,
+   "oracle_first_cross_055_s": [
+    0.208,
+    0.208,
+    0.312
+   ],
+   "oracle_first_cross_065_s": [
+    0.312,
+    0.312,
+    0.312
+   ],
+   "never_cross_065": 0.0,
+   "frames_ref_saturated": 0.079
+  },
+  "C04": {
+   "n": 115,
+   "ref_peak_persona": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ref_mean_persona": [
+    0.219,
+    0.233,
+    0.541
+   ],
+   "psim_frac_ge055": 0.3362,
+   "psim_frac_ge065": 0.2823,
+   "episodes_with_psim_ge065": 1.0,
+   "oracle_first_cross_055_s": [
+    0.208,
+    0.312,
+    0.312
+   ],
+   "oracle_first_cross_065_s": [
+    0.312,
+    0.312,
+    0.417
+   ],
+   "never_cross_065": 0.0,
+   "frames_ref_saturated": 0.031
+  },
+  "C05": {
+   "n": 74,
+   "ref_peak_persona": [
+    0.956,
+    1.0,
+    1.0
+   ],
+   "ref_mean_persona": [
+    0.186,
+    0.208,
+    0.338
+   ],
+   "psim_frac_ge055": 0.2978,
+   "psim_frac_ge065": 0.2555,
+   "episodes_with_psim_ge065": 1.0,
+   "oracle_first_cross_055_s": [
+    1.875,
+    2.083,
+    2.188
+   ],
+   "oracle_first_cross_065_s": [
+    2.083,
+    2.188,
+    2.396
+   ],
+   "never_cross_065": 0.0,
+   "frames_ref_saturated": 0.0
+  },
+  "C06": {
+   "n": 82,
+   "ref_peak_persona": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ref_mean_persona": [
+    0.318,
+    0.351,
+    0.433
+   ],
+   "psim_frac_ge055": 0.3772,
+   "psim_frac_ge065": 0.3236,
+   "episodes_with_psim_ge065": 1.0,
+   "oracle_first_cross_055_s": [
+    2.292,
+    2.604,
+    3.021
+   ],
+   "oracle_first_cross_065_s": [
+    2.708,
+    3.021,
+    3.229
+   ],
+   "never_cross_065": 0.0,
+   "frames_ref_saturated": 0.015
+  },
+  "C07": {
+   "n": 65,
+   "ref_peak_persona": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ref_mean_persona": [
+    0.319,
+    0.345,
+    0.47
+   ],
+   "psim_frac_ge055": 0.3669,
+   "psim_frac_ge065": 0.3093,
+   "episodes_with_psim_ge065": 1.0,
+   "oracle_first_cross_055_s": [
+    1.771,
+    2.188,
+    2.604
+   ],
+   "oracle_first_cross_065_s": [
+    2.188,
+    2.604,
+    2.708
+   ],
+   "never_cross_065": 0.0,
+   "frames_ref_saturated": 0.04
+  },
+  "C08": {
+   "n": 95,
+   "ref_peak_persona": [
+    0.8,
+    1.0,
+    1.0
+   ],
+   "ref_mean_persona": [
+    0.252,
+    0.314,
+    0.418
+   ],
+   "psim_frac_ge055": 0.3673,
+   "psim_frac_ge065": 0.315,
+   "episodes_with_psim_ge065": 1.0,
+   "oracle_first_cross_055_s": [
+    2.5,
+    2.708,
+    3.438
+   ],
+   "oracle_first_cross_065_s": [
+    2.646,
+    3.125,
+    3.646
+   ],
+   "never_cross_065": 0.0,
+   "frames_ref_saturated": 0.065
+  },
+  "C09": {
+   "n": 73,
+   "ref_peak_persona": [
+    0.961,
+    1.0,
+    1.0
+   ],
+   "ref_mean_persona": [
+    0.207,
+    0.232,
+    0.353
+   ],
+   "psim_frac_ge055": 0.3037,
+   "psim_frac_ge065": 0.2607,
+   "episodes_with_psim_ge065": 1.0,
+   "oracle_first_cross_055_s": [
+    2.188,
+    2.396,
+    2.5
+   ],
+   "oracle_first_cross_065_s": [
+    2.396,
+    2.5,
+    2.708
+   ],
+   "never_cross_065": 0.0,
+   "frames_ref_saturated": 0.0
+  },
+  "C10": {
+   "n": 91,
+   "ref_peak_persona": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ref_mean_persona": [
+    0.297,
+    0.323,
+    0.412
+   ],
+   "psim_frac_ge055": 0.3536,
+   "psim_frac_ge065": 0.3053,
+   "episodes_with_psim_ge065": 1.0,
+   "oracle_first_cross_055_s": [
+    2.188,
+    2.604,
+    2.917
+   ],
+   "oracle_first_cross_065_s": [
+    2.604,
+    2.812,
+    3.021
+   ],
+   "never_cross_065": 0.0,
+   "frames_ref_saturated": 0.009
+  }
+ },
+ "separability_auc_max_psim": {
+  "E0": {
+   "N": 1.0,
+   "A": 1.0,
+   "L": 0.9719,
+   "L02_vs_C": 0.9214,
+   "A_vs_N": 0.4832
+  },
+  "SC1": {
+   "N": 1.0,
+   "A": 1.0,
+   "L": 1.0,
+   "L02_vs_C": 1.0,
+   "A_vs_N": 0.9668
+  }
+ },
+ "seeds": [
+  201,
+  202
+ ]
+}
