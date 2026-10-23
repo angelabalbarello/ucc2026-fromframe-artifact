@@ -1,0 +1,174 @@
+{
+ "S125": {
+  "misses": {
+   "total": 703,
+   "com or\u00e7amento dispon\u00edvel": 83,
+   "progressivo": 434,
+   "or\u00e7amento A_max esgotado antes do onset": 620,
+   "abrupto": 269
+  },
+  "coverage_pooled": 0.9267708333333333,
+  "alerts_per_trip_pooled": 1.9827083333333333,
+  "off_required_per_trip_pooled": 0.0
+ },
+ "S117": {
+  "misses": {
+   "total": 8,
+   "com or\u00e7amento dispon\u00edvel": 6,
+   "progressivo": 7,
+   "or\u00e7amento A_max esgotado antes do onset": 2,
+   "abrupto": 1
+  },
+  "coverage_pooled": 0.9991666666666666,
+  "alerts_per_trip_pooled": 2.449375,
+  "off_required_per_trip_pooled": 0.004791666666666666
+ },
+ "S092": {
+  "misses": {
+   "total": 9,
+   "or\u00e7amento A_max esgotado antes do onset": 9,
+   "progressivo": 8,
+   "abrupto": 1
+  },
+  "coverage_pooled": 0.9990625,
+  "alerts_per_trip_pooled": 2.6660416666666666,
+  "off_required_per_trip_pooled": 0.03208333333333333
+ },
+ "S068": {
+  "misses": {
+   "total": 53,
+   "or\u00e7amento A_max esgotado antes do onset": 53,
+   "progressivo": 31,
+   "abrupto": 22
+  },
+  "coverage_pooled": 0.9944791666666667,
+  "alerts_per_trip_pooled": 2.8510416666666667,
+  "off_required_per_trip_pooled": 0.14333333333333334
+ },
+ "F124": {
+  "misses": {
+   "total": 738,
+   "com or\u00e7amento dispon\u00edvel": 83,
+   "progressivo": 500,
+   "or\u00e7amento A_max esgotado antes do onset": 655,
+   "abrupto": 238
+  },
+  "coverage_pooled": 0.923125,
+  "alerts_per_trip_pooled": 1.9827083333333333,
+  "off_required_per_trip_pooled": 0.0
+ },
+ "F116": {
+  "misses": {
+   "total": 7,
+   "com or\u00e7amento dispon\u00edvel": 6,
+   "progressivo": 6,
+   "or\u00e7amento A_max esgotado antes do onset": 1,
+   "abrupto": 1
+  },
+  "coverage_pooled": 0.9992708333333333,
+  "alerts_per_trip_pooled": 2.409375,
+  "off_required_per_trip_pooled": 0.004583333333333333
+ },
+ "F093": {
+  "misses": {
+   "total": 7,
+   "or\u00e7amento A_max esgotado antes do onset": 7,
+   "progressivo": 7
+  },
+  "coverage_pooled": 0.9992708333333333,
+  "alerts_per_trip_pooled": 2.6177083333333333,
+  "off_required_per_trip_pooled": 0.030833333333333334
+ },
+ "F068": {
+  "misses": {
+   "total": 34,
+   "or\u00e7amento A_max esgotado antes do onset": 34,
+   "progressivo": 20,
+   "abrupto": 14
+  },
+  "coverage_pooled": 0.9964583333333333,
+  "alerts_per_trip_pooled": 2.7304166666666667,
+  "off_required_per_trip_pooled": 0.13666666666666666
+ },
+ "M124": {
+  "misses": {
+   "total": 1237,
+   "com or\u00e7amento dispon\u00edvel": 150,
+   "progressivo": 703,
+   "abrupto": 534,
+   "or\u00e7amento A_max esgotado antes do onset": 1087
+  },
+  "coverage_pooled": 0.8711458333333333,
+  "alerts_per_trip_pooled": 1.9691666666666667,
+  "off_required_per_trip_pooled": 0.0
+ },
+ "M108": {
+  "misses": {
+   "total": 160,
+   "or\u00e7amento A_max esgotado antes do onset": 149,
+   "progressivo": 159,
+   "com or\u00e7amento dispon\u00edvel": 11,
+   "abrupto": 1
+  },
+  "coverage_pooled": 0.9833333333333333,
+  "alerts_per_trip_pooled": 2.4660416666666665,
+  "off_required_per_trip_pooled": 0.0
+ },
+ "M092": {
+  "misses": {
+   "total": 2,
+   "or\u00e7amento A_max esgotado antes do onset": 2,
+   "progressivo": 2
+  },
+  "coverage_pooled": 0.9997916666666666,
+  "alerts_per_trip_pooled": 2.699375,
+  "off_required_per_trip_pooled": 0.00625
+ },
+ "M068": {
+  "misses": {
+   "total": 12,
+   "or\u00e7amento A_max esgotado antes do onset": 12,
+   "progressivo": 10,
+   "abrupto": 2
+  },
+  "coverage_pooled": 0.99875,
+  "alerts_per_trip_pooled": 2.818125,
+  "off_required_per_trip_pooled": 0.043541666666666666
+ },
+ "S117-all": {
+  "misses": {
+   "total": 8,
+   "com or\u00e7amento dispon\u00edvel": 6,
+   "progressivo": 7,
+   "or\u00e7amento A_max esgotado antes do onset": 2,
+   "abrupto": 1
+  },
+  "coverage_pooled": 0.9991666666666666,
+  "alerts_per_trip_pooled": 2.4145833333333333,
+  "off_required_per_trip_pooled": 0.004791666666666666
+ },
+ "F116-all": {
+  "misses": {
+   "total": 8,
+   "com or\u00e7amento dispon\u00edvel": 6,
+   "progressivo": 7,
+   "or\u00e7amento A_max esgotado antes do onset": 2,
+   "abrupto": 1
+  },
+  "coverage_pooled": 0.9991666666666666,
+  "alerts_per_trip_pooled": 2.486458333333333,
+  "off_required_per_trip_pooled": 0.004791666666666666
+ },
+ "M108-all": {
+  "misses": {
+   "total": 175,
+   "or\u00e7amento A_max esgotado antes do onset": 164,
+   "progressivo": 174,
+   "com or\u00e7amento dispon\u00edvel": 11,
+   "abrupto": 1
+  },
+  "coverage_pooled": 0.9817708333333334,
+  "alerts_per_trip_pooled": 2.450625,
+  "off_required_per_trip_pooled": 0.0
+ }
+}

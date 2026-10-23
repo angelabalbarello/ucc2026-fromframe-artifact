@@ -1,0 +1,265 @@
+{
+ "started": "2026-10-23T14:59:00-0300",
+ "seeds": [
+  13001,
+  13002,
+  13003,
+  13004,
+  13005,
+  13006,
+  13007,
+  13008,
+  13009,
+  13010,
+  13011,
+  13012,
+  13013,
+  13014,
+  13015,
+  13016,
+  13017,
+  13018,
+  13019,
+  13020
+ ],
+ "runs": [
+  {
+   "run_id": "S125",
+   "family": "S",
+   "cfg": {
+    "theta_on": 0.75,
+    "amax": 2,
+    "gap": 2,
+    "endp": 1,
+    "esc": 0.2
+   },
+   "all_frames": false,
+   "selected_for": [
+    "S@2.00",
+    "S@2.25"
+   ]
+  },
+  {
+   "run_id": "S117",
+   "family": "S",
+   "cfg": {
+    "theta_on": 0.7,
+    "amax": 4,
+    "gap": 2,
+    "endp": 1,
+    "esc": 0.2
+   },
+   "all_frames": false,
+   "selected_for": [
+    "S@2.50"
+   ]
+  },
+  {
+   "run_id": "S092",
+   "family": "S",
+   "cfg": {
+    "theta_on": 0.65,
+    "amax": 4,
+    "gap": 2,
+    "endp": 1,
+    "esc": 0.1
+   },
+   "all_frames": false,
+   "selected_for": [
+    "S@2.75"
+   ]
+  },
+  {
+   "run_id": "S068",
+   "family": "S",
+   "cfg": {
+    "theta_on": 0.6,
+    "amax": 4,
+    "gap": 2,
+    "endp": 1,
+    "esc": 0.1
+   },
+   "all_frames": false,
+   "selected_for": [
+    "S@3.00"
+   ]
+  },
+  {
+   "run_id": "F124",
+   "family": "F",
+   "cfg": {
+    "theta_on": 0.75,
+    "amax": 2,
+    "gap": 2,
+    "endp": 1,
+    "esc": 0.1,
+    "rho_max": 0.45
+   },
+   "all_frames": false,
+   "selected_for": [
+    "F@2.00",
+    "F@2.25"
+   ]
+  },
+  {
+   "run_id": "F116",
+   "family": "F",
+   "cfg": {
+    "theta_on": 0.7,
+    "amax": 4,
+    "gap": 2,
+    "endp": 1,
+    "esc": 0.1,
+    "rho_max": 0.45
+   },
+   "all_frames": false,
+   "selected_for": [
+    "F@2.50"
+   ]
+  },
+  {
+   "run_id": "F093",
+   "family": "F",
+   "cfg": {
+    "theta_on": 0.65,
+    "amax": 4,
+    "gap": 2,
+    "endp": 1,
+    "esc": 0.1,
+    "rho_max": 0.6
+   },
+   "all_frames": false,
+   "selected_for": [
+    "F@2.75"
+   ]
+  },
+  {
+   "run_id": "F068",
+   "family": "F",
+   "cfg": {
+    "theta_on": 0.6,
+    "amax": 4,
+    "gap": 2,
+    "endp": 1,
+    "esc": 0.1,
+    "rho_max": 0.45
+   },
+   "all_frames": false,
+   "selected_for": [
+    "F@3.00"
+   ]
+  },
+  {
+   "run_id": "M124",
+   "family": "M",
+   "cfg": {
+    "theta_on": 0.75,
+    "amax": 2,
+    "gap": 2,
+    "endp": 1,
+    "esc": 0.1,
+    "W": 4
+   },
+   "all_frames": false,
+   "selected_for": [
+    "M@2.00",
+    "M@2.25"
+   ]
+  },
+  {
+   "run_id": "M108",
+   "family": "M",
+   "cfg": {
+    "theta_on": 0.7,
+    "amax": 3,
+    "gap": 2,
+    "endp": 1,
+    "esc": 0.1,
+    "W": 4
+   },
+   "all_frames": false,
+   "selected_for": [
+    "M@2.50"
+   ]
+  },
+  {
+   "run_id": "M092",
+   "family": "M",
+   "cfg": {
+    "theta_on": 0.65,
+    "amax": 4,
+    "gap": 2,
+    "endp": 1,
+    "esc": 0.1,
+    "W": 4
+   },
+   "all_frames": false,
+   "selected_for": [
+    "M@2.75"
+   ]
+  },
+  {
+   "run_id": "M068",
+   "family": "M",
+   "cfg": {
+    "theta_on": 0.6,
+    "amax": 4,
+    "gap": 2,
+    "endp": 1,
+    "esc": 0.1,
+    "W": 4
+   },
+   "all_frames": false,
+   "selected_for": [
+    "M@3.00"
+   ]
+  },
+  {
+   "run_id": "S117-all",
+   "family": "S",
+   "cfg": {
+    "theta_on": 0.7,
+    "amax": 4,
+    "gap": 2,
+    "endp": 1,
+    "esc": 0.2
+   },
+   "all_frames": true,
+   "selected_for": [
+    "S@2.50 (contraparte, todos os quadros)"
+   ]
+  },
+  {
+   "run_id": "F116-all",
+   "family": "F",
+   "cfg": {
+    "theta_on": 0.7,
+    "amax": 4,
+    "gap": 2,
+    "endp": 1,
+    "esc": 0.1,
+    "rho_max": 0.45
+   },
+   "all_frames": true,
+   "selected_for": [
+    "F@2.50 (contraparte, todos os quadros)"
+   ]
+  },
+  {
+   "run_id": "M108-all",
+   "family": "M",
+   "cfg": {
+    "theta_on": 0.7,
+    "amax": 3,
+    "gap": 2,
+    "endp": 1,
+    "esc": 0.1,
+    "W": 4
+   },
+   "all_frames": true,
+   "selected_for": [
+    "M@2.50 (contraparte, todos os quadros)"
+   ]
+  }
+ ]
+}
