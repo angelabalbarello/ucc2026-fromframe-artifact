@@ -123,9 +123,12 @@ inferioridade com margens −0,02 na cobertura e +0,25 s no atraso):
 | M − M-all | +0,002 [+0,001; +0,002] | +0,002 | +0,015 | 0,000 | +0,012 | +0,016 | −53,41 |
 
 O que os números mostram, sem declarar vencedor:
-- **Computação seletiva:** nas três famílias reduz as execuções em 55,6% (de 96 para
-  cerca de 42,6 por episódio), sem perda de cobertura nem de atraso em relação à
-  contraparte com todos os quadros. Em S e M a carga sobe 0,015–0,035 alerta/viagem; em
+- **Computação seletiva:** nas três famílias reduz as execuções em cerca de 55,6% (de
+  96 para cerca de 42,6 por episódio). Cobertura e atraso entre detectados ficaram dentro
+  das margens de não inferioridade pré-declaradas em relação à contraparte com todos os
+  quadros, com pequenos aumentos de atraso em F (+0,001 s) e M (+0,002 s). O atraso
+  considera só eventos detectados, cujos conjuntos podem diferir. (Redação corrigida em
+  23/10, após o teste: antes dizia "sem perda de cobertura nem de atraso".) Em S e M a carga sobe 0,015–0,035 alerta/viagem; em
   F cai 0,077.
 - **F contra S:** mesma cobertura e mesmo atraso (diferença de 0,001 s); 0,04 alerta a
   menos por viagem; SAR 0 contra 0,013. Custa 0,42 pedido de recomputação e +0,02
