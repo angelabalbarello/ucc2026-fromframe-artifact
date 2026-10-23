@@ -82,7 +82,10 @@ for env, per in data.items():
                 d["frames_ref_saturated"] = round(float(np.mean([(e.sit.reference >= 1.0).mean() for e in eps])), 3)
         summary[env][rid] = d
 
-# separabilidade (AUC do máximo de p_sim por episódio): críticos vs. cada categoria
+# DIAGNÓSTICO RETROSPECTIVO DA AMOSTRA: AUC do máximo de p_sim no episódio inteiro
+# (usa o episódio completo, depois de terminado). Descreve quanto as categorias se
+# sobrepõem em intensidade nesta amostra; NÃO mede detecção causal, que precisa decidir
+# no instante t só com o passado, sob atraso, ruído, computação seletiva e orçamento.
 def auc(pos, neg):
     pos, neg = np.asarray(pos), np.asarray(neg)
     return float(((pos[:, None] > neg[None, :]).mean() + 0.5 * (pos[:, None] == neg[None, :]).mean()))
@@ -96,7 +99,7 @@ for env, per in data.items():
     sep[env]["L02_vs_C"] = round(auc(C, mx["L02"]), 4)
     sep[env]["A_vs_N"] = round(auc(sum((mx[r] for r in ORDER if r[0] == "A"), []),
                                    sum((mx[r] for r in ORDER if r[0] == "N"), [])), 4)
-summary["separability_auc_max_psim"] = sep
+summary["retrospective_sample_auc_episode_max_psim"] = sep
 summary["seeds"] = seeds
 (OUT / "difficulty_summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
 
@@ -154,7 +157,7 @@ for ax, rid in zip(axes.ravel(), ORDER):
 axes.ravel()[-1].axis("off")
 axes[0, 0].legend(fontsize=7, loc="upper left")
 fig.suptitle(f"SC1 — situação, escore de referência e previsão simulada por receita (semente de desenvolvimento {seed0}, persona P05)\n"
-             "faixa cinza = segmento comportamental; tracejado = início do intervalo de referência (só críticos); ◆ = destaque",
+             "faixa cinza = segmento comportamental; tracejado = início do intervalo de referência (só críticos); ◆ = destaque; suavização causal",
              fontsize=11)
 fig.tight_layout(rect=(0, 0, 1, 0.95))
 fig.savefig(OUT / f"curves_all_recipes_seed{seed0}.png", dpi=110)

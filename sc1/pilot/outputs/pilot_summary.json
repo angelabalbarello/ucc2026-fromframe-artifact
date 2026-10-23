@@ -1,0 +1,1807 @@
+{
+ "seeds": [
+  12001,
+  12002,
+  12003,
+  12004,
+  12005
+ ],
+ "n_clusters": 60,
+ "arms": {
+  "REF": {
+   "coverage": 0.8825,
+   "coverage_abrupt": 0.8775000000000002,
+   "coverage_progressive": 0.8875,
+   "delay_s": 1.4621126949334433,
+   "alerts_per_trip": 2.770833333333333,
+   "off_required_per_trip": 0.4533333333333333,
+   "off_normal_per_trip": 0.0,
+   "off_attention_per_trip": 0.0,
+   "off_borderline_per_trip": 0.4533333333333333,
+   "off_critical_preonset_per_trip": 0.0,
+   "repeats_in_required_per_trip": 0.5525,
+   "redundant_class_per_trip": 0.985,
+   "sar": 0.0,
+   "dominant_reused_frac": 0.0,
+   "executions_per_episode": 96.0,
+   "computed_frac": 1.0,
+   "refresh_requests_per_trip": 0.0,
+   "net_extra_executions_per_trip": 0.0
+  },
+  "A1": {
+   "coverage": 0.88,
+   "coverage_abrupt": 0.8775000000000002,
+   "coverage_progressive": 0.8825000000000001,
+   "delay_s": 1.4588230830975843,
+   "alerts_per_trip": 2.7775000000000003,
+   "off_required_per_trip": 0.44249999999999995,
+   "off_normal_per_trip": 0.0,
+   "off_attention_per_trip": 0.0,
+   "off_borderline_per_trip": 0.44249999999999995,
+   "off_critical_preonset_per_trip": 0.0,
+   "repeats_in_required_per_trip": 0.575,
+   "redundant_class_per_trip": 0.9508333333333335,
+   "sar": 0.013664419399056793,
+   "dominant_reused_frac": 0.07888213360527427,
+   "executions_per_episode": 42.65173611111111,
+   "computed_frac": 0.44428891782407404,
+   "refresh_requests_per_trip": 0.0,
+   "net_extra_executions_per_trip": 0.0
+  },
+  "A2": {
+   "coverage": 0.8858333333333334,
+   "coverage_abrupt": 0.8724999999999999,
+   "coverage_progressive": 0.8991666666666666,
+   "delay_s": 1.8980378439236483,
+   "alerts_per_trip": 2.433333333333333,
+   "off_required_per_trip": 0.0033333333333333335,
+   "off_normal_per_trip": 0.0,
+   "off_attention_per_trip": 0.0,
+   "off_borderline_per_trip": 0.0033333333333333335,
+   "off_critical_preonset_per_trip": 0.0,
+   "repeats_in_required_per_trip": 0.6583333333333333,
+   "redundant_class_per_trip": 0.9741666666666666,
+   "sar": 0.0027663670738731277,
+   "dominant_reused_frac": 0.06781381796829393,
+   "executions_per_episode": 42.67763888888889,
+   "computed_frac": 0.4445587384259259,
+   "refresh_requests_per_trip": 0.5091666666666668,
+   "net_extra_executions_per_trip": 0.3008333333333333
+  },
+  "A2-all": {
+   "coverage": 0.8687499999999999,
+   "coverage_abrupt": 0.8591666666666666,
+   "coverage_progressive": 0.8783333333333334,
+   "delay_s": 1.8802229328519466,
+   "alerts_per_trip": 2.525833333333333,
+   "off_required_per_trip": 0.005833333333333334,
+   "off_normal_per_trip": 0.0,
+   "off_attention_per_trip": 0.0,
+   "off_borderline_per_trip": 0.005833333333333334,
+   "off_critical_preonset_per_trip": 0.0,
+   "repeats_in_required_per_trip": 0.7825000000000001,
+   "redundant_class_per_trip": 1.0599999999999998,
+   "sar": 0.0,
+   "dominant_reused_frac": 0.0,
+   "executions_per_episode": 96.0,
+   "computed_frac": 1.0,
+   "refresh_requests_per_trip": 0.0,
+   "net_extra_executions_per_trip": 0.0
+  },
+  "A2T": {
+   "coverage": 1.0,
+   "coverage_abrupt": 1.0,
+   "coverage_progressive": 1.0,
+   "delay_s": 1.704644097222222,
+   "alerts_per_trip": 3.0483333333333333,
+   "off_required_per_trip": 0.005000000000000001,
+   "off_normal_per_trip": 0.0,
+   "off_attention_per_trip": 0.0,
+   "off_borderline_per_trip": 0.005000000000000001,
+   "off_critical_preonset_per_trip": 0.0,
+   "repeats_in_required_per_trip": 1.0433333333333332,
+   "redundant_class_per_trip": 1.2625000000000002,
+   "sar": 0.0059309931584876786,
+   "dominant_reused_frac": 0.07641018145168316,
+   "executions_per_episode": 42.67763888888889,
+   "computed_frac": 0.4445587384259259,
+   "refresh_requests_per_trip": 0.5091666666666668,
+   "net_extra_executions_per_trip": 0.3008333333333333
+  },
+  "REF-G2": {
+   "coverage": 0.9995833333333334,
+   "coverage_abrupt": 1.0,
+   "coverage_progressive": 0.9991666666666668,
+   "delay_s": 1.6248731303418806,
+   "alerts_per_trip": 2.638333333333333,
+   "off_required_per_trip": 0.03666666666666667,
+   "off_normal_per_trip": 0.0,
+   "off_attention_per_trip": 0.0,
+   "off_borderline_per_trip": 0.03666666666666667,
+   "off_critical_preonset_per_trip": 0.0,
+   "repeats_in_required_per_trip": 0.6024999999999999,
+   "redundant_class_per_trip": 0.7016666666666668,
+   "sar": 0.0,
+   "dominant_reused_frac": 0.0,
+   "executions_per_episode": 96.0,
+   "computed_frac": 1.0,
+   "refresh_requests_per_trip": 0.0,
+   "net_extra_executions_per_trip": 0.0
+  },
+  "A1-G2": {
+   "coverage": 0.9995833333333334,
+   "coverage_abrupt": 1.0,
+   "coverage_progressive": 0.9991666666666668,
+   "delay_s": 1.6250033386752138,
+   "alerts_per_trip": 2.69,
+   "off_required_per_trip": 0.034166666666666665,
+   "off_normal_per_trip": 0.0,
+   "off_attention_per_trip": 0.0,
+   "off_borderline_per_trip": 0.034166666666666665,
+   "off_critical_preonset_per_trip": 0.0,
+   "repeats_in_required_per_trip": 0.6566666666666666,
+   "redundant_class_per_trip": 0.7075,
+   "sar": 0.01182552138753102,
+   "dominant_reused_frac": 0.09542283780949824,
+   "executions_per_episode": 42.65173611111111,
+   "computed_frac": 0.44428891782407404,
+   "refresh_requests_per_trip": 0.0,
+   "net_extra_executions_per_trip": 0.0
+  },
+  "A2T-G1": {
+   "coverage": 0.9104166666666667,
+   "coverage_abrupt": 0.9150000000000001,
+   "coverage_progressive": 0.9058333333333334,
+   "delay_s": 1.594394616879677,
+   "alerts_per_trip": 2.8500000000000005,
+   "off_required_per_trip": 0.21416666666666667,
+   "off_normal_per_trip": 0.0,
+   "off_attention_per_trip": 0.0,
+   "off_borderline_per_trip": 0.21416666666666667,
+   "off_critical_preonset_per_trip": 0.0,
+   "repeats_in_required_per_trip": 0.815,
+   "redundant_class_per_trip": 0.7108333333333333,
+   "sar": 0.006010041475028094,
+   "dominant_reused_frac": 0.053031096708924384,
+   "executions_per_episode": 42.67763888888889,
+   "computed_frac": 0.4445587384259259,
+   "refresh_requests_per_trip": 0.5091666666666668,
+   "net_extra_executions_per_trip": 0.3008333333333333
+  }
+ },
+ "contrasts": [
+  {
+   "contrast": "A1 \u2212 REF",
+   "isolates": "seletividade em A1 (mesma regra e guarda; s\u00f3 a computa\u00e7\u00e3o difere)",
+   "diffs": {
+    "coverage": {
+     "n": 60,
+     "mean": -0.0024999999999999966,
+     "ci95": [
+      -0.005280653502021613,
+      0.0002806535020216205
+     ]
+    },
+    "coverage_abrupt": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      -0.0023293751738534857,
+      0.0023293751738534857
+     ]
+    },
+    "coverage_progressive": {
+     "n": 60,
+     "mean": -0.005000000000000001,
+     "ci95": [
+      -0.009480642609279433,
+      -0.0005193573907205686
+     ]
+    },
+    "delay_s": {
+     "n": 60,
+     "mean": -0.003289611835858904,
+     "ci95": [
+      -0.007001949932388037,
+      0.00042272626067022976
+     ]
+    },
+    "alerts_per_trip": {
+     "n": 60,
+     "mean": 0.006666666666666672,
+     "ci95": [
+      0.0017436510397847481,
+      0.011589682293548596
+     ]
+    },
+    "off_required_per_trip": {
+     "n": 60,
+     "mean": -0.010833333333333339,
+     "ci95": [
+      -0.016582534538800202,
+      -0.005084132127866475
+     ]
+    },
+    "off_normal_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "off_attention_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "off_borderline_per_trip": {
+     "n": 60,
+     "mean": -0.010833333333333339,
+     "ci95": [
+      -0.016582534538800202,
+      -0.005084132127866475
+     ]
+    },
+    "off_critical_preonset_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "repeats_in_required_per_trip": {
+     "n": 60,
+     "mean": 0.022500000000000003,
+     "ci95": [
+      0.013652972984914667,
+      0.031347027015085335
+     ]
+    },
+    "redundant_class_per_trip": {
+     "n": 60,
+     "mean": -0.034166666666666665,
+     "ci95": [
+      -0.048043891976416155,
+      -0.020289441356917175
+     ]
+    },
+    "sar": {
+     "n": 60,
+     "mean": 0.013664419399056793,
+     "ci95": [
+      0.009800469331307304,
+      0.017528369466806283
+     ]
+    },
+    "dominant_reused_frac": {
+     "n": 60,
+     "mean": 0.07888213360527427,
+     "ci95": [
+      0.06869644197975068,
+      0.08906782523079786
+     ]
+    },
+    "executions_per_episode": {
+     "n": 60,
+     "mean": -53.348263888888894,
+     "ci95": [
+      -53.89278070820149,
+      -52.803747069576296
+     ]
+    },
+    "computed_frac": {
+     "n": 60,
+     "mean": -0.5557110821759259,
+     "ci95": [
+      -0.5613831323770988,
+      -0.550039031974753
+     ]
+    },
+    "refresh_requests_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "net_extra_executions_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "contrast": "A2 \u2212 A2-all",
+   "isolates": "seletividade em A2 (mesma regra e guarda; s\u00f3 a computa\u00e7\u00e3o difere)",
+   "diffs": {
+    "coverage": {
+     "n": 60,
+     "mean": 0.01708333333333334,
+     "ci95": [
+      0.009227805513651178,
+      0.024938861153015503
+     ]
+    },
+    "coverage_abrupt": {
+     "n": 60,
+     "mean": 0.013333333333333327,
+     "ci95": [
+      0.003487302079569498,
+      0.023179364587097157
+     ]
+    },
+    "coverage_progressive": {
+     "n": 60,
+     "mean": 0.02083333333333333,
+     "ci95": [
+      0.008889368905541607,
+      0.03277729776112505
+     ]
+    },
+    "delay_s": {
+     "n": 60,
+     "mean": 0.017814911071701293,
+     "ci95": [
+      0.0005928517527447053,
+      0.03503697039065788
+     ]
+    },
+    "alerts_per_trip": {
+     "n": 60,
+     "mean": -0.09249999999999999,
+     "ci95": [
+      -0.11577336078081328,
+      -0.06922663921918669
+     ]
+    },
+    "off_required_per_trip": {
+     "n": 60,
+     "mean": -0.0025000000000000005,
+     "ci95": [
+      -0.0052806535020216185,
+      0.00028065350202161705
+     ]
+    },
+    "off_normal_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "off_attention_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "off_borderline_per_trip": {
+     "n": 60,
+     "mean": -0.0025000000000000005,
+     "ci95": [
+      -0.0052806535020216185,
+      0.00028065350202161705
+     ]
+    },
+    "off_critical_preonset_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "repeats_in_required_per_trip": {
+     "n": 60,
+     "mean": -0.12416666666666668,
+     "ci95": [
+      -0.14704815903565377,
+      -0.10128517429767957
+     ]
+    },
+    "redundant_class_per_trip": {
+     "n": 60,
+     "mean": -0.08583333333333334,
+     "ci95": [
+      -0.10959885893569082,
+      -0.062067807730975866
+     ]
+    },
+    "sar": {
+     "n": 60,
+     "mean": 0.0027663670738731277,
+     "ci95": [
+      0.0006828879473995916,
+      0.004849846200346664
+     ]
+    },
+    "dominant_reused_frac": {
+     "n": 60,
+     "mean": 0.06781381796829393,
+     "ci95": [
+      0.057801381709309214,
+      0.07782625422727864
+     ]
+    },
+    "executions_per_episode": {
+     "n": 60,
+     "mean": -53.32236111111111,
+     "ci95": [
+      -53.8687407411102,
+      -52.77598148111201
+     ]
+    },
+    "computed_frac": {
+     "n": 60,
+     "mean": -0.555441261574074,
+     "ci95": [
+      -0.5611327160532312,
+      -0.5497498070949168
+     ]
+    },
+    "refresh_requests_per_trip": {
+     "n": 60,
+     "mean": 0.5091666666666668,
+     "ci95": [
+      0.4490303527427651,
+      0.5693029805905684
+     ]
+    },
+    "net_extra_executions_per_trip": {
+     "n": 60,
+     "mean": 0.3008333333333333,
+     "ci95": [
+      0.25919731319141764,
+      0.3424693534752489
+     ]
+    }
+   }
+  },
+  {
+   "contrast": "A2T \u2212 A2",
+   "isolates": "rel\u00f3gio da guarda de A2 (por quadro vs. s\u00f3 quando consultada)",
+   "diffs": {
+    "coverage": {
+     "n": 60,
+     "mean": 0.11416666666666667,
+     "ci95": [
+      0.10086847073391272,
+      0.1274648625994206
+     ]
+    },
+    "coverage_abrupt": {
+     "n": 60,
+     "mean": 0.1275,
+     "ci95": [
+      0.10880322696201566,
+      0.14619677303798434
+     ]
+    },
+    "coverage_progressive": {
+     "n": 60,
+     "mean": 0.10083333333333333,
+     "ci95": [
+      0.08271629439724679,
+      0.11895037226941987
+     ]
+    },
+    "delay_s": {
+     "n": 60,
+     "mean": -0.1933937467014259,
+     "ci95": [
+      -0.2142402808078563,
+      -0.1725472125949955
+     ]
+    },
+    "alerts_per_trip": {
+     "n": 60,
+     "mean": 0.615,
+     "ci95": [
+      0.5626382573781632,
+      0.6673617426218368
+     ]
+    },
+    "off_required_per_trip": {
+     "n": 60,
+     "mean": 0.0016666666666666668,
+     "ci95": [
+      -0.0006235565561974585,
+      0.003956889889530792
+     ]
+    },
+    "off_normal_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "off_attention_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "off_borderline_per_trip": {
+     "n": 60,
+     "mean": 0.0016666666666666668,
+     "ci95": [
+      -0.0006235565561974585,
+      0.003956889889530792
+     ]
+    },
+    "off_critical_preonset_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "repeats_in_required_per_trip": {
+     "n": 60,
+     "mean": 0.38499999999999995,
+     "ci95": [
+      0.3444996742706828,
+      0.4255003257293171
+     ]
+    },
+    "redundant_class_per_trip": {
+     "n": 60,
+     "mean": 0.28833333333333333,
+     "ci95": [
+      0.2446697150328705,
+      0.33199695163379617
+     ]
+    },
+    "sar": {
+     "n": 60,
+     "mean": 0.003164626084614551,
+     "ci95": [
+      0.0006542758041630332,
+      0.0056749763650660685
+     ]
+    },
+    "dominant_reused_frac": {
+     "n": 60,
+     "mean": 0.008596363483389236,
+     "ci95": [
+      0.0010532688534417517,
+      0.01613945811333672
+     ]
+    },
+    "executions_per_episode": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "computed_frac": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "refresh_requests_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "net_extra_executions_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "contrast": "A1-G2 \u2212 REF-G2",
+   "isolates": "seletividade em A1 com a guarda de A2 (s\u00f3 a computa\u00e7\u00e3o difere)",
+   "diffs": {
+    "coverage": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "coverage_abrupt": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "coverage_progressive": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "delay_s": {
+     "n": 60,
+     "mean": 0.00013020833333333704,
+     "ci95": [
+      -1.461736989695966e-05,
+      0.00027503403656363375
+     ]
+    },
+    "alerts_per_trip": {
+     "n": 60,
+     "mean": 0.05166666666666666,
+     "ci95": [
+      0.03657658187122201,
+      0.06675675146211131
+     ]
+    },
+    "off_required_per_trip": {
+     "n": 60,
+     "mean": -0.0024999999999999996,
+     "ci95": [
+      -0.005280653502021617,
+      0.0002806535020216175
+     ]
+    },
+    "off_normal_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "off_attention_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "off_borderline_per_trip": {
+     "n": 60,
+     "mean": -0.0024999999999999996,
+     "ci95": [
+      -0.005280653502021617,
+      0.0002806535020216175
+     ]
+    },
+    "off_critical_preonset_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "repeats_in_required_per_trip": {
+     "n": 60,
+     "mean": 0.05416666666666667,
+     "ci95": [
+      0.03956542906981555,
+      0.06876790426351778
+     ]
+    },
+    "redundant_class_per_trip": {
+     "n": 60,
+     "mean": 0.005833333333333335,
+     "ci95": [
+      -0.005834875604274704,
+      0.017501542270941375
+     ]
+    },
+    "sar": {
+     "n": 60,
+     "mean": 0.01182552138753102,
+     "ci95": [
+      0.00833338339667686,
+      0.01531765937838518
+     ]
+    },
+    "dominant_reused_frac": {
+     "n": 60,
+     "mean": 0.09542283780949824,
+     "ci95": [
+      0.08388148731301118,
+      0.10696418830598531
+     ]
+    },
+    "executions_per_episode": {
+     "n": 60,
+     "mean": -53.348263888888894,
+     "ci95": [
+      -53.89278070820149,
+      -52.803747069576296
+     ]
+    },
+    "computed_frac": {
+     "n": 60,
+     "mean": -0.5557110821759259,
+     "ci95": [
+      -0.5613831323770988,
+      -0.550039031974753
+     ]
+    },
+    "refresh_requests_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "net_extra_executions_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "contrast": "A2T \u2212 A1-G2",
+   "isolates": "escore de decis\u00e3o: R_E/W=8 com OSSL vs. \u00faltimo p (mesma guarda, rel\u00f3gio e MHEG)",
+   "diffs": {
+    "coverage": {
+     "n": 60,
+     "mean": 0.000416666666666667,
+     "ci95": [
+      -0.00040000000000000067,
+      0.0012333333333333348
+     ]
+    },
+    "coverage_abrupt": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "coverage_progressive": {
+     "n": 60,
+     "mean": 0.000833333333333334,
+     "ci95": [
+      -0.0008000000000000013,
+      0.0024666666666666695
+     ]
+    },
+    "delay_s": {
+     "n": 60,
+     "mean": 0.0796407585470085,
+     "ci95": [
+      0.07697414160884748,
+      0.08230737548516952
+     ]
+    },
+    "alerts_per_trip": {
+     "n": 60,
+     "mean": 0.35833333333333334,
+     "ci95": [
+      0.31173612513717547,
+      0.4049305415294912
+     ]
+    },
+    "off_required_per_trip": {
+     "n": 60,
+     "mean": -0.029166666666666667,
+     "ci95": [
+      -0.0506792587835104,
+      -0.0076540745498229305
+     ]
+    },
+    "off_normal_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "off_attention_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "off_borderline_per_trip": {
+     "n": 60,
+     "mean": -0.029166666666666667,
+     "ci95": [
+      -0.0506792587835104,
+      -0.0076540745498229305
+     ]
+    },
+    "off_critical_preonset_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "repeats_in_required_per_trip": {
+     "n": 60,
+     "mean": 0.3866666666666667,
+     "ci95": [
+      0.3442319546560086,
+      0.42910137867732484
+     ]
+    },
+    "redundant_class_per_trip": {
+     "n": 60,
+     "mean": 0.5549999999999999,
+     "ci95": [
+      0.4737151524533756,
+      0.6362848475466243
+     ]
+    },
+    "sar": {
+     "n": 60,
+     "mean": -0.005894528229043342,
+     "ci95": [
+      -0.009273274566754497,
+      -0.0025157818913321872
+     ]
+    },
+    "dominant_reused_frac": {
+     "n": 60,
+     "mean": -0.01901265635781506,
+     "ci95": [
+      -0.03010133116834964,
+      -0.007923981547280485
+     ]
+    },
+    "executions_per_episode": {
+     "n": 60,
+     "mean": 0.02590277777777743,
+     "ci95": [
+      0.021358291504550285,
+      0.030447264051004577
+     ]
+    },
+    "computed_frac": {
+     "n": 60,
+     "mean": 0.00026982060185184916,
+     "ci95": [
+      0.0002224822031724004,
+      0.0003171590005312979
+     ]
+    },
+    "refresh_requests_per_trip": {
+     "n": 60,
+     "mean": 0.5091666666666668,
+     "ci95": [
+      0.4490303527427651,
+      0.5693029805905684
+     ]
+    },
+    "net_extra_executions_per_trip": {
+     "n": 60,
+     "mean": 0.3008333333333333,
+     "ci95": [
+      0.25919731319141764,
+      0.3424693534752489
+     ]
+    }
+   }
+  },
+  {
+   "contrast": "A2T-G1 \u2212 A1",
+   "isolates": "escore de decis\u00e3o com a guarda de A1 (mesma guarda, rel\u00f3gio e MHEG)",
+   "diffs": {
+    "coverage": {
+     "n": 60,
+     "mean": 0.030416666666666654,
+     "ci95": [
+      0.02153966369648691,
+      0.0392936696368464
+     ]
+    },
+    "coverage_abrupt": {
+     "n": 60,
+     "mean": 0.037500000000000006,
+     "ci95": [
+      0.025037298585231522,
+      0.04996270141476849
+     ]
+    },
+    "coverage_progressive": {
+     "n": 60,
+     "mean": 0.02333333333333333,
+     "ci95": [
+      0.008886198714948529,
+      0.03778046795171813
+     ]
+    },
+    "delay_s": {
+     "n": 60,
+     "mean": 0.1355715337820925,
+     "ci95": [
+      0.12109692651849302,
+      0.15004614104569197
+     ]
+    },
+    "alerts_per_trip": {
+     "n": 60,
+     "mean": 0.0725,
+     "ci95": [
+      0.050844952702745534,
+      0.09415504729725446
+     ]
+    },
+    "off_required_per_trip": {
+     "n": 60,
+     "mean": -0.22833333333333333,
+     "ci95": [
+      -0.26275505708321795,
+      -0.19391160958344872
+     ]
+    },
+    "off_normal_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "off_attention_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "off_borderline_per_trip": {
+     "n": 60,
+     "mean": -0.22833333333333333,
+     "ci95": [
+      -0.26275505708321795,
+      -0.19391160958344872
+     ]
+    },
+    "off_critical_preonset_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "repeats_in_required_per_trip": {
+     "n": 60,
+     "mean": 0.23999999999999996,
+     "ci95": [
+      0.21187333733728128,
+      0.2681266626627186
+     ]
+    },
+    "redundant_class_per_trip": {
+     "n": 60,
+     "mean": -0.24000000000000002,
+     "ci95": [
+      -0.2948665520246484,
+      -0.18513344797535167
+     ]
+    },
+    "sar": {
+     "n": 60,
+     "mean": -0.0076543779240286994,
+     "ci95": [
+      -0.011089086123197492,
+      -0.004219669724859907
+     ]
+    },
+    "dominant_reused_frac": {
+     "n": 60,
+     "mean": -0.025851036896349898,
+     "ci95": [
+      -0.03545148604169315,
+      -0.016250587751006646
+     ]
+    },
+    "executions_per_episode": {
+     "n": 60,
+     "mean": 0.02590277777777743,
+     "ci95": [
+      0.021358291504550285,
+      0.030447264051004577
+     ]
+    },
+    "computed_frac": {
+     "n": 60,
+     "mean": 0.00026982060185184916,
+     "ci95": [
+      0.0002224822031724004,
+      0.0003171590005312979
+     ]
+    },
+    "refresh_requests_per_trip": {
+     "n": 60,
+     "mean": 0.5091666666666668,
+     "ci95": [
+      0.4490303527427651,
+      0.5693029805905684
+     ]
+    },
+    "net_extra_executions_per_trip": {
+     "n": 60,
+     "mean": 0.3008333333333333,
+     "ci95": [
+      0.25919731319141764,
+      0.3424693534752489
+     ]
+    }
+   }
+  },
+  {
+   "contrast": "A1-G2 \u2212 A1",
+   "isolates": "par\u00e2metros da guarda: os de A2 vs. os de A1 (mesmo escore e MHEG)",
+   "diffs": {
+    "coverage": {
+     "n": 60,
+     "mean": 0.11958333333333333,
+     "ci95": [
+      0.09333023998138451,
+      0.14583642668528216
+     ]
+    },
+    "coverage_abrupt": {
+     "n": 60,
+     "mean": 0.1225,
+     "ci95": [
+      0.09035588859051966,
+      0.15464411140948034
+     ]
+    },
+    "coverage_progressive": {
+     "n": 60,
+     "mean": 0.11666666666666665,
+     "ci95": [
+      0.08983668652737187,
+      0.14349664680596144
+     ]
+    },
+    "delay_s": {
+     "n": 60,
+     "mean": 0.1661802555776294,
+     "ci95": [
+      0.1476462648621364,
+      0.18471424629312239
+     ]
+    },
+    "alerts_per_trip": {
+     "n": 60,
+     "mean": -0.0875,
+     "ci95": [
+      -0.13228371437750924,
+      -0.04271628562249076
+     ]
+    },
+    "off_required_per_trip": {
+     "n": 60,
+     "mean": -0.40833333333333327,
+     "ci95": [
+      -0.4853496301877498,
+      -0.33131703647891675
+     ]
+    },
+    "off_normal_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "off_attention_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "off_borderline_per_trip": {
+     "n": 60,
+     "mean": -0.40833333333333327,
+     "ci95": [
+      -0.4853496301877498,
+      -0.33131703647891675
+     ]
+    },
+    "off_critical_preonset_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "repeats_in_required_per_trip": {
+     "n": 60,
+     "mean": 0.08166666666666669,
+     "ci95": [
+      0.03275163676113424,
+      0.13058169657219915
+     ]
+    },
+    "redundant_class_per_trip": {
+     "n": 60,
+     "mean": -0.24333333333333332,
+     "ci95": [
+      -0.3086168171405243,
+      -0.17804984952614233
+     ]
+    },
+    "sar": {
+     "n": 60,
+     "mean": -0.0018388980115257717,
+     "ci95": [
+      -0.005605961903905115,
+      0.001928165880853572
+     ]
+    },
+    "dominant_reused_frac": {
+     "n": 60,
+     "mean": 0.01654070420422394,
+     "ci95": [
+      0.004572623524163412,
+      0.028508784884284467
+     ]
+    },
+    "executions_per_episode": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "computed_frac": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "refresh_requests_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "net_extra_executions_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "contrast": "A2 \u2212 A1",
+   "isolates": "A2 vs. A1 congelados (difere em escore, limiares, A_max, rel\u00f3gio e computa\u00e7\u00e3o)",
+   "diffs": {
+    "coverage": {
+     "n": 60,
+     "mean": 0.005833333333333331,
+     "ci95": [
+      -0.028190033235732576,
+      0.039856699902399234
+     ]
+    },
+    "coverage_abrupt": {
+     "n": 60,
+     "mean": -0.004999999999999993,
+     "ci95": [
+      -0.04402659385916976,
+      0.03402659385916978
+     ]
+    },
+    "coverage_progressive": {
+     "n": 60,
+     "mean": 0.016666666666666666,
+     "ci95": [
+      -0.01886425936026725,
+      0.05219759269360058
+     ]
+    },
+    "delay_s": {
+     "n": 60,
+     "mean": 0.43921476082606375,
+     "ci95": [
+      0.41560149257776463,
+      0.4628280290743629
+     ]
+    },
+    "alerts_per_trip": {
+     "n": 60,
+     "mean": -0.3441666666666666,
+     "ci95": [
+      -0.38897864276130667,
+      -0.29935469057202657
+     ]
+    },
+    "off_required_per_trip": {
+     "n": 60,
+     "mean": -0.43916666666666665,
+     "ci95": [
+      -0.5279000143259166,
+      -0.3504333190074167
+     ]
+    },
+    "off_normal_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "off_attention_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "off_borderline_per_trip": {
+     "n": 60,
+     "mean": -0.43916666666666665,
+     "ci95": [
+      -0.5279000143259166,
+      -0.3504333190074167
+     ]
+    },
+    "off_critical_preonset_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "repeats_in_required_per_trip": {
+     "n": 60,
+     "mean": 0.0833333333333333,
+     "ci95": [
+      0.03550072344490854,
+      0.13116594322175806
+     ]
+    },
+    "redundant_class_per_trip": {
+     "n": 60,
+     "mean": 0.023333333333333338,
+     "ci95": [
+      -0.06614216868478107,
+      0.11280883535144773
+     ]
+    },
+    "sar": {
+     "n": 60,
+     "mean": -0.010898052325183665,
+     "ci95": [
+      -0.014851537364665258,
+      -0.006944567285702073
+     ]
+    },
+    "dominant_reused_frac": {
+     "n": 60,
+     "mean": -0.011068315636980358,
+     "ci95": [
+      -0.022693722854859707,
+      0.0005570915808989912
+     ]
+    },
+    "executions_per_episode": {
+     "n": 60,
+     "mean": 0.02590277777777743,
+     "ci95": [
+      0.021358291504550285,
+      0.030447264051004577
+     ]
+    },
+    "computed_frac": {
+     "n": 60,
+     "mean": 0.00026982060185184916,
+     "ci95": [
+      0.0002224822031724004,
+      0.0003171590005312979
+     ]
+    },
+    "refresh_requests_per_trip": {
+     "n": 60,
+     "mean": 0.5091666666666668,
+     "ci95": [
+      0.4490303527427651,
+      0.5693029805905684
+     ]
+    },
+    "net_extra_executions_per_trip": {
+     "n": 60,
+     "mean": 0.3008333333333333,
+     "ci95": [
+      0.25919731319141764,
+      0.3424693534752489
+     ]
+    }
+   }
+  },
+  {
+   "contrast": "A2 \u2212 REF",
+   "isolates": "A2 congelado vs. refer\u00eancia simples",
+   "diffs": {
+    "coverage": {
+     "n": 60,
+     "mean": 0.0033333333333333344,
+     "ci95": [
+      -0.029864689773920428,
+      0.036531356440587096
+     ]
+    },
+    "coverage_abrupt": {
+     "n": 60,
+     "mean": -0.004999999999999993,
+     "ci95": [
+      -0.04367744930506356,
+      0.03367744930506358
+     ]
+    },
+    "coverage_progressive": {
+     "n": 60,
+     "mean": 0.011666666666666665,
+     "ci95": [
+      -0.022597061801091195,
+      0.045930395134424526
+     ]
+    },
+    "delay_s": {
+     "n": 60,
+     "mean": 0.43592514899020485,
+     "ci95": [
+      0.4124987480918882,
+      0.4593515498885215
+     ]
+    },
+    "alerts_per_trip": {
+     "n": 60,
+     "mean": -0.3375,
+     "ci95": [
+      -0.3816123021133574,
+      -0.29338769788664265
+     ]
+    },
+    "off_required_per_trip": {
+     "n": 60,
+     "mean": -0.45,
+     "ci95": [
+      -0.5410246381248655,
+      -0.35897536187513457
+     ]
+    },
+    "off_normal_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "off_attention_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "off_borderline_per_trip": {
+     "n": 60,
+     "mean": -0.45,
+     "ci95": [
+      -0.5410246381248655,
+      -0.35897536187513457
+     ]
+    },
+    "off_critical_preonset_per_trip": {
+     "n": 60,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "repeats_in_required_per_trip": {
+     "n": 60,
+     "mean": 0.10583333333333332,
+     "ci95": [
+      0.056414791291385255,
+      0.1552518753752814
+     ]
+    },
+    "redundant_class_per_trip": {
+     "n": 60,
+     "mean": -0.010833333333333327,
+     "ci95": [
+      -0.10066062640196399,
+      0.07899395973529733
+     ]
+    },
+    "sar": {
+     "n": 60,
+     "mean": 0.0027663670738731277,
+     "ci95": [
+      0.0006828879473995916,
+      0.004849846200346664
+     ]
+    },
+    "dominant_reused_frac": {
+     "n": 60,
+     "mean": 0.06781381796829393,
+     "ci95": [
+      0.057801381709309214,
+      0.07782625422727864
+     ]
+    },
+    "executions_per_episode": {
+     "n": 60,
+     "mean": -53.32236111111111,
+     "ci95": [
+      -53.8687407411102,
+      -52.77598148111201
+     ]
+    },
+    "computed_frac": {
+     "n": 60,
+     "mean": -0.555441261574074,
+     "ci95": [
+      -0.5611327160532312,
+      -0.5497498070949168
+     ]
+    },
+    "refresh_requests_per_trip": {
+     "n": 60,
+     "mean": 0.5091666666666668,
+     "ci95": [
+      0.4490303527427651,
+      0.5693029805905684
+     ]
+    },
+    "net_extra_executions_per_trip": {
+     "n": 60,
+     "mean": 0.3008333333333333,
+     "ci95": [
+      0.25919731319141764,
+      0.3424693534752489
+     ]
+    }
+   }
+  }
+ ],
+ "pooled": {
+  "REF": {
+   "n_detected": 2118,
+   "delay_p50_s": 1.71875,
+   "delay_p90_s": 2.8125,
+   "n_alerts": 3325,
+   "dominant_age_p50_frames": 0.0,
+   "dominant_age_p90_frames": 0.0,
+   "last_compute_age_mean_frames": 0.0,
+   "window_reused_mean": null
+  },
+  "A1": {
+   "n_detected": 2112,
+   "delay_p50_s": 1.6145833333333335,
+   "delay_p90_s": 2.8125,
+   "n_alerts": 3333,
+   "dominant_age_p50_frames": 0.0,
+   "dominant_age_p90_frames": 0.0,
+   "last_compute_age_mean_frames": 0.17641764176417643,
+   "window_reused_mean": null
+  },
+  "A2": {
+   "n_detected": 2126,
+   "delay_p50_s": 2.291666666666667,
+   "delay_p90_s": 3.4375,
+   "n_alerts": 2920,
+   "dominant_age_p50_frames": 0.0,
+   "dominant_age_p90_frames": 7.0,
+   "last_compute_age_mean_frames": 0.2356164383561644,
+   "window_reused_mean": 0.1267123287671233
+  },
+  "A2-all": {
+   "n_detected": 2085,
+   "delay_p50_s": 2.291666666666667,
+   "delay_p90_s": 3.4375,
+   "n_alerts": 3031,
+   "dominant_age_p50_frames": 0.0,
+   "dominant_age_p90_frames": 7.0,
+   "last_compute_age_mean_frames": 0.0,
+   "window_reused_mean": 0.0
+  },
+  "A2T": {
+   "n_detected": 2400,
+   "delay_p50_s": 1.5104166666666667,
+   "delay_p90_s": 3.229166666666667,
+   "n_alerts": 3658,
+   "dominant_age_p50_frames": 0.0,
+   "dominant_age_p90_frames": 7.0,
+   "last_compute_age_mean_frames": 0.19218151995626026,
+   "window_reused_mean": 0.13152679059595407
+  },
+  "REF-G2": {
+   "n_detected": 2399,
+   "delay_p50_s": 0.9375,
+   "delay_p90_s": 3.125,
+   "n_alerts": 3166,
+   "dominant_age_p50_frames": 0.0,
+   "dominant_age_p90_frames": 0.0,
+   "last_compute_age_mean_frames": 0.0,
+   "window_reused_mean": null
+  },
+  "A1-G2": {
+   "n_detected": 2399,
+   "delay_p50_s": 0.9375,
+   "delay_p90_s": 3.125,
+   "n_alerts": 3228,
+   "dominant_age_p50_frames": 0.0,
+   "dominant_age_p90_frames": 0.0,
+   "last_compute_age_mean_frames": 0.241635687732342,
+   "window_reused_mean": null
+  },
+  "A2T-G1": {
+   "n_detected": 2185,
+   "delay_p50_s": 0.7291666666666667,
+   "delay_p90_s": 3.0208333333333335,
+   "n_alerts": 3420,
+   "dominant_age_p50_frames": 0.0,
+   "dominant_age_p90_frames": 7.0,
+   "last_compute_age_mean_frames": 0.14883040935672515,
+   "window_reused_mean": 0.13289473684210526
+  }
+ },
+ "per_recipe_off_required_per_100ep": {
+  "REF": {
+   "A01": 0.0,
+   "A02": 0.0,
+   "A03": 0.0,
+   "C01": 0.0,
+   "C02": 0.0,
+   "C03": 0.0,
+   "C04": 0.0,
+   "C05": 0.0,
+   "C06": 0.0,
+   "C07": 0.0,
+   "C08": 0.0,
+   "C09": 0.0,
+   "C10": 0.0,
+   "L01": 23.6,
+   "L02": 5.52,
+   "L03": 38.05,
+   "N01": 0.0,
+   "N02": 0.0,
+   "N03": 0.0
+  },
+  "A1": {
+   "A01": 0.0,
+   "A02": 0.0,
+   "A03": 0.0,
+   "C01": 0.0,
+   "C02": 0.0,
+   "C03": 0.0,
+   "C04": 0.0,
+   "C05": 0.0,
+   "C06": 0.0,
+   "C07": 0.0,
+   "C08": 0.0,
+   "C09": 0.0,
+   "C10": 0.0,
+   "L01": 23.22,
+   "L02": 5.52,
+   "L03": 36.83,
+   "N01": 0.0,
+   "N02": 0.0,
+   "N03": 0.0
+  },
+  "A2": {
+   "A01": 0.0,
+   "A02": 0.0,
+   "A03": 0.0,
+   "C01": 0.0,
+   "C02": 0.0,
+   "C03": 0.0,
+   "C04": 0.0,
+   "C05": 0.0,
+   "C06": 0.0,
+   "C07": 0.0,
+   "C08": 0.0,
+   "C09": 0.0,
+   "C10": 0.0,
+   "L01": 0.0,
+   "L02": 0.0,
+   "L03": 0.49,
+   "N01": 0.0,
+   "N02": 0.0,
+   "N03": 0.0
+  },
+  "A2-all": {
+   "A01": 0.0,
+   "A02": 0.0,
+   "A03": 0.0,
+   "C01": 0.0,
+   "C02": 0.0,
+   "C03": 0.0,
+   "C04": 0.0,
+   "C05": 0.0,
+   "C06": 0.0,
+   "C07": 0.0,
+   "C08": 0.0,
+   "C09": 0.0,
+   "C10": 0.0,
+   "L01": 0.0,
+   "L02": 0.0,
+   "L03": 0.85,
+   "N01": 0.0,
+   "N02": 0.0,
+   "N03": 0.0
+  },
+  "A2T": {
+   "A01": 0.0,
+   "A02": 0.0,
+   "A03": 0.0,
+   "C01": 0.0,
+   "C02": 0.0,
+   "C03": 0.0,
+   "C04": 0.0,
+   "C05": 0.0,
+   "C06": 0.0,
+   "C07": 0.0,
+   "C08": 0.0,
+   "C09": 0.0,
+   "C10": 0.0,
+   "L01": 0.0,
+   "L02": 0.0,
+   "L03": 0.73,
+   "N01": 0.0,
+   "N02": 0.0,
+   "N03": 0.0
+  },
+  "REF-G2": {
+   "A01": 0.0,
+   "A02": 0.0,
+   "A03": 0.0,
+   "C01": 0.0,
+   "C02": 0.0,
+   "C03": 0.0,
+   "C04": 0.0,
+   "C05": 0.0,
+   "C06": 0.0,
+   "C07": 0.0,
+   "C08": 0.0,
+   "C09": 0.0,
+   "C10": 0.0,
+   "L01": 1.0,
+   "L02": 0.51,
+   "L03": 3.9,
+   "N01": 0.0,
+   "N02": 0.0,
+   "N03": 0.0
+  },
+  "A1-G2": {
+   "A01": 0.0,
+   "A02": 0.0,
+   "A03": 0.0,
+   "C01": 0.0,
+   "C02": 0.0,
+   "C03": 0.0,
+   "C04": 0.0,
+   "C05": 0.0,
+   "C06": 0.0,
+   "C07": 0.0,
+   "C08": 0.0,
+   "C09": 0.0,
+   "C10": 0.0,
+   "L01": 1.0,
+   "L02": 0.51,
+   "L03": 3.54,
+   "N01": 0.0,
+   "N02": 0.0,
+   "N03": 0.0
+  },
+  "A2T-G1": {
+   "A01": 0.0,
+   "A02": 0.0,
+   "A03": 0.0,
+   "C01": 0.0,
+   "C02": 0.0,
+   "C03": 0.0,
+   "C04": 0.0,
+   "C05": 0.0,
+   "C06": 0.0,
+   "C07": 0.0,
+   "C08": 0.0,
+   "C09": 0.0,
+   "C10": 0.0,
+   "L01": 8.74,
+   "L02": 1.93,
+   "L03": 20.98,
+   "N01": 0.0,
+   "N02": 0.0,
+   "N03": 0.0
+  }
+ },
+ "misses": {
+  "REF": {
+   "total": 282,
+   "or\u00e7amento esgotado antes do onset": 282
+  },
+  "A1": {
+   "total": 288,
+   "or\u00e7amento esgotado antes do onset": 288
+  },
+  "A2": {
+   "total": 274,
+   "outro (guarda ativa herdada, intervalo m\u00ednimo, escalonamento ou escore \u2260 p_sim)": 274
+  },
+  "A2-all": {
+   "total": 315,
+   "outro (guarda ativa herdada, intervalo m\u00ednimo, escalonamento ou escore \u2260 p_sim)": 315
+  },
+  "A2T": {},
+  "REF-G2": {
+   "total": 1,
+   "or\u00e7amento esgotado antes do onset": 1
+  },
+  "A1-G2": {
+   "total": 1,
+   "or\u00e7amento esgotado antes do onset": 1
+  },
+  "A2T-G1": {
+   "total": 215,
+   "or\u00e7amento esgotado antes do onset": 215
+  }
+ }
+}

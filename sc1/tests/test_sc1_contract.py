@@ -76,16 +76,65 @@ def test_progressive_peak_within_declared_range():
 
 # ---------------------------------------------------------------- tempo
 def test_onset_duration_and_transitions(sd):
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("rt", ROOT / "sc1/diagnostics/recipe_table.py")
     for e in sd.episodes:
         m = e.sit.meta; seq = sc1.sc1_sequence(e.recipe)
         has_ev = any(n != "ESTADO_NORMAL" for n, _, _ in seq)
         assert (m["event_start"] >= 0) == has_ev
         if has_ev and e.sit.hist_category != "Critico":
             beh = e.sit.behavioral
-            out = np.r_[0:max(0, m["event_start"] - 1), min(96, m["event_end"] + 2):96]
-            assert np.allclose(beh[out], sc1.BASE_LEVEL)        # base fora do evento (±suavização)
+            # suavização causal: nada muda antes do onset; efeito até event_end+2
+            out = np.r_[0:m["event_start"], min(96, m["event_end"] + 3):96]
+            assert np.allclose(beh[out], sc1.BASE_LEVEL)
+
+
+# ---------------------------------------------------------------- causalidade
+def test_smoothing_is_causal():
+    rng = np.random.default_rng(0)
+    b = rng.uniform(0, 1, 96)
+    y = sc1.causal_smooth(b)
+    for t in (0, 1, 2, 40, 95):
+        b2 = b.copy(); b2[t + 1:] = rng.uniform(0, 1, 95 - t)
+        assert np.array_equal(sc1.causal_smooth(b2)[:t + 1], y[:t + 1])
+    assert np.isclose(y[10], b[8:11].mean()) and y[0] == b[0] and np.isclose(y[1], b[:2].mean())
+
+
+def test_no_rise_before_onset(sd):
+    for e in sd.episodes:
+        on = e.sit.meta["event_start"]
+        if on > 0:
+            assert np.allclose(e.sit.behavioral[:on], sc1.BASE_LEVEL)
+            assert np.allclose(e.sit.reference[:on], np.clip(sc1.BASE_LEVEL + e.sit.context[:on], 0, 1))
+
+
+# ---------------------------------------------------------------- cauda persistente
+def test_tail_parameters_explicit_and_identical_to_v7():
+    import importlib.util
+    for rid, spec in sc1.SC1_RECIPES.items():
+        crit = sc1.HIST_RECIPES[rid]["categoria"] == "Critico"
+        assert ("tail" in spec) == crit
+    for rid in ("C01", "C04", "C06", "C10"):
+        rt = sc1.HIST_RECIPES[rid]["risk_target"]
+        for child in range(200):
+            base = np.full(96, 0.05, dtype=np.float32); base[30:50] = np.linspace(0.2, 0.9, 20)
+            segs = [(30, 50)]
+            np.random.seed(child); a = sc1._HIST_TAIL(base, segs, rt)
+            sc1._CURRENT["rid"] = rid; np.random.seed(child); b = sc1._sc1_tail(base, segs, rt)
+            sc1._CURRENT["rid"] = None
+            assert a[1] == b[1] and np.array_equal(a[0], b[0])
+    bad = copy.deepcopy(sc1.SC1_RECIPES); bad["C01"]["tail"]["extra"] = 1
+    with pytest.raises(AssertionError):
+        sc1.validate_recipes(bad)
+
+
+def test_tail_parameter_has_effect(monkeypatch):
+    rec = copy.deepcopy(sc1.SC1_RECIPES)
+    for r in rec.values():
+        if "tail" in r:
+            r["tail"]["p"] = 1.0
+    monkeypatch.setattr(sc1, "SC1_RECIPES", rec)
+    s = situation("C01")
+    assert s.meta["persistent_tail"] == 1
+    assert s.meta["base_curve"][-6:].min() >= 0.16 - 1e-6
 
 
 # ---------------------------------------------------------------- contexto
@@ -122,9 +171,21 @@ def test_seatbelt_term_excluded():
     for rid in ("C03", "C07"):
         s = situation(rid)
         on = s.meta["event_start"]
-        # a suavização de 3 quadros antecipa a subida em 1 quadro: verifica até onset-1
-        assert s.reference[:on - 1].max() <= sc1.BASE_LEVEL + 0.10 + 1e-6   # base + chuva
-        assert s.reference[on - 1] < 0.35                                   # sem +0.30 de cinto
+        assert s.reference[:on].max() <= sc1.BASE_LEVEL + 0.10 + 1e-6      # base + chuva, sem +0.30
+
+
+def test_recipe_table_context_matches_executed(sd):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("sc1_recipe_table", ROOT / "sc1/diagnostics/recipe_table.py")
+    rt = importlib.util.module_from_spec(spec); spec.loader.exec_module(rt)
+    seen = set()
+    for e in sd.episodes:
+        assert np.allclose(rt.executed_context_per_frame(e.recipe), sc1.context_level(e.sit.X))
+        seen.add(e.recipe)
+    for rid in set(sc1.SC1_RECIPES) - seen:                 # receitas não sorteadas na amostra
+        assert np.allclose(rt.executed_context_per_frame(rid), sc1.context_level(situation(rid).X))
+    rows = {r["ID"]: r for r in rt.build_rows()}
+    assert "noite" in rows["C02"]["contexto_executado"] and "→" not in rows["C02"]["contexto_executado"]
 
 
 def test_persistent_weather_and_light():
@@ -182,7 +243,11 @@ def test_random_channels_and_situation_match_history(sd, hist):
         elif a.recipe in ("C02", "C06", "C10"):
             assert set(diff) <= {20}                 # só o sinal de noite na cauda
         else:
-            assert diff == [] and np.array_equal(a.sit.behavioral, b.y_clean)
+            assert diff == []
+            # mesma curva comportamental (inclusive a cauda): a suavização centrada histórica
+            # aplicada à curva capturada reproduz bit a bit o y_frame_clean do E0
+            assert np.array_equal(sc1.historical_centered_smooth(a.sit.meta["base_curve"]), b.y_clean)
+        assert np.array_equal(a.sit.behavioral, sc1.causal_smooth(a.sit.meta["base_curve"]))
 
 
 def test_reserved_test_seeds_are_locked():

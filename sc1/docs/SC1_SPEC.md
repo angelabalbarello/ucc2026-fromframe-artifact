@@ -23,11 +23,22 @@ a condução. As categorias são definições experimentais, não recomendaçõe
 | **D. Referência de comunicação** | Evento que exige aviso, intervalo de correspondência e regras de perda e repetição (§3), definidos **só** pela situação, antes de qualquer braço | `communication_reference(situation)` |
 
 **Componente comportamental.** É a curva explícita da receita (§4), aplicada só no
-segmento comportamental, sobre a base 0.05, com a cauda persistente histórica dos
-críticos. É suavizada por um núcleo de 3 quadros, o que tem duas consequências medidas e
-testadas:
-- reduz em até cerca de 0.04 o pico de pulsos curtos (C01: 1.00 → 0.96);
-- antecipa a subida em 1 quadro.
+segmento comportamental, sobre a base 0.05, com a cauda persistente dos críticos
+(parâmetros explícitos, §4). É suavizada de forma **causal**: `comportamental(t)` é a média
+de `curva(t−2), curva(t−1), curva(t)` (menos quadros no início do episódio). Consequências
+medidas e testadas:
+- nada sobe antes do onset (o histórico, com núcleo centrado, antecipava a subida em 1
+  quadro);
+- `comportamental(t)` depende só da curva até `t` (teste de perturbação do futuro);
+- o pico de pulsos curtos cai em até cerca de 0.04 (C01: 1.00 → 0.96), como antes;
+- a subida atrasa em média 1 quadro em relação ao núcleo centrado.
+
+A curva antes da suavização é capturada na instância isolada do gerador, no ponto em que
+o v7 a passa ao gerador de olhar (depois da cauda), sem consumir sorteios. Aplicar a ela
+o núcleo centrado histórico reproduz bit a bit o `y_frame_clean` do E0 (testado), o que
+confirma que a situação é a mesma e só a suavização mudou. Os campos de `meta` herdados do
+gerador que medem cruzamentos (`onset_gap_*`, `detect_*`) continuam calculados sobre a
+curva centrada histórica e não são usados pelo SC1.
 
 **Contexto.** É aditivo, aplicado uma única vez, por quadro e depois da suavização:
 - valores: chuva +0.10, noite +0.07, trânsito congestionado +0.12;
@@ -88,10 +99,28 @@ está em `SC1_RECIPES.md` (gerada pelo código).
 | `event.peak` | pico do componente comportamental, antes do contexto e da suavização | por receita |
 | `event.spike` | degrau final de `sine_spike` | 0.15 |
 | `event.peak_lo`, `peak_hi` | faixa do pico sorteado dos progressivos | por receita |
+| `SMOOTHING_FRAMES` | suavização causal: média dos últimos k quadros | 3 |
+| `tail.p` | probabilidade de cauda persistente após o último segmento (só críticos) | 0.30 |
+| `tail.floor` | piso da cauda, sorteado | U(0.12, 0.24) |
+| `tail.start_level` | nível mínimo de início da cauda; início = max(último valor do segmento, piso, `start_level`); decaimento linear até o piso | min(0.90, alvo histórico): 0.89–0.90 por receita |
+| `tail.final_zone`, `tail.final_floor` | últimos quadros do episódio com piso sorteado | 6 quadros; U(0.16, 0.28) |
 | onset, duração e transições | vêm dos estados da situação | por receita |
 
 Validação: `validate_recipes()` rejeita chaves desconhecidas, evento declarado em receita
-sem segmento e segmento sem evento declarado. Nenhum parâmetro é ignorado em silêncio.
+sem segmento, segmento sem evento declarado, e cauda ausente em crítico ou presente em
+não crítico. Nenhum parâmetro é ignorado em silêncio.
+
+**Cauda persistente.** No v7 os valores vinham de constantes globais e de `risk_target`.
+No SC1 a função da instância isolada é substituída por uma que lê só `tail` da receita,
+com os mesmos valores numéricos e os mesmos sorteios, na mesma ordem. Testes: identidade
+com a função histórica em 200 sementes por receita; efeito do parâmetro (`p = 1` força a
+cauda e o piso final); e identidade dos canais `X` com o histórico em toda receita fora de
+L02/C02/C06/C10, o que só ocorre se a cauda for a mesma.
+
+**Tabela de receitas.** `SC1_RECIPES.md` é gerada da sequência **executada**
+(`sc1_sequence`, com chuva e noite persistentes), não da sequência histórica por bloco.
+Um teste confere, para toda receita, o contexto por quadro implicado pela tabela contra
+`context_level(X)` da situação gerada. A tabela inclui os parâmetros da cauda.
 
 ## 5. Decisões por receita
 
@@ -148,6 +177,10 @@ sem segmento e segmento sem evento declarado. Nenhum parâmetro é ignorado em s
    C02, C06 e C10.
 5. **`risk_target` substituído** por parâmetros explícitos e validados.
 6. **Termos de categoria e contabilização** declarados, com o nome "Limítrofe".
+7. **Suavização causal** no lugar do núcleo centrado, que deixava o escore de referência
+   subir 1 quadro antes do onset.
+8. **Cauda persistente** com parâmetros explícitos por receita, mesmos valores e sorteios.
+9. **Tabela de receitas** gerada do contexto efetivamente executado e testada contra ele.
 
 ## 8. O que continua sendo hipótese sintética (sensibilidade planejada)
 
@@ -165,30 +198,31 @@ sem segmento e segmento sem evento declarado. Nenhum parâmetro é ignorado em s
 
 ## 9. O que mudou na dificuldade
 
-Medido nas sementes de desenvolvimento 201–202; sem braços. A tabela completa está em
-`sc1/diagnostics/outputs/difficulty_table.md`.
+Medido nas sementes de desenvolvimento 201–202, com suavização causal; sem braços. A
+tabela completa está em `sc1/diagnostics/outputs/difficulty_table.md`.
 
-* **L02.**
-  - Pico com persona: mediana 0.85 → 0.46.
-  - Episódios com `p_sim` ≥ 0.65 em algum quadro: 90% → 0%.
-* **Separabilidade pelo máximo de `p_sim` por episódio (AUC).**
-  - Crítico contra Limítrofe: 0.972 → **1.000**.
-  - Atenção contra Normal: 0.48 → 0.97.
+* **Limítrofes continuam moderadas** (decisão mantida). L02: pico com persona, mediana
+  0.85 → 0.46; episódios com `p_sim` ≥ 0.65 em algum quadro: 90% → 0%. L01 e L03 ficam
+  como no histórico (medianas 0.49 e 0.52).
 * **Atenção** fica acima do normal, mas `p_sim` nunca chega a 0.55.
-* **Críticos com contexto.**
-  - Mais tempo acima de 0.65 (+0.03 a +0.05 da fração de quadros).
-  - O 1º cruzamento de 0.65 ocorre 0.1–0.3 s mais cedo.
-  - Os progressivos continuam cruzando 0.65 só 2.2–3.1 s após o onset (mediana).
-* **Consequência.**
-  - Em SC1, distinguir crítico de não crítico pela intensidade é trivial.
-  - A dificuldade restante está em atraso, ruído, frescor da evidência sob computação
-    seletiva e carga sob orçamento.
-  - As limítrofes só exercitam sensibilidade excessiva para limiares de quadro ≲ 0.55
-    (L03 tem 1,1% dos quadros ≥ 0.55); para limiares de 0.65 elas quase não desafiam os
-    métodos.
+* **Críticos.** Com contexto, mais tempo acima de 0.65 (+0.03 a +0.05 da fração de
+  quadros). Com a suavização causal, o 1º cruzamento de 0.65 nos abruptos passa de 0.31 s
+  para 0.42 s após o onset (mediana), porque a subida deixa de ser antecipada. Os
+  progressivos cruzam 0.65 só 2.3–3.3 s após o onset.
+* **Diagnóstico retrospectivo da amostra (AUC do máximo de `p_sim` no episódio
+  inteiro).** Crítico contra Normal e Atenção: 1.000 já no E0 e no SC1; contra Limítrofe:
+  0.972 → 1.000; Atenção contra Normal: 0.48 → 0.97.
 
-  Isso não é um defeito a corrigir pelo resultado dos braços. É uma propriedade do
-  contrato a decidir (ver a alternativa da L02 no §8).
+  Leitura: esta medida olha o episódio completo, depois de terminado. Ela descreve que,
+  nesta amostra, as intensidades máximas das categorias não se sobrepõem. **Não**
+  demonstra que a detecção causal seja trivial. Um método precisa decidir no instante t
+  só com o passado, sob ruído, atraso de subida (progressivos cruzam 0.65 2–3 s após o
+  onset), computação seletiva, guarda com estado entre episódios e orçamento por viagem.
+  O piloto (§11) mostra que, nesta amostra, perdas e atrasos dependem desses elementos.
+
+  Também não é um defeito a corrigir pelo resultado dos braços. A sobreposição entre
+  categorias é uma propriedade do contrato; a alternativa da L02 no §8 continua
+  registrada como sensibilidade, não adotada.
 
 ## 10. O que precisa ser congelado antes de comparar métodos
 
@@ -209,3 +243,10 @@ Medido nas sementes de desenvolvimento 201–202; sem braços. A tabela completa
 8. As sementes: desenvolvimento 12001–12010; teste 13001–13020, executado uma única vez;
    robustez 13101–13110.
 9. Quais alternativas do §8 entram como sensibilidade pré-declarada.
+
+## 11. Piloto em desenvolvimento
+
+Executado nas sementes 12001–12005, sem busca, com as configurações congeladas do E10
+(τΔ e τH do MHEG calibrados no E0 histórico, não recalibrados). Resultados, braços de
+condição equivalente e diferenças remanescentes em `sc1/pilot/SC1_PILOT_REPORT.md`.
+Nenhuma conclusão sobre os métodos é tirada do piloto.
