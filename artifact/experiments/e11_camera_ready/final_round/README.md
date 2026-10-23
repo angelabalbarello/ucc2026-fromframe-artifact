@@ -19,5 +19,7 @@ Run from `artifact/` (Python ≥ 3.10, numpy):
 | Table V, columns "peak" and A3 verdicts (gates from `raw_k1_holdout.json`) | `python -I experiments/e11_camera_ready/final_round/gates_by_generator.py $PWD` | `outputs/gates_by_generator.txt` |
 | Table III (executed trace; seed 3001, P02, trip 1, episode 9) | `python -I experiments/e11_camera_ready/final_round/trace_a2_episode.py $PWD 3001 P02 1 9` and `python -I experiments/e11_camera_ready/final_round/trace_guard_state.py $PWD` | `outputs/trace_a2_3001_P02_t1_s9.csv`, `outputs/trace_guard_state.txt` |
 | Sec. IV-B (latent peak per recipe, seed 3001) | `python -I experiments/e11_camera_ready/final_round/latent_peaks_by_recipe.py $PWD 3001` | `outputs/latent_peaks_seed3001.json` |
+| Supplementary Tables S1 and S1b (`docs/SUPPLEMENTARY_TABLES.md`; reads existing outputs only) | `python -I experiments/e11_camera_ready/final_round/dataset_tables.py $PWD` | `outputs/table_S1_recipes.{csv,md}`, `outputs/table_S1b_personas.md` |
+| Supplementary Table S2b and Secs. V-B, VII (range of B over which each candidate is admissible; frozen gates on existing outputs) | `python -I experiments/e11_camera_ready/final_round/budget_range.py $PWD` | `outputs/budget_range.{json,md}` |
 
 Docstrings and comments in these scripts are in Portuguese.

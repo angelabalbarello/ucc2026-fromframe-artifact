@@ -34,7 +34,8 @@ artifact/
                                 generator-isolation tests
 figures/                        Fig. 2 script and PDF
 docs/                           protocol and amendment trail, PROVENANCE.md (paper item -> file),
-                                RESULTS_MATRIX.md, GENERATOR_SPECIFICATION_NOTE.md, ERRATA.md
+                                RESULTS_MATRIX.md, GENERATOR_SPECIFICATION_NOTE.md, ERRATA.md,
+                                SUPPLEMENTARY_TABLES.md (dataset and threshold tables S0-S2)
 paper/                          manuscript as submitted for review (anonymized; not the
                                 camera-ready version, see paper/README.md)
 ```

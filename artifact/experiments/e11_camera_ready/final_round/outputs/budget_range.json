@@ -1,0 +1,85 @@
+[
+ {
+  "scenario": "original",
+  "generator": "v7",
+  "arm": "A2",
+  "alerts_per_trip": 2.4806250000000003,
+  "gates_failing_independent_of_B": [],
+  "admissible_for": "B >= 2.481",
+  "admissible_at_B_2_5": true
+ },
+ {
+  "scenario": "original",
+  "generator": "v7",
+  "arm": "A3",
+  "alerts_per_trip": 2.5391666666666666,
+  "gates_failing_independent_of_B": [],
+  "admissible_for": "B >= 2.539",
+  "admissible_at_B_2_5": false
+ },
+ {
+  "scenario": "original",
+  "generator": "v7",
+  "arm": "A4",
+  "alerts_per_trip": 2.478333333333333,
+  "gates_failing_independent_of_B": [],
+  "admissible_for": "B >= 2.478",
+  "admissible_at_B_2_5": true
+ },
+ {
+  "scenario": "original",
+  "generator": "v7",
+  "arm": "A5",
+  "alerts_per_trip": 2.4806250000000003,
+  "gates_failing_independent_of_B": [],
+  "admissible_for": "B >= 2.481",
+  "admissible_at_B_2_5": true
+ },
+ {
+  "scenario": "borderline-peak sensitivity",
+  "generator": "v7_1",
+  "arm": "A2",
+  "alerts_per_trip": 2.346875,
+  "gates_failing_independent_of_B": [
+   "G2_recall_abrupt"
+  ],
+  "admissible_for": "no B",
+  "admissible_at_B_2_5": false
+ },
+ {
+  "scenario": "borderline-peak sensitivity",
+  "generator": "v7_1",
+  "arm": "A3",
+  "alerts_per_trip": 2.4397916666666664,
+  "gates_failing_independent_of_B": [
+   "G1n_tta_abrupt",
+   "G2_recall",
+   "G2_recall_abrupt",
+   "G2_recall_progressive"
+  ],
+  "admissible_for": "no B",
+  "admissible_at_B_2_5": false
+ },
+ {
+  "scenario": "borderline-peak sensitivity",
+  "generator": "v7_1",
+  "arm": "A4",
+  "alerts_per_trip": 2.3425000000000002,
+  "gates_failing_independent_of_B": [
+   "G2_recall_abrupt"
+  ],
+  "admissible_for": "no B",
+  "admissible_at_B_2_5": false
+ },
+ {
+  "scenario": "borderline-peak sensitivity",
+  "generator": "v7_1",
+  "arm": "A5",
+  "alerts_per_trip": 2.346875,
+  "gates_failing_independent_of_B": [
+   "G2_recall_abrupt"
+  ],
+  "admissible_for": "no B",
+  "admissible_at_B_2_5": false
+ }
+]
