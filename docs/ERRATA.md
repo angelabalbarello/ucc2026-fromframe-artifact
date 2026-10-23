@@ -13,3 +13,19 @@ Read their docstrings against the executed behavior described here.
 | `artifact/experiments/e10_eaml/metrics.py` vs. protocol §5 | protocol: FAR = alerts in N/A/L episodes | The code also counts alerts before the onset of critical episodes. | `episode_outcomes` |
 | `docs/PROTOCOLO_E10_EAML_confirmatorio.md` §3 (and the submitted paper) | recipe mix "50% N, 15% A, 15% L, 10% C-abrupt, 10% C-progressive"; 576 critical and 2,304 non-critical episodes per seed | `scenarios.TRIP_SLOTS` = 6 N, 2 A, 2 L, 1 abrupt, 1 progressive per trip (50/16.7/16.7/8.3/8.3%): 480 critical and 2,400 non-critical episodes per seed. Totals (2,880 per seed, 57,600 holdout) and all results come from the code and are unaffected. | `scenarios.TRIP_SLOTS`; `docs/SUPPLEMENTARY_TABLES.md` S0 |
 | `pipeline_completo/synthetic_driver_risk_v7.py` (header [F1], also [G1]) | A01–A03 risk targets obtained from SHRP2 odds ratios ("phone at standstill", "grooming", "conversation"; [G1] cites "A01 phone at 0 km/h") | The A01–A03 recipes in the file are rain, congested night traffic and rainy night highway, with declared targets 0.20/0.18/0.22. Their sequences contain only `ESTADO_NORMAL`, so no event segment exists, the curve is never applied and their latent risk stays at `LOW_RISK_BASE` (≈0.06 after persona exposure), as in normal recipes. | `generate_episode` (`find_event_segments`); `final_round/outputs/latent_peaks_seed3001.json`; S1 |
+
+## Errata v1.0.1 (local draft, not published): simulator properties identified after v1.0.0
+
+Release v1.0.0 is unchanged. The frozen code, configurations and results are not
+modified. This entry documents a property of the synthetic generator; its effect on
+the reported metrics has not been quantified.
+
+| File | Property | Consequence | Evidence |
+|---|---|---|---|
+| `pipeline_completo/synthetic_driver_risk_v7.py` (`generate_episode`, step 6) | The latent risk `y_frame_clean`, from which `p_obs` is built, is smoothed with a centered 3-frame window (`np.convolve(..., mode='same')`). | A centered 3-frame mean equals a causal (trailing) 3-frame mean advanced by one frame (0.10 s). The simulated signal therefore anticipates the behavioral onset by one frame. | Interior frames: `centered(t) = trailing(t+1)` up to float32 rounding (max abs. difference ≈1e-7 on sampled episodes). |
+| same file (`generate_eye_gaze_series`, `generate_lane_offset_series`) | The gaze feature (channel 29) and the lane-offset feature (channel 30) are smoothed with centered 5-frame and 3-frame windows. | These channels enter the change measure `dx` that drives the MHEG scheduler; their smoothed values anticipate later frames by up to two (gaze) and one (lane) frame. | `scenarios._dx_series` uses all channels of `X`. |
+
+All arms receive the same inputs. The impact of these anticipated components on
+recall, latency, alert load and the admissibility verdicts has not been quantified, and
+the frozen evaluation has not been re-run.
+
