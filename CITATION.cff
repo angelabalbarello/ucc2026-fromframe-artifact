@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this artifact, please cite the paper (preferred-citation) and this software release."
 type: software
 title: "From Frame to Episode: artifact for Evidence-Preserving Alert Mediation for Selective Inference in Vehicular Edge Systems"
-version: "1.0.1"
+version: "1.1.0"
 repository-code: "https://github.com/angelabalbarello/ucc2026-fromframe-artifact"
 license: MIT
 keywords:

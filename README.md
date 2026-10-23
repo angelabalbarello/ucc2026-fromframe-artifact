@@ -1,4 +1,4 @@
-# From Frame to Episode: artifact (v1.0.0)
+# From Frame to Episode: artifact (v1.1.0)
 
 Artifact for **"From Frame to Episode: Evidence-Preserving Alert Mediation for
 Selective Inference in Vehicular Edge Systems"**, IEEE/ACM UCC 2026.
@@ -6,8 +6,12 @@ Selective Inference in Vehicular Edge Systems"**, IEEE/ACM UCC 2026.
 Authors: Angela Albarello, Edna Dias Canedo, Vinícius P. Gonçalves, Leandro A.
 Villas, Roger Kreutz Immich, Rodolfo I. Meneguette, Geraldo P. Rocha Filho.
 
-Release `v1.0.0` corresponds to the camera-ready version of the paper. The
-submission-time artifact is the history of this repository before that release.
+Release `v1.1.0` corresponds to the final camera-ready text of the paper. It adds
+to `v1.0.0` the supplementary dataset and threshold tables, the final-round analyses
+(executed trace, guard clock in the borderline-peak analysis, range of the budget B),
+the errata and, as a clearly separate study, the EV1 documentation. The first public
+`v1.0.0` commit (`6c753ec`) and its manifests are preserved in the history and copied
+to `manifests/`. The submission-time artifact is the history before `v1.0.0`.
 
 All data is synthetic. Episodes are generated deterministically by the included
 generator and personas. No learned detector, real driving data or personal
@@ -38,6 +42,11 @@ docs/                           protocol and amendment trail, PROVENANCE.md (pap
                                 SUPPLEMENTARY_TABLES.md (dataset and threshold tables S0-S2)
 paper/                          manuscript as submitted for review (anonymized; not the
                                 camera-ready version, see paper/README.md)
+supplementary/ev1_separate_study/  EV1: separate post-acceptance re-selection study on a
+                                revised simulator (not part of the paper's evaluation;
+                                code on branch studies/ev1-sc1-reselection)
+manifests/                      historical release manifests (v1.0.0)
+tools/check_provenance.py       checks that every path in docs/PROVENANCE.md exists
 ```
 
 Post-acceptance analyses (E11, v7.1) reuse the frozen code and configurations
@@ -67,7 +76,8 @@ freeze-time entry. The holdout path does not import it; the paper's threats
 section discloses this.
 
 The file `RELEASE_MANIFEST.sha256` at the root lists every file of the release
-commit.
+commit. From the repository root, `python -I tools/check_provenance.py` checks that
+every file cited in `docs/PROVENANCE.md` (paper item → file) exists.
 
 ## Reproduce
 
@@ -94,6 +104,12 @@ Figure 2 (from the frozen summary; no experiment is run), from the repository ro
 python figures/make_fig_aosc.py artifact/experiments/e10_eaml/outputs/summary_aosc.json \
        artifact/experiments/e10_eaml/outputs/spec_e10.json figures/UCC2026C_fig_aosc.pdf
 ```
+
+## Separate study EV1
+
+`supplementary/ev1_separate_study/` documents EV1, a separate post-acceptance study
+with its own registered protocol, frozen selection and single test run. It is not
+part of the paper's evaluation and changes none of its numbers. See its `README.md`.
 
 ## Notes
 

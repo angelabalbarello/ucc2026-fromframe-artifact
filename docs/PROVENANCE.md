@@ -1,6 +1,6 @@
 # Provenance: paper item → artifact file
 
-Numbering follows the camera-ready version. Paths are relative to the
+Numbering follows the final camera-ready text (release v1.1.0 candidate). Paths are relative to the
 repository root (`e10` = `artifact/experiments/e10_eaml`, `e11` =
 `artifact/experiments/e11_camera_ready`, `k1` =
 `artifact/experiments/k1_generator_correction`).
@@ -30,10 +30,13 @@ sensitivity analysis" (label "peak") = generator `v7_1`. See
 | Table VI (A4, A5, A1+F, max_skip, SAR thresholds, re-optimized EGS) | `e11/outputs/cost_by_arm.csv`, `raw_holdout.json`, `summary_e11.json`; `e10/outputs/strongaccept/strongaccept_result.json`; `e11/outputs/s3_uniform_sar.json`; `k1/outputs/summary_k1.json` (`s3`) | frozen + re-analysis |
 | Table VII (guard clock, orig.) | `e11/outputs/egs_audit.json` | re-analysis |
 | Table VII (guard clock, peak) | `e11/final_round/outputs/egs_audit_v7_1.json` (control: `egs_audit_v7.json` = `e11/outputs/egs_audit.json`) | re-analysis |
-| Table VIII (sensitivity, seeds 7001–7010; all 25 variants) | `e11/outputs/sensitivity.csv`, `raw_sens.json`; peak sentence: `k1/outputs/summary_k1.json` (`sens`) | re-analysis |
+| Table VIII and Sec. V-F text (sensitivity, seeds 7001–7010: 20 variants listed; the 5 unlisted, ρmax 0.50, refresh age 2/6, τH 0.5/0.7, admissible; FAR lower in all 25; SAR lower in 24 and equal, zero in both arms, at τΔ×0.5) | `e11/outputs/sensitivity.csv` (columns `A1_sar`, `A2_sar`, `d_far`, `admissible`), `raw_sens.json`; peak sentence: `k1/outputs/summary_k1.json` (`sens`) | re-analysis |
 | Sec. V-G cost (requests, served, net executions) | `k1/outputs/summary_k1.json` (`force_per_trip`, `exec_per_trip`); `e11/outputs/refresh_followup.json` | re-analysis |
 | Table IX (microbenchmark) | `e10/outputs/bench_runtime_cost.json` | frozen (hardware-dependent) |
 | Fig. 2 (A-OSC) | `e10/outputs/summary_aosc.json`; `figures/make_fig_aosc.py` | frozen |
+| Sec. III-A (gate input variation = mean relative change over all 31 attributes) | `e10/scenarios.py` (`_dx_series`); `docs/ERRATA.md` (section "Manuscript text vs. executed code") | definition |
+| Sec. VII, Internal validity (centered smoothing of latent risk, gaze and lane-offset; decisions causal; impact not quantified) | `artifact/pipeline_completo/synthetic_driver_risk_v7.py` (`generate_episode` step 6, `generate_eye_gaze_series`, `generate_lane_offset_series`); `docs/ERRATA.md` (section "Errata v1.0.1") | documentation |
+| Sec. VI, "A separate re-selection study" (EV1; separate from this evaluation) | `supplementary/ev1_separate_study/` (report, protocol, results, hashes); code and records on branch `studies/ev1-sc1-reselection`, commit `d8079fd`, tag `ev1-study-d8079fd` | separate study |
 | Persona ranges; 31-attribute inventory | `artifact/sim/driver_personas.py`; `e11/outputs/feature_inventory.csv` | code + re-analysis |
 | Amendment trail | `e10/outputs_v1_strict/`, `outputs_v2_superiority/`, `outputs/spec_e10.json`; `docs/PROTOCOLO_E10_EAML_confirmatorio.md` | frozen |
 
