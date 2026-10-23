@@ -23,7 +23,7 @@ Configurações congeladas do E10, sem busca. Média por cluster; contrastes par
 | Execuções do detector/episódio (de 96) | 96.000 | 42.652 | 42.678 | 96.000 | 42.678 | 96.000 | 42.652 | 42.678 |
 | Fração de quadros computados | 1.000 | 0.444 | 0.445 | 1.000 | 0.445 | 1.000 | 0.444 | 0.445 |
 | Pedidos de recomputação/viagem | 0.000 | 0.000 | 0.509 | 0.000 | 0.509 | 0.000 | 0.000 | 0.509 |
-| Execuções extras líquidas por recomputação/viagem | 0.000 | 0.000 | 0.301 | 0.000 | 0.301 | 0.000 | 0.000 | 0.301 |
+| Execuções forçadas em quadros que o MHEG não teria computado/viagem (não é o acréscimo líquido total) | 0.000 | 0.000 | 0.301 | 0.000 | 0.301 | 0.000 | 0.000 | 0.301 |
 
 ## Agregado (episódios/alertas reunidos)
 
@@ -61,7 +61,7 @@ Configurações congeladas do E10, sem busca. Média por cluster; contrastes par
 | Execuções do detector/episódio (de 96) | -53.348 | [-53.893, -52.804] |
 | Fração de quadros computados | -0.556 | [-0.561, -0.550] |
 | Pedidos de recomputação/viagem | +0.000 | [+0.000, +0.000] |
-| Execuções extras líquidas por recomputação/viagem | +0.000 | [+0.000, +0.000] |
+| Execuções forçadas em quadros que o MHEG não teria computado/viagem (não é o acréscimo líquido total) | +0.000 | [+0.000, +0.000] |
 
 ### A2 − A2-all — isola: seletividade em A2 (mesma regra e guarda; só a computação difere)
 
@@ -84,7 +84,7 @@ Configurações congeladas do E10, sem busca. Média por cluster; contrastes par
 | Execuções do detector/episódio (de 96) | -53.322 | [-53.869, -52.776] |
 | Fração de quadros computados | -0.555 | [-0.561, -0.550] |
 | Pedidos de recomputação/viagem | +0.509 | [+0.449, +0.569] |
-| Execuções extras líquidas por recomputação/viagem | +0.301 | [+0.259, +0.342] |
+| Execuções forçadas em quadros que o MHEG não teria computado/viagem (não é o acréscimo líquido total) | +0.301 | [+0.259, +0.342] |
 
 ### A2T − A2 — isola: relógio da guarda de A2 (por quadro vs. só quando consultada)
 
@@ -107,7 +107,7 @@ Configurações congeladas do E10, sem busca. Média por cluster; contrastes par
 | Execuções do detector/episódio (de 96) | +0.000 | [+0.000, +0.000] |
 | Fração de quadros computados | +0.000 | [+0.000, +0.000] |
 | Pedidos de recomputação/viagem | +0.000 | [+0.000, +0.000] |
-| Execuções extras líquidas por recomputação/viagem | +0.000 | [+0.000, +0.000] |
+| Execuções forçadas em quadros que o MHEG não teria computado/viagem (não é o acréscimo líquido total) | +0.000 | [+0.000, +0.000] |
 
 ### A1-G2 − REF-G2 — isola: seletividade em A1 com a guarda de A2 (só a computação difere)
 
@@ -130,7 +130,7 @@ Configurações congeladas do E10, sem busca. Média por cluster; contrastes par
 | Execuções do detector/episódio (de 96) | -53.348 | [-53.893, -52.804] |
 | Fração de quadros computados | -0.556 | [-0.561, -0.550] |
 | Pedidos de recomputação/viagem | +0.000 | [+0.000, +0.000] |
-| Execuções extras líquidas por recomputação/viagem | +0.000 | [+0.000, +0.000] |
+| Execuções forçadas em quadros que o MHEG não teria computado/viagem (não é o acréscimo líquido total) | +0.000 | [+0.000, +0.000] |
 
 ### A2T − A1-G2 — isola: escore de decisão: R_E/W=8 com OSSL vs. último p (mesma guarda, relógio e MHEG)
 
@@ -153,7 +153,7 @@ Configurações congeladas do E10, sem busca. Média por cluster; contrastes par
 | Execuções do detector/episódio (de 96) | +0.026 | [+0.021, +0.030] |
 | Fração de quadros computados | +0.000 | [+0.000, +0.000] |
 | Pedidos de recomputação/viagem | +0.509 | [+0.449, +0.569] |
-| Execuções extras líquidas por recomputação/viagem | +0.301 | [+0.259, +0.342] |
+| Execuções forçadas em quadros que o MHEG não teria computado/viagem (não é o acréscimo líquido total) | +0.301 | [+0.259, +0.342] |
 
 ### A2T-G1 − A1 — isola: escore de decisão com a guarda de A1 (mesma guarda, relógio e MHEG)
 
@@ -176,7 +176,7 @@ Configurações congeladas do E10, sem busca. Média por cluster; contrastes par
 | Execuções do detector/episódio (de 96) | +0.026 | [+0.021, +0.030] |
 | Fração de quadros computados | +0.000 | [+0.000, +0.000] |
 | Pedidos de recomputação/viagem | +0.509 | [+0.449, +0.569] |
-| Execuções extras líquidas por recomputação/viagem | +0.301 | [+0.259, +0.342] |
+| Execuções forçadas em quadros que o MHEG não teria computado/viagem (não é o acréscimo líquido total) | +0.301 | [+0.259, +0.342] |
 
 ### A1-G2 − A1 — isola: parâmetros da guarda: os de A2 vs. os de A1 (mesmo escore e MHEG)
 
@@ -199,7 +199,7 @@ Configurações congeladas do E10, sem busca. Média por cluster; contrastes par
 | Execuções do detector/episódio (de 96) | +0.000 | [+0.000, +0.000] |
 | Fração de quadros computados | +0.000 | [+0.000, +0.000] |
 | Pedidos de recomputação/viagem | +0.000 | [+0.000, +0.000] |
-| Execuções extras líquidas por recomputação/viagem | +0.000 | [+0.000, +0.000] |
+| Execuções forçadas em quadros que o MHEG não teria computado/viagem (não é o acréscimo líquido total) | +0.000 | [+0.000, +0.000] |
 
 ### A2 − A1 — isola: A2 vs. A1 congelados (difere em escore, limiares, A_max, relógio e computação)
 
@@ -222,7 +222,7 @@ Configurações congeladas do E10, sem busca. Média por cluster; contrastes par
 | Execuções do detector/episódio (de 96) | +0.026 | [+0.021, +0.030] |
 | Fração de quadros computados | +0.000 | [+0.000, +0.000] |
 | Pedidos de recomputação/viagem | +0.509 | [+0.449, +0.569] |
-| Execuções extras líquidas por recomputação/viagem | +0.301 | [+0.259, +0.342] |
+| Execuções forçadas em quadros que o MHEG não teria computado/viagem (não é o acréscimo líquido total) | +0.301 | [+0.259, +0.342] |
 
 ### A2 − REF — isola: A2 congelado vs. referência simples
 
@@ -245,7 +245,7 @@ Configurações congeladas do E10, sem busca. Média por cluster; contrastes par
 | Execuções do detector/episódio (de 96) | -53.322 | [-53.869, -52.776] |
 | Fração de quadros computados | -0.555 | [-0.561, -0.550] |
 | Pedidos de recomputação/viagem | +0.509 | [+0.449, +0.569] |
-| Execuções extras líquidas por recomputação/viagem | +0.301 | [+0.259, +0.342] |
+| Execuções forçadas em quadros que o MHEG não teria computado/viagem (não é o acréscimo líquido total) | +0.301 | [+0.259, +0.342] |
 
 ## Decomposição das perdas (críticos sem alerta no intervalo requerido; contagens agregadas)
 

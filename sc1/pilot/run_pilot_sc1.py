@@ -62,18 +62,22 @@ G2 = dict(theta_on=_g["theta_on"], theta_off=_g["theta_off"], gap=_g["min_realer
 
 
 class CountingMHEG(MHEGScheduler):
-    """MHEG congelado; registra se um cálculo forçado teria ocorrido de qualquer modo."""
+    """MHEG congelado; registra se um cálculo forçado teria ocorrido de qualquer modo.
+    forced_not_otherwise conta execuções forçadas em quadros nos quais o MHEG não teria
+    computado. NÃO é o acréscimo líquido total de execuções: a execução forçada zera o
+    contador de supressão e altera as decisões seguintes do MHEG; esse efeito indireto
+    não é medido aqui."""
 
     def __init__(self, policy):
         super().__init__(policy)
-        self.forced = 0; self.forced_extra = 0
+        self.forced = 0; self.forced_not_otherwise = 0
 
     def decide(self, delta_x, entropy_prev):
         if self._force_requested:
             pol = self.policy
             would = (delta_x >= pol.tau_delta or entropy_prev >= pol.tau_h
                      or self._suppression_count >= pol.max_skip)
-            self.forced += 1; self.forced_extra += int(not would)
+            self.forced += 1; self.forced_not_otherwise += int(not would)
         return super().decide(delta_x, entropy_prev)
 
 
@@ -88,13 +92,13 @@ def _guard(cls, theta_off, gap, amax, esc, endp):
                escalation_delta=esc, end_persistence=endp)
 
 
-def _rec(ep, arm, alerts, ev_info, computed, forced, forced_extra):
+def _rec(ep, arm, alerts, ev_info, computed, forced, forced_not_otherwise):
     c = ep.comm
     return dict(arm=arm, persona=ep.persona, trip=ep.trip, slot=ep.slot, recipe=ep.recipe,
                 cat=ep.sit.sc1_category, progressive=ep.progressive,
                 requires=c.requires_alert, onset=c.onset, match_start=c.match_start,
                 match_end=c.match_end, alerts=alerts, ev=ev_info, computed=computed,
-                forced=forced, forced_extra=forced_extra)
+                forced=forced, forced_not_otherwise=forced_not_otherwise)
 
 
 # ------------------------------------------------------------------ REF e A1
@@ -125,7 +129,7 @@ def run_frame_guard(sd, all_frames, gp=None, name=None):
                                      sar12=round(sum(win) / len(win), 4)))
                     g.observe_response(int(_respond(ep, ta))); ta += 1
             out.append(_rec(ep, name or ("REF" if all_frames else "A1"), alerts, info, comp,
-                            mheg.forced, mheg.forced_extra))
+                            mheg.forced, mheg.forced_not_otherwise))
     return out
 
 
@@ -173,7 +177,7 @@ def run_a2_like(sd, arm):
                                      window_reused=round(dec.reused_ratio, 4),
                                      sar12=round(sum(win) / len(win), 4)))
                     eaml.observe_response(_respond(ep, ta)); ta += 1
-            out.append(_rec(ep, arm, alerts, info, comp, mheg.forced, mheg.forced_extra))
+            out.append(_rec(ep, arm, alerts, info, comp, mheg.forced, mheg.forced_not_otherwise))
     return out
 
 

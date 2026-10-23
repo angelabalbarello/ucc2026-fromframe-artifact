@@ -80,7 +80,11 @@ qualquer resultado; não são ajustes escolhidos pelo piloto.
 | Idade do valor dominante, p90 (quadros) | 0 | 0 | 7 | 7 | 7 | 0 | 0 | 7 |
 | Execuções do detector por episódio (de 96) | 96.0 | 42.7 | 42.7 | 96.0 | 42.7 | 96.0 | 42.7 | 42.7 |
 | Pedidos de recomputação/viagem | 0 | 0 | 0.51 | 0 | 0.51 | 0 | 0 | 0.51 |
-| Execuções extras líquidas/viagem | 0 | 0 | 0.30 | 0 | 0.30 | 0 | 0 | 0.30 |
+| Execuções forçadas em quadros que o MHEG não teria computado/viagem¹ | 0 | 0 | 0.30 | 0 | 0.30 | 0 | 0 | 0.30 |
+
+¹ Nome corrigido (antes: "execuções extras líquidas"). O contador não representa
+necessariamente o acréscimo líquido total: a execução forçada zera o contador de
+supressão do MHEG e altera as decisões seguintes, efeito que não é medido.
 
 Os alertas fora de eventos requeridos ocorrem só em Limítrofes. Nenhum braço alertou
 em Normais, Atenção ou antes do onset de Críticos. Por 100 episódios:
@@ -106,8 +110,8 @@ Contrastes pareados completos, com IC 95%: `outputs/pilot_summary.md` e `.json`.
 1. **Computação seletiva com escore e guarda iguais.** A1 − REF e A1-G2 − REF-G2: −55,6%
    de execuções; cobertura e atraso praticamente iguais (|Δ| ≤ 0,005 e ≤ 0,003 s);
    8–10% dos alertas se apoiam num valor reutilizado; SAR ≤ 1,4%. Em A2 − A2-all: −55,5%
-   de execuções, com 0,51 pedidos de recomputação e 0,30 execução extra líquida por
-   viagem; a cobertura muda +0,017 [+0,009, +0,025]. Como as perdas dos dois braços
+   de execuções, com 0,51 pedidos de recomputação e 0,30 execução forçada por viagem em
+   quadros que o MHEG não teria computado; a cobertura muda +0,017 [+0,009, +0,025]. Como as perdas dos dois braços
    ocorrem com orçamento disponível (abaixo) e as de A2 desaparecem com o relógio por quadro, a
    diferença acompanha a trajetória da guarda; não indica detecção melhor.
 2. **Parâmetros da guarda.** Com θon 0.55 e A_max 3 (REF, A1), todas as perdas ocorrem
@@ -125,7 +129,8 @@ Contrastes pareados completos, com IC 95%: `outputs/pilot_summary.md` e `.json`.
    - com a guarda de A1 (A2T-G1 − A1): cobertura +0,030; atraso +0,14 s; carga +0,07;
      Limítrofes −0,23 por viagem; repetições +0,24.
    Nos dois casos, a fração de alertas com valor dominante reutilizado é 2–3 pontos
-   menor, e há 0,30 execução extra líquida por viagem.
+   menor, e há 0,30 execução forçada por viagem em quadros que o MHEG não teria
+   computado.
 5. **Teto de detecção na amostra.** Sempre que a guarda não bloqueia (A2T, REF-G2,
    A1-G2), a cobertura fica em 0,999–1,000. É coerente com o diagnóstico retrospectivo
    da amostra (SC1_SPEC §9): nesta amostra, as intensidades máximas dos críticos não se

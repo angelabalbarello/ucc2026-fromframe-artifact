@@ -26,7 +26,7 @@
    "executions_per_episode": 96.0,
    "computed_frac": 1.0,
    "refresh_requests_per_trip": 0.0,
-   "net_extra_executions_per_trip": 0.0
+   "forced_not_otherwise_triggered_per_trip": 0.0
   },
   "A1": {
    "coverage": 0.88,
@@ -46,7 +46,7 @@
    "executions_per_episode": 42.65173611111111,
    "computed_frac": 0.44428891782407404,
    "refresh_requests_per_trip": 0.0,
-   "net_extra_executions_per_trip": 0.0
+   "forced_not_otherwise_triggered_per_trip": 0.0
   },
   "A2": {
    "coverage": 0.8858333333333334,
@@ -66,7 +66,7 @@
    "executions_per_episode": 42.67763888888889,
    "computed_frac": 0.4445587384259259,
    "refresh_requests_per_trip": 0.5091666666666668,
-   "net_extra_executions_per_trip": 0.3008333333333333
+   "forced_not_otherwise_triggered_per_trip": 0.3008333333333333
   },
   "A2-all": {
    "coverage": 0.8687499999999999,
@@ -86,7 +86,7 @@
    "executions_per_episode": 96.0,
    "computed_frac": 1.0,
    "refresh_requests_per_trip": 0.0,
-   "net_extra_executions_per_trip": 0.0
+   "forced_not_otherwise_triggered_per_trip": 0.0
   },
   "A2T": {
    "coverage": 1.0,
@@ -106,7 +106,7 @@
    "executions_per_episode": 42.67763888888889,
    "computed_frac": 0.4445587384259259,
    "refresh_requests_per_trip": 0.5091666666666668,
-   "net_extra_executions_per_trip": 0.3008333333333333
+   "forced_not_otherwise_triggered_per_trip": 0.3008333333333333
   },
   "REF-G2": {
    "coverage": 0.9995833333333334,
@@ -126,7 +126,7 @@
    "executions_per_episode": 96.0,
    "computed_frac": 1.0,
    "refresh_requests_per_trip": 0.0,
-   "net_extra_executions_per_trip": 0.0
+   "forced_not_otherwise_triggered_per_trip": 0.0
   },
   "A1-G2": {
    "coverage": 0.9995833333333334,
@@ -146,7 +146,7 @@
    "executions_per_episode": 42.65173611111111,
    "computed_frac": 0.44428891782407404,
    "refresh_requests_per_trip": 0.0,
-   "net_extra_executions_per_trip": 0.0
+   "forced_not_otherwise_triggered_per_trip": 0.0
   },
   "A2T-G1": {
    "coverage": 0.9104166666666667,
@@ -166,7 +166,7 @@
    "executions_per_episode": 42.67763888888889,
    "computed_frac": 0.4445587384259259,
    "refresh_requests_per_trip": 0.5091666666666668,
-   "net_extra_executions_per_trip": 0.3008333333333333
+   "forced_not_otherwise_triggered_per_trip": 0.3008333333333333
   }
  },
  "contrasts": [
@@ -310,7 +310,7 @@
       0.0
      ]
     },
-    "net_extra_executions_per_trip": {
+    "forced_not_otherwise_triggered_per_trip": {
      "n": 60,
      "mean": 0.0,
      "ci95": [
@@ -460,7 +460,7 @@
       0.5693029805905684
      ]
     },
-    "net_extra_executions_per_trip": {
+    "forced_not_otherwise_triggered_per_trip": {
      "n": 60,
      "mean": 0.3008333333333333,
      "ci95": [
@@ -610,7 +610,7 @@
       0.0
      ]
     },
-    "net_extra_executions_per_trip": {
+    "forced_not_otherwise_triggered_per_trip": {
      "n": 60,
      "mean": 0.0,
      "ci95": [
@@ -760,7 +760,7 @@
       0.0
      ]
     },
-    "net_extra_executions_per_trip": {
+    "forced_not_otherwise_triggered_per_trip": {
      "n": 60,
      "mean": 0.0,
      "ci95": [
@@ -910,7 +910,7 @@
       0.5693029805905684
      ]
     },
-    "net_extra_executions_per_trip": {
+    "forced_not_otherwise_triggered_per_trip": {
      "n": 60,
      "mean": 0.3008333333333333,
      "ci95": [
@@ -1060,7 +1060,7 @@
       0.5693029805905684
      ]
     },
-    "net_extra_executions_per_trip": {
+    "forced_not_otherwise_triggered_per_trip": {
      "n": 60,
      "mean": 0.3008333333333333,
      "ci95": [
@@ -1210,7 +1210,7 @@
       0.0
      ]
     },
-    "net_extra_executions_per_trip": {
+    "forced_not_otherwise_triggered_per_trip": {
      "n": 60,
      "mean": 0.0,
      "ci95": [
@@ -1360,7 +1360,7 @@
       0.5693029805905684
      ]
     },
-    "net_extra_executions_per_trip": {
+    "forced_not_otherwise_triggered_per_trip": {
      "n": 60,
      "mean": 0.3008333333333333,
      "ci95": [
@@ -1510,7 +1510,7 @@
       0.5693029805905684
      ]
     },
-    "net_extra_executions_per_trip": {
+    "forced_not_otherwise_triggered_per_trip": {
      "n": 60,
      "mean": 0.3008333333333333,
      "ci95": [

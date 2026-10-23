@@ -76,7 +76,7 @@ def cluster_metrics(recs, n_trips):
         executions_per_episode=comp / len(recs),
         computed_frac=comp / (len(recs) * 96),
         refresh_requests_per_trip=sum(r["forced"] for r in recs) / n_trips,
-        net_extra_executions_per_trip=sum(r["forced_extra"] for r in recs) / n_trips,
+        forced_not_otherwise_triggered_per_trip=sum(r.get("forced_not_otherwise", r.get("forced_extra", 0)) for r in recs) / n_trips,
     )
     return {k: (None if v is None else float(v)) for k, v in m.items()}, delays, ev
 
@@ -118,7 +118,7 @@ FIELDS = ["coverage", "coverage_abrupt", "coverage_progressive", "delay_s", "ale
           "off_borderline_per_trip", "off_critical_preonset_per_trip",
           "repeats_in_required_per_trip", "redundant_class_per_trip", "sar",
           "dominant_reused_frac", "executions_per_episode", "computed_frac",
-          "refresh_requests_per_trip", "net_extra_executions_per_trip"]
+          "refresh_requests_per_trip", "forced_not_otherwise_triggered_per_trip"]
 
 
 def mean_of(arm, f):
@@ -174,7 +174,7 @@ LAB = dict(coverage="Cobertura (todos os críticos)", coverage_abrupt="Cobertura
            dominant_reused_frac="Fração de alertas cujo valor dominante é reutilizado",
            executions_per_episode="Execuções do detector/episódio (de 96)", computed_frac="Fração de quadros computados",
            refresh_requests_per_trip="Pedidos de recomputação/viagem",
-           net_extra_executions_per_trip="Execuções extras líquidas por recomputação/viagem")
+           forced_not_otherwise_triggered_per_trip="Execuções forçadas em quadros que o MHEG não teria computado/viagem (não é o acréscimo líquido total)")
 md = [f"# SC1 — piloto em desenvolvimento (sementes {seeds[0]}–{seeds[-1]}, {summary['n_clusters']} clusters persona×semente, 20 viagens × 12 episódios por cluster)", "",
       "Configurações congeladas do E10, sem busca. Média por cluster; contrastes pareados com IC 95%.", "",
       "## Por braço", "", "| Medida | " + " | ".join(ARMS) + " |", "|---|" + "---|" * len(ARMS)]
