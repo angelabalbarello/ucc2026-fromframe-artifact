@@ -1,5 +1,7 @@
 # Artifact — From Frame to Episode: Evidence-Preserving Alert Mediation for Selective Inference in Vehicular Edge Systems
-> **Version matching the published paper:** the artifact that corresponds to the final
+>[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24956529.svg)](https://doi.org/10.5281/zenodo.24956529)
+> **Version matching the published paper:
+> ** the artifact that corresponds to the final
 > UCC 2026 paper (camera-ready, paper 3998) is tag
 > [`v1.1.0`](https://github.com/angelabalbarello/ucc2026-fromframe-artifact/tree/v1.1.0)
 > (commit `88f577e`, branch `release/v1.1.0-candidate`). It contains every result cited
