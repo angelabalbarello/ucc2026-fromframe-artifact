@@ -1,4 +1,16 @@
 # Artifact — From Frame to Episode: Evidence-Preserving Alert Mediation for Selective Inference in Vehicular Edge Systems
+> **Version matching the published paper:** the artifact that corresponds to the final
+> UCC 2026 paper (camera-ready, paper 3998) is tag
+> [`v1.1.0`](https://github.com/angelabalbarello/ucc2026-fromframe-artifact/tree/v1.1.0)
+> (commit `88f577e`, branch `release/v1.1.0-candidate`). It contains every result cited
+> in the final text, including the executed trace (Table III), the guard-clock rows of the
+> borderline-peak analysis (Table VII), the range of the alert budget B and the errata.
+> The separate re-selection study EV1 is on branch
+> [`studies/ev1-sc1-reselection`](https://github.com/angelabalbarello/ucc2026-fromframe-artifact/tree/studies/ev1-sc1-reselection)
+> (commit `d8079fd`).
+>
+> This `main` branch keeps the version attached to the submission, unchanged. Branch
+> `release/v1.0.0` (commit `6c753ec`) is the earlier camera-ready release.
 
 Frozen artifact for the paper (UCC 2026 submission). All data is synthetic;
 episodes are generated deterministically by the included generator and
