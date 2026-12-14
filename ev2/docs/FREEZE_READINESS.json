@@ -5,10 +5,10 @@
   "aosc_sc1_implemented_checked_and_role_registered": true,
   "sample_size_and_precision_decided_on_dev_evidence": true,
   "search_budget_measured_and_recorded": true,
-  "full_dev_search_completed": false,
-  "random_force_control_calibrated_on_dev": false,
-  "combination_checked_on_dev": false,
+  "full_dev_search_completed": true,
+  "random_force_control_calibrated_on_dev": true,
+  "combination_checked_on_dev": true,
   "pending_decisions_resolved": true
  },
- "decided": "14/12/2026: sample size set by P2 (D4). A-OSC-SC1 implemented and checked on development seeds; check (iii) FAILED (D6); decision P1b (D7) registers it as descriptive stress, so the renamed item is true. pending_decisions_resolved stays false because P8 (protocol review) is open. 14/12/2026 13:48: the author approved the protocol (P8, D8); protocol_reviewed_by_authors and pending_decisions_resolved set true. Milestone 1 (registration) is the commit that contains this change."
+ "decided": "14/12/2026: sample size set by P2 (D4). A-OSC-SC1 implemented and checked on development seeds; check (iii) FAILED (D6); decision P1b (D7) registers it as descriptive stress, so the renamed item is true. pending_decisions_resolved stays false because P8 (protocol review) is open. 14/12/2026 13:48: the author approved the protocol (P8, D8); protocol_reviewed_by_authors and pending_decisions_resolved set true. Milestone 1 (registration) is the commit that contains this change. 14/12/2026 ~14:05: development search (270 units), selection, combination check and random-control calibration completed (D10, docs/DEV_RESULTS.md). All items true; the freeze itself was NOT executed (needs the author's explicit go)."
 }

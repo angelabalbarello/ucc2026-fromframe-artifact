@@ -1,0 +1,1287 @@
+{
+ "code_hash": "24b6d02856351ad671df74b175a9ff5470eb20f112a86dc190eaa40cff6bd7d3",
+ "b0": {
+  "theta_on": 0.7,
+  "amax": 3,
+  "gap": 2,
+  "endp": 1,
+  "esc": 0.1,
+  "W": 4
+ },
+ "selected": {
+  "I1": "I1_0",
+  "I2": "I2_2",
+  "I3": "I3_0",
+  "I4": "I4_0",
+  "I5": "I5_0"
+ },
+ "rows": [
+  {
+   "hypothesis": "I1",
+   "cfg_id": "I1_0",
+   "params": {
+    "fresh_w": 12
+   },
+   "admissible": true,
+   "failed": [],
+   "primary": "sar12",
+   "primary_point": 0.0,
+   "primary_delta": -0.020348837209302327,
+   "executions_per_trip": 510.01,
+   "tta_ef": 1.9878255208333322,
+   "checks": {
+    "G-load": {
+     "bound": 2.4808333333333334,
+     "point": 2.4541666666666666,
+     "ok": true
+    },
+    "G-cov-all": {
+     "bound": -0.002291666666666692,
+     "point": -0.0012499999999999734,
+     "ok": true
+    },
+    "G-tta-all": {
+     "bound": 0.03103298611111094,
+     "point": 0.016927083333332593,
+     "ok": true
+    },
+    "G-cov-abrupt": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-tta-abrupt": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cov-progressive": {
+     "bound": -0.004583333333333384,
+     "point": -0.0024999999999999467,
+     "ok": true
+    },
+    "G-tta-progressive": {
+     "bound": 0.06206597222222188,
+     "point": 0.033854166666666075,
+     "ok": true
+    },
+    "G-off": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cost": {
+     "bound": 1.0,
+     "point": 1.0,
+     "ok": true
+    },
+    "G-prim": {
+     "point": -0.020348837209302327,
+     "ok": 1.0
+    }
+   }
+  },
+  {
+   "hypothesis": "I2",
+   "cfg_id": "I2_0",
+   "params": {
+    "alpha": 0.25
+   },
+   "admissible": true,
+   "failed": [],
+   "primary": "sar12",
+   "primary_point": 0.01683848797250859,
+   "primary_delta": -0.003510349236793737,
+   "executions_per_trip": 510.01,
+   "tta_ef": 1.9681423611111108,
+   "checks": {
+    "G-load": {
+     "bound": 2.4504166666666665,
+     "point": 2.425,
+     "ok": true
+    },
+    "G-cov-all": {
+     "bound": 0.0,
+     "point": 0.0002083333333333659,
+     "ok": true
+    },
+    "G-tta-all": {
+     "bound": 0.0,
+     "point": -0.0027560763888887507,
+     "ok": true
+    },
+    "G-cov-abrupt": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-tta-abrupt": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cov-progressive": {
+     "bound": 0.0,
+     "point": 0.0004166666666667318,
+     "ok": true
+    },
+    "G-tta-progressive": {
+     "bound": 0.0,
+     "point": -0.0055121527777779455,
+     "ok": true
+    },
+    "G-off": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cost": {
+     "bound": 1.0,
+     "point": 1.0,
+     "ok": true
+    },
+    "G-prim": {
+     "point": -0.003510349236793737,
+     "ok": 1.0
+    }
+   }
+  },
+  {
+   "hypothesis": "I2",
+   "cfg_id": "I2_1",
+   "params": {
+    "alpha": 0.5
+   },
+   "admissible": true,
+   "failed": [],
+   "primary": "sar12",
+   "primary_point": 0.016727021900327644,
+   "primary_delta": -0.003621815308974683,
+   "executions_per_trip": 510.01,
+   "tta_ef": 1.9681857638888884,
+   "checks": {
+    "G-load": {
+     "bound": 2.44125,
+     "point": 2.41625,
+     "ok": true
+    },
+    "G-cov-all": {
+     "bound": 0.0,
+     "point": 0.0002083333333333659,
+     "ok": true
+    },
+    "G-tta-all": {
+     "bound": 8.680555555540259e-05,
+     "point": -0.0027126736111111605,
+     "ok": true
+    },
+    "G-cov-abrupt": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-tta-abrupt": {
+     "bound": 0.00021701388888883955,
+     "point": 8.680555555551361e-05,
+     "ok": true
+    },
+    "G-cov-progressive": {
+     "bound": 0.0,
+     "point": 0.0004166666666667318,
+     "ok": true
+    },
+    "G-tta-progressive": {
+     "bound": 0.0,
+     "point": -0.0055121527777779455,
+     "ok": true
+    },
+    "G-off": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cost": {
+     "bound": 1.0,
+     "point": 1.0,
+     "ok": true
+    },
+    "G-prim": {
+     "point": -0.003621815308974683,
+     "ok": 1.0
+    }
+   }
+  },
+  {
+   "hypothesis": "I2",
+   "cfg_id": "I2_2",
+   "params": {
+    "alpha": 1.0
+   },
+   "admissible": true,
+   "failed": [],
+   "primary": "sar12",
+   "primary_point": 0.012849453030039938,
+   "primary_delta": -0.007499384179262389,
+   "executions_per_trip": 510.01,
+   "tta_ef": 1.9458767361111113,
+   "checks": {
+    "G-load": {
+     "bound": 2.424166666666667,
+     "point": 2.399583333333333,
+     "ok": true
+    },
+    "G-cov-all": {
+     "bound": 0.0008333333333333526,
+     "point": 0.00187499999999996,
+     "ok": true
+    },
+    "G-tta-all": {
+     "bound": -0.011154513888888662,
+     "point": -0.025021701388888262,
+     "ok": true
+    },
+    "G-cov-abrupt": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-tta-abrupt": {
+     "bound": 0.00021701388888883955,
+     "point": 8.680555555551361e-05,
+     "ok": true
+    },
+    "G-cov-progressive": {
+     "bound": 0.0016666666666667052,
+     "point": 0.003750000000000031,
+     "ok": true
+    },
+    "G-tta-progressive": {
+     "bound": -0.022395833333333393,
+     "point": -0.050130208333333925,
+     "ok": true
+    },
+    "G-off": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cost": {
+     "bound": 1.0,
+     "point": 1.0,
+     "ok": true
+    },
+    "G-prim": {
+     "point": -0.007499384179262389,
+     "ok": 1.0
+    }
+   }
+  },
+  {
+   "hypothesis": "I3",
+   "cfg_id": "I3_0",
+   "params": {
+    "lam": 0.5
+   },
+   "admissible": true,
+   "failed": [],
+   "primary": "dsr2_raw",
+   "primary_point": 0.03232039346565958,
+   "primary_delta": -0.03488206891464138,
+   "executions_per_trip": 510.01,
+   "tta_ef": 1.9640842013888888,
+   "checks": {
+    "G-load": {
+     "bound": 2.3954166666666667,
+     "point": 2.3720833333333333,
+     "ok": true
+    },
+    "G-cov-all": {
+     "bound": 0.0,
+     "point": 0.0006249999999999867,
+     "ok": true
+    },
+    "G-tta-all": {
+     "bound": 0.003059895833333437,
+     "point": -0.006814236111110761,
+     "ok": true
+    },
+    "G-cov-abrupt": {
+     "bound": -0.0012499999999999734,
+     "point": -0.0004166666666667318,
+     "ok": true
+    },
+    "G-tta-abrupt": {
+     "bound": 0.021354166666666674,
+     "point": 0.007899305555555514,
+     "ok": true
+    },
+    "G-cov-progressive": {
+     "bound": 0.0004166666666666208,
+     "point": 0.0016666666666667052,
+     "ok": true
+    },
+    "G-tta-progressive": {
+     "bound": -0.005338541666666696,
+     "point": -0.021527777777778034,
+     "ok": true
+    },
+    "G-off": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cost": {
+     "bound": 1.0,
+     "point": 1.0,
+     "ok": true
+    },
+    "G-prim": {
+     "point": -0.03488206891464138,
+     "ok": 1.0
+    }
+   }
+  },
+  {
+   "hypothesis": "I3",
+   "cfg_id": "I3_1",
+   "params": {
+    "lam": 0.7
+   },
+   "admissible": true,
+   "failed": [],
+   "primary": "dsr2_raw",
+   "primary_point": 0.043523859465128475,
+   "primary_delta": -0.023678602915172486,
+   "executions_per_trip": 510.01,
+   "tta_ef": 1.9629340277777776,
+   "checks": {
+    "G-load": {
+     "bound": 2.4075,
+     "point": 2.38375,
+     "ok": true
+    },
+    "G-cov-all": {
+     "bound": 0.00020833333333325488,
+     "point": 0.0006249999999999867,
+     "ok": true
+    },
+    "G-tta-all": {
+     "bound": -0.002560763888888917,
+     "point": -0.00796440972222201,
+     "ok": true
+    },
+    "G-cov-abrupt": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-tta-abrupt": {
+     "bound": 0.00013020833333332593,
+     "point": 4.340277777781232e-05,
+     "ok": true
+    },
+    "G-cov-progressive": {
+     "bound": 0.0004166666666666208,
+     "point": 0.0012500000000000844,
+     "ok": true
+    },
+    "G-tta-progressive": {
+     "bound": -0.005295138888888218,
+     "point": -0.0159722222222225,
+     "ok": true
+    },
+    "G-off": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cost": {
+     "bound": 1.0,
+     "point": 1.0,
+     "ok": true
+    },
+    "G-prim": {
+     "point": -0.023678602915172486,
+     "ok": 1.0
+    }
+   }
+  },
+  {
+   "hypothesis": "I3",
+   "cfg_id": "I3_2",
+   "params": {
+    "lam": 0.9
+   },
+   "admissible": true,
+   "failed": [],
+   "primary": "dsr2_raw",
+   "primary_point": 0.05857957490927942,
+   "primary_delta": -0.008622887471021544,
+   "executions_per_trip": 510.01,
+   "tta_ef": 1.9709201388888884,
+   "checks": {
+    "G-load": {
+     "bound": 2.43625,
+     "point": 2.41125,
+     "ok": true
+    },
+    "G-cov-all": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-tta-all": {
+     "bound": 6.510416666660745e-05,
+     "point": 2.1701388888795137e-05,
+     "ok": true
+    },
+    "G-cov-abrupt": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-tta-abrupt": {
+     "bound": 0.00013020833333332593,
+     "point": 4.340277777781232e-05,
+     "ok": true
+    },
+    "G-cov-progressive": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-tta-progressive": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-off": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cost": {
+     "bound": 1.0,
+     "point": 1.0,
+     "ok": true
+    },
+    "G-prim": {
+     "point": -0.008622887471021544,
+     "ok": 1.0
+    }
+   }
+  },
+  {
+   "hypothesis": "I4",
+   "cfg_id": "I4_0",
+   "params": {
+    "i4_age": 2
+   },
+   "admissible": true,
+   "failed": [],
+   "primary": "dsr2_raw",
+   "primary_point": 0.008869565217391304,
+   "primary_delta": -0.05833289716290966,
+   "executions_per_trip": 513.1945833333333,
+   "tta_ef": 1.979622395833332,
+   "checks": {
+    "G-load": {
+     "bound": 2.4204166666666667,
+     "point": 2.3958333333333335,
+     "ok": true
+    },
+    "G-cov-all": {
+     "bound": -0.0014583333333333393,
+     "point": -0.0006249999999999867,
+     "ok": true
+    },
+    "G-tta-all": {
+     "bound": 0.019900173611111294,
+     "point": 0.008723958333332504,
+     "ok": true
+    },
+    "G-cov-abrupt": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-tta-abrupt": {
+     "bound": 0.00021701388888883955,
+     "point": 8.680555555551361e-05,
+     "ok": true
+    },
+    "G-cov-progressive": {
+     "bound": -0.0029166666666666785,
+     "point": -0.0012499999999999734,
+     "ok": true
+    },
+    "G-tta-progressive": {
+     "bound": 0.03971354166666696,
+     "point": 0.017361111111110272,
+     "ok": true
+    },
+    "G-off": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cost": {
+     "bound": 1.006588327003284,
+     "point": 1.006244158611269,
+     "ok": true
+    },
+    "G-prim": {
+     "point": -0.05833289716290966,
+     "ok": 1.0
+    }
+   }
+  },
+  {
+   "hypothesis": "I4",
+   "cfg_id": "I4_1",
+   "params": {
+    "i4_age": 4
+   },
+   "admissible": true,
+   "failed": [],
+   "primary": "dsr2_raw",
+   "primary_point": 0.022841322028032532,
+   "primary_delta": -0.04436114035226843,
+   "executions_per_trip": 511.85125,
+   "tta_ef": 1.9765190972222209,
+   "checks": {
+    "G-load": {
+     "bound": 2.4325,
+     "point": 2.4079166666666665,
+     "ok": true
+    },
+    "G-cov-all": {
+     "bound": -0.0014583333333333393,
+     "point": -0.0004166666666666208,
+     "ok": true
+    },
+    "G-tta-all": {
+     "bound": 0.019704861111111038,
+     "point": 0.005620659722221255,
+     "ok": true
+    },
+    "G-cov-abrupt": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-tta-abrupt": {
+     "bound": 0.00013020833333332593,
+     "point": 4.3402777777701296e-05,
+     "ok": true
+    },
+    "G-cov-progressive": {
+     "bound": -0.0029166666666666785,
+     "point": -0.0008333333333332416,
+     "ok": true
+    },
+    "G-tta-progressive": {
+     "bound": 0.03936631944444402,
+     "point": 0.011197916666666252,
+     "ok": true
+    },
+    "G-off": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cost": {
+     "bound": 1.0038623428414621,
+     "point": 1.0036102233289543,
+     "ok": true
+    },
+    "G-prim": {
+     "point": -0.04436114035226843,
+     "ok": 1.0
+    }
+   }
+  },
+  {
+   "hypothesis": "I4",
+   "cfg_id": "I4_2",
+   "params": {
+    "i4_age": 6
+   },
+   "admissible": true,
+   "failed": [],
+   "primary": "dsr2_raw",
+   "primary_point": 0.04359062715368711,
+   "primary_delta": -0.02361183522661385,
+   "executions_per_trip": 510.87875,
+   "tta_ef": 1.965842013888888,
+   "checks": {
+    "G-load": {
+     "bound": 2.4433333333333334,
+     "point": 2.4183333333333334,
+     "ok": true
+    },
+    "G-cov-all": {
+     "bound": -0.0006249999999999867,
+     "point": 0.0004166666666666208,
+     "ok": true
+    },
+    "G-tta-all": {
+     "bound": 0.008355034722222543,
+     "point": -0.005056423611111693,
+     "ok": true
+    },
+    "G-cov-abrupt": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-tta-abrupt": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cov-progressive": {
+     "bound": -0.0012499999999999734,
+     "point": 0.0008333333333333526,
+     "ok": true
+    },
+    "G-tta-progressive": {
+     "bound": 0.016710069444444663,
+     "point": -0.010112847222222943,
+     "ok": true
+    },
+    "G-off": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cost": {
+     "bound": 1.0018517064205663,
+     "point": 1.001703397972589,
+     "ok": true
+    },
+    "G-prim": {
+     "point": -0.02361183522661385,
+     "ok": 1.0
+    }
+   }
+  },
+  {
+   "hypothesis": "I5",
+   "cfg_id": "I5_0",
+   "params": {
+    "max_skip_risk": 2,
+    "q": 0.55
+   },
+   "admissible": true,
+   "failed": [],
+   "primary": "sar12",
+   "primary_point": 0.0003418803418803419,
+   "primary_delta": -0.020006956867421984,
+   "executions_per_trip": 511.7420833333333,
+   "tta_ef": 1.993164062499999,
+   "checks": {
+    "G-load": {
+     "bound": 2.46375,
+     "point": 2.4375,
+     "ok": true
+    },
+    "G-cov-all": {
+     "bound": -0.0027083333333333126,
+     "point": -0.0016666666666667052,
+     "ok": true
+    },
+    "G-tta-all": {
+     "bound": 0.03606770833333339,
+     "point": 0.02226562499999929,
+     "ok": true
+    },
+    "G-cov-abrupt": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-tta-abrupt": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cov-progressive": {
+     "bound": -0.005416666666666625,
+     "point": -0.0033333333333332993,
+     "ok": true
+    },
+    "G-tta-progressive": {
+     "bound": 0.07213541666666681,
+     "point": 0.04453124999999947,
+     "ok": true
+    },
+    "G-off": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cost": {
+     "bound": 1.0035746718974594,
+     "point": 1.003396175238394,
+     "ok": true
+    },
+    "G-prim": {
+     "point": -0.020006956867421984,
+     "ok": 1.0
+    }
+   }
+  },
+  {
+   "hypothesis": "I5",
+   "cfg_id": "I5_1",
+   "params": {
+    "max_skip_risk": 2,
+    "q": 0.7
+   },
+   "admissible": true,
+   "failed": [],
+   "primary": "sar12",
+   "primary_point": 0.0003418803418803419,
+   "primary_delta": -0.020006956867421984,
+   "executions_per_trip": 511.7420833333333,
+   "tta_ef": 1.993164062499999,
+   "checks": {
+    "G-load": {
+     "bound": 2.46375,
+     "point": 2.4375,
+     "ok": true
+    },
+    "G-cov-all": {
+     "bound": -0.0027083333333333126,
+     "point": -0.0016666666666667052,
+     "ok": true
+    },
+    "G-tta-all": {
+     "bound": 0.03606770833333339,
+     "point": 0.02226562499999929,
+     "ok": true
+    },
+    "G-cov-abrupt": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-tta-abrupt": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cov-progressive": {
+     "bound": -0.005416666666666625,
+     "point": -0.0033333333333332993,
+     "ok": true
+    },
+    "G-tta-progressive": {
+     "bound": 0.07213541666666681,
+     "point": 0.04453124999999947,
+     "ok": true
+    },
+    "G-off": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cost": {
+     "bound": 1.0035746718974594,
+     "point": 1.003396175238394,
+     "ok": true
+    },
+    "G-prim": {
+     "point": -0.020006956867421984,
+     "ok": 1.0
+    }
+   }
+  },
+  {
+   "hypothesis": "I5",
+   "cfg_id": "I5_2",
+   "params": {
+    "max_skip_risk": 4,
+    "q": 0.55
+   },
+   "admissible": true,
+   "failed": [],
+   "primary": "sar12",
+   "primary_point": 0.008547008547008548,
+   "primary_delta": -0.01180182866229378,
+   "executions_per_trip": 510.50333333333333,
+   "tta_ef": 1.979427083333333,
+   "checks": {
+    "G-load": {
+     "bound": 2.4633333333333334,
+     "point": 2.4375,
+     "ok": true
+    },
+    "G-cov-all": {
+     "bound": -0.0012499999999999734,
+     "point": -0.0006249999999999867,
+     "ok": true
+    },
+    "G-tta-all": {
+     "bound": 0.017122395833333304,
+     "point": 0.008528645833333348,
+     "ok": true
+    },
+    "G-cov-abrupt": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-tta-abrupt": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cov-progressive": {
+     "bound": -0.0025000000000000577,
+     "point": -0.0012499999999999734,
+     "ok": true
+    },
+    "G-tta-progressive": {
+     "bound": 0.03424479166666616,
+     "point": 0.017057291666666252,
+     "ok": true
+    },
+    "G-off": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cost": {
+     "bound": 1.0010416276891891,
+     "point": 1.0009673012947458,
+     "ok": true
+    },
+    "G-prim": {
+     "point": -0.01180182866229378,
+     "ok": 1.0
+    }
+   }
+  },
+  {
+   "hypothesis": "I5",
+   "cfg_id": "I5_3",
+   "params": {
+    "max_skip_risk": 4,
+    "q": 0.7
+   },
+   "admissible": true,
+   "failed": [],
+   "primary": "sar12",
+   "primary_point": 0.008547008547008548,
+   "primary_delta": -0.01180182866229378,
+   "executions_per_trip": 510.50333333333333,
+   "tta_ef": 1.979427083333333,
+   "checks": {
+    "G-load": {
+     "bound": 2.4633333333333334,
+     "point": 2.4375,
+     "ok": true
+    },
+    "G-cov-all": {
+     "bound": -0.0012499999999999734,
+     "point": -0.0006249999999999867,
+     "ok": true
+    },
+    "G-tta-all": {
+     "bound": 0.017122395833333304,
+     "point": 0.008528645833333348,
+     "ok": true
+    },
+    "G-cov-abrupt": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-tta-abrupt": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cov-progressive": {
+     "bound": -0.0025000000000000577,
+     "point": -0.0012499999999999734,
+     "ok": true
+    },
+    "G-tta-progressive": {
+     "bound": 0.03424479166666616,
+     "point": 0.017057291666666252,
+     "ok": true
+    },
+    "G-off": {
+     "bound": 0.0,
+     "point": 0.0,
+     "ok": true
+    },
+    "G-cost": {
+     "bound": 1.0010416276891891,
+     "point": 1.0009673012947458,
+     "ok": true
+    },
+    "G-prim": {
+     "point": -0.01180182866229378,
+     "ok": 1.0
+    }
+   }
+  }
+ ],
+ "combination": {
+  "eaml": {
+   "fresh_w": 12,
+   "alpha": 1.0,
+   "lam": 0.5,
+   "i4_age": 2
+  },
+  "mheg": {
+   "kind": "risk_skip",
+   "max_skip_risk": 2,
+   "q": 0.55
+  }
+ },
+ "note": "hypothesis without candidate stays 'no candidate'; rules are not relaxed",
+ "combination_dev": {
+  "results": {
+   "I1": {
+    "primary": "sar12",
+    "n_clusters": 120,
+    "checks": {
+     "G-load": {
+      "bound": 2.3429166666666665,
+      "point": 2.3208333333333333,
+      "ok": true
+     },
+     "G-cov-all": {
+      "bound": -0.0004166666666667318,
+      "point": 0.0008333333333333526,
+      "ok": true
+     },
+     "G-tta-all": {
+      "bound": 0.056380208333333584,
+      "point": 0.03830295138888862,
+      "ok": true
+     },
+     "G-cov-abrupt": {
+      "bound": -0.0012499999999999734,
+      "point": -0.0004166666666667318,
+      "ok": true
+     },
+     "G-tta-abrupt": {
+      "bound": 0.11753472222222205,
+      "point": 0.10373263888888906,
+      "ok": true
+     },
+     "G-cov-progressive": {
+      "bound": -0.0004166666666667318,
+      "point": 0.002083333333333326,
+      "ok": true
+     },
+     "G-tta-progressive": {
+      "bound": 0.006770833333333415,
+      "point": -0.02712673611111205,
+      "ok": true
+     },
+     "G-off": {
+      "bound": 0.0,
+      "point": 0.0,
+      "ok": true
+     },
+     "G-cost": {
+      "bound": 1.0080303491731284,
+      "point": 1.0076828558917144,
+      "ok": true
+     },
+     "G-prim": {
+      "point": -0.020348837209302327,
+      "ok": 1.0
+     }
+    },
+    "admissible": true,
+    "failed": []
+   },
+   "I2": {
+    "primary": "sar12",
+    "n_clusters": 120,
+    "checks": {
+     "G-load": {
+      "bound": 2.3429166666666665,
+      "point": 2.3208333333333333,
+      "ok": true
+     },
+     "G-cov-all": {
+      "bound": -0.0004166666666667318,
+      "point": 0.0008333333333333526,
+      "ok": true
+     },
+     "G-tta-all": {
+      "bound": 0.056380208333333584,
+      "point": 0.03830295138888862,
+      "ok": true
+     },
+     "G-cov-abrupt": {
+      "bound": -0.0012499999999999734,
+      "point": -0.0004166666666667318,
+      "ok": true
+     },
+     "G-tta-abrupt": {
+      "bound": 0.11753472222222205,
+      "point": 0.10373263888888906,
+      "ok": true
+     },
+     "G-cov-progressive": {
+      "bound": -0.0004166666666667318,
+      "point": 0.002083333333333326,
+      "ok": true
+     },
+     "G-tta-progressive": {
+      "bound": 0.006770833333333415,
+      "point": -0.02712673611111205,
+      "ok": true
+     },
+     "G-off": {
+      "bound": 0.0,
+      "point": 0.0,
+      "ok": true
+     },
+     "G-cost": {
+      "bound": 1.0080303491731284,
+      "point": 1.0076828558917144,
+      "ok": true
+     },
+     "G-prim": {
+      "point": -0.020348837209302327,
+      "ok": 1.0
+     }
+    },
+    "admissible": true,
+    "failed": []
+   },
+   "I3": {
+    "primary": "dsr2_raw",
+    "n_clusters": 120,
+    "checks": {
+     "G-load": {
+      "bound": 2.3429166666666665,
+      "point": 2.3208333333333333,
+      "ok": true
+     },
+     "G-cov-all": {
+      "bound": -0.0004166666666667318,
+      "point": 0.0008333333333333526,
+      "ok": true
+     },
+     "G-tta-all": {
+      "bound": 0.056380208333333584,
+      "point": 0.03830295138888862,
+      "ok": true
+     },
+     "G-cov-abrupt": {
+      "bound": -0.0012499999999999734,
+      "point": -0.0004166666666667318,
+      "ok": true
+     },
+     "G-tta-abrupt": {
+      "bound": 0.11753472222222205,
+      "point": 0.10373263888888906,
+      "ok": true
+     },
+     "G-cov-progressive": {
+      "bound": -0.0004166666666667318,
+      "point": 0.002083333333333326,
+      "ok": true
+     },
+     "G-tta-progressive": {
+      "bound": 0.006770833333333415,
+      "point": -0.02712673611111205,
+      "ok": true
+     },
+     "G-off": {
+      "bound": 0.0,
+      "point": 0.0,
+      "ok": true
+     },
+     "G-cost": {
+      "bound": 1.0080303491731284,
+      "point": 1.0076828558917144,
+      "ok": true
+     },
+     "G-prim": {
+      "point": -0.06271413203918785,
+      "ok": 1.0
+     }
+    },
+    "admissible": true,
+    "failed": []
+   },
+   "I4": {
+    "primary": "dsr2_raw",
+    "n_clusters": 120,
+    "checks": {
+     "G-load": {
+      "bound": 2.3429166666666665,
+      "point": 2.3208333333333333,
+      "ok": true
+     },
+     "G-cov-all": {
+      "bound": -0.0004166666666667318,
+      "point": 0.0008333333333333526,
+      "ok": true
+     },
+     "G-tta-all": {
+      "bound": 0.056380208333333584,
+      "point": 0.03830295138888862,
+      "ok": true
+     },
+     "G-cov-abrupt": {
+      "bound": -0.0012499999999999734,
+      "point": -0.0004166666666667318,
+      "ok": true
+     },
+     "G-tta-abrupt": {
+      "bound": 0.11753472222222205,
+      "point": 0.10373263888888906,
+      "ok": true
+     },
+     "G-cov-progressive": {
+      "bound": -0.0004166666666667318,
+      "point": 0.002083333333333326,
+      "ok": true
+     },
+     "G-tta-progressive": {
+      "bound": 0.006770833333333415,
+      "point": -0.02712673611111205,
+      "ok": true
+     },
+     "G-off": {
+      "bound": 0.0,
+      "point": 0.0,
+      "ok": true
+     },
+     "G-cost": {
+      "bound": 1.0080303491731284,
+      "point": 1.0076828558917144,
+      "ok": true
+     },
+     "G-prim": {
+      "point": -0.06271413203918785,
+      "ok": 1.0
+     }
+    },
+    "admissible": true,
+    "failed": []
+   },
+   "I5": {
+    "primary": "sar12",
+    "n_clusters": 120,
+    "checks": {
+     "G-load": {
+      "bound": 2.3429166666666665,
+      "point": 2.3208333333333333,
+      "ok": true
+     },
+     "G-cov-all": {
+      "bound": -0.0004166666666667318,
+      "point": 0.0008333333333333526,
+      "ok": true
+     },
+     "G-tta-all": {
+      "bound": 0.056380208333333584,
+      "point": 0.03830295138888862,
+      "ok": true
+     },
+     "G-cov-abrupt": {
+      "bound": -0.0012499999999999734,
+      "point": -0.0004166666666667318,
+      "ok": true
+     },
+     "G-tta-abrupt": {
+      "bound": 0.11753472222222205,
+      "point": 0.10373263888888906,
+      "ok": true
+     },
+     "G-cov-progressive": {
+      "bound": -0.0004166666666667318,
+      "point": 0.002083333333333326,
+      "ok": true
+     },
+     "G-tta-progressive": {
+      "bound": 0.006770833333333415,
+      "point": -0.02712673611111205,
+      "ok": true
+     },
+     "G-off": {
+      "bound": 0.0,
+      "point": 0.0,
+      "ok": true
+     },
+     "G-cost": {
+      "bound": 1.0080303491731284,
+      "point": 1.0076828558917144,
+      "ok": true
+     },
+     "G-prim": {
+      "point": -0.020348837209302327,
+      "ok": 1.0
+     }
+    },
+    "admissible": true,
+    "failed": []
+   }
+  },
+  "admissible": true,
+  "verdict": "combination admissible in development"
+ },
+ "random_control": {
+  "rule": "closest development executions/trip; ties -> smaller probability (P4)",
+  "grid": {
+   "RF_0": {
+    "prob": 0.0025,
+    "executions_per_trip": 511.51416666666665
+   },
+   "RF_1": {
+    "prob": 0.005,
+    "executions_per_trip": 513.06375
+   },
+   "RF_2": {
+    "prob": 0.01,
+    "executions_per_trip": 516.2025
+   },
+   "RF_3": {
+    "prob": 0.02,
+    "executions_per_trip": 522.52125
+   },
+   "RF_4": {
+    "prob": 0.04,
+    "executions_per_trip": 535.1083333333333
+   },
+   "RF_5": {
+    "prob": 0.08,
+    "executions_per_trip": 560.7795833333333
+   }
+  },
+  "matched": {
+   "I4": {
+    "candidate": "I4_0",
+    "executions_per_trip_candidate": 513.1945833333333,
+    "random_arm": "RF_1",
+    "prob": 0.005,
+    "executions_per_trip_random": 513.06375,
+    "relative_matching_error": -0.0002549390379054167
+   },
+   "I5": {
+    "candidate": "I5_0",
+    "executions_per_trip_candidate": 511.7420833333333,
+    "random_arm": "RF_0",
+    "prob": 0.0025,
+    "executions_per_trip_random": 511.51416666666665,
+    "relative_matching_error": -0.00044537409388354
+   }
+  },
+  "note": ""
+ }
+}

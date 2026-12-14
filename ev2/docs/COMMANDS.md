@@ -14,6 +14,7 @@ Todos a partir da raiz do repositório, com Python 3.12+ e numpy (desenvolvido c
 | Seleção | `python -I ev2/src/select.py` | todas as unidades de desenvolvimento presentes |
 | Combinação | `python -I ev2/src/run_dev.py --arms C` e `python -I ev2/src/select.py --check-combination` | ≥ 2 intervenções selecionadas |
 | Calibração do controle aleatório | `python -I ev2/src/select.py --calibrate-random` (os braços RF_0–RF_5 já rodam na busca; escolhe a prob. de custo mais próximo de cada I4/I5 selecionado e registra o erro de pareamento em `selection.json`) | após a seleção |
+| Reavaliação do tamanho amostral | `python -I ev2/tools/precision_after_selection.py` | depois da seleção; só relata (fora do hash de código) |
 | Congelamento (marco 2) | `python -I ev2/src/freeze.py` | recusa enquanto algum item de prontidão for falso |
 | Teste final nominal | `python -I ev2/src/run_final.py nominal` | recusa sem congelamento verificado ou com código alterado; `FINAL_LOCK`; retomada só de unidades faltantes com `--resume` |
 | Estresse final | `python -I ev2/src/run_final.py stress` | recusa sem congelamento verificado e sem o papel do A-OSC-SC1 registrado (P1b, D7) |
