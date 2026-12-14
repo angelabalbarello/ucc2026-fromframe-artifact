@@ -426,3 +426,33 @@ def test_aosc_amp0_is_bit_identical_to_sc1_and_stress_keeps_sc1_contract():
             assert np.array_equal(en.p_obs[:on], es.p_obs[:on])
         changed += int(not np.array_equal(en.p_obs, es.p_obs))
     assert changed > 0.8 * len(nom.episodes)
+
+
+def test_stress_analysis_is_descriptive_and_flags_coverage_loss():
+    import analyze as AN
+    base = dict(n_trips=20, n_required=40, n_req_abrupt=20, n_req_prog=20, n_alerts=50, n_stale12=1.0,
+                tta_sum=40.0, tta_sum_abrupt=20.0, tta_sum_prog=20.0, n_executions=100.0)
+    b0 = [_cl(f"P{i % 12}", 16001 + i // 12, n_detected=40, n_det_abrupt=20, n_det_prog=20, **base)
+          for i in range(120)]
+    same = [dict(c) for c in b0]
+    worse = [_cl(f"P{i % 12}", 16001 + i // 12, n_detected=36, n_det_abrupt=18, n_det_prog=18, **base)
+             for i in range(120)]
+    r = AN.stress_descriptive({"B0": b0, "X": same, "Y": worse}, reps=500)
+    assert "descriptive" in r["role"] and set(r["arms"]) == {"X", "Y"}
+    assert r["arms"]["X"]["flag_coverage_loss_beyond_margin"] is False
+    assert r["arms"]["Y"]["flag_coverage_loss_beyond_margin"] is True
+    assert abs(r["arms"]["Y"]["coverage"]["delta"] + 0.10) < 1e-12
+    assert not any(k in r["arms"]["Y"] for k in ("admissible", "success", "failed"))
+
+
+def test_stress_final_requires_registered_role(monkeypatch, tmp_path):
+    import run_final as RF
+    mark = tmp_path / "mark.json"; mark.write_text(json.dumps({"code_hash": "h"}), encoding="utf-8")
+    monkeypatch.setattr(RF.FZ, "verify", lambda: (True, []))
+    monkeypatch.setattr(RF.FZ, "MARK", mark)
+    monkeypatch.setattr(RF.PLAN, "code_hash", lambda: "h")
+    monkeypatch.setattr(RF.FZ, "readiness", lambda: ({"items": {}}, []))
+    with pytest.raises(SystemExit) as e:
+        RF.preconditions("stress")
+    assert "role not registered" in str(e.value)
+    RF.preconditions("nominal")                       # nominal does not depend on the stress item

@@ -1,6 +1,6 @@
 # A-OSC-SC1 — especificação e validação em desenvolvimento
 
-**Estado (14/12/2026, commit `b288296`):** **implementado conforme a proposta abaixo (decisão P1), mas NÃO validado.** Na validação em desenvolvimento, os critérios (i) e (ii) passaram e o critério (iii) **falhou**: o estresse aumentou os alertas fora de evento requerido e reduziu a cobertura, mas **reduziu** as cópias (SAR12, DSR2, fração de pico reutilizado) e não aumentou os alertas por viagem de forma detectável. O item de prontidão continua falso e `run_final.py stress` continua recusando. Nenhuma semente 16001–16010 foi gerada. Nenhum resultado do A-OSC histórico (E10, sementes 5001–5010) é transferido.
+**Estado (14/12/2026):** implementado conforme a proposta abaixo (decisão P1, commit `b288296`); **critério (iii) reprovado**; **papel redefinido como estresse descritivo (decisão P1b, desvio D7)** — ver a seção "Papel registrado" no fim. Texto original do estado, mantido: **implementado, mas NÃO validado.** Na validação em desenvolvimento, os critérios (i) e (ii) passaram e o critério (iii) **falhou**: o estresse aumentou os alertas fora de evento requerido e reduziu a cobertura, mas **reduziu** as cópias (SAR12, DSR2, fração de pico reutilizado) e não aumentou os alertas por viagem de forma detectável. O item de prontidão continua falso e `run_final.py stress` continua recusando. Nenhuma semente 16001–16010 foi gerada. Nenhum resultado do A-OSC histórico (E10, sementes 5001–5010) é transferido.
 
 Implementação: `ev2/src/aosc_sc1.py` (não altera `sc1/sim/sc1.py`); parâmetros em `config/ev2_config.json` → `aosc_sc1`; acesso só por `stream.stream(..., scenario="aosc_sc1")`, com a guarda de sementes antes do cache; hash do gerador inclui `aosc_sc1.py` e os parâmetros. Sementes finais presas ao cenário: 15001–15020 só nominal, 16001–16010 só A-OSC-SC1.
 
@@ -27,7 +27,7 @@ Saída: `outputs/diagnostics/aosc_validate_dev_5b2dcacb875c5537/result.json` (`p
 
 Leitura: com estes parâmetros o A-OSC-SC1 funciona como estresse de **alarmes fora de evento e perda de cobertura**, não de **reúso de cópias**. Uma hipótese (não testada) é que a oscilação de 2,5 s cria picos computados que deslocam as cópias do top-3. O critério (iii) foi fixado antes da execução e **não** foi alterado depois do resultado.
 
-## Decisão pendente P1b (antes do congelamento)
+## Decisão P1b (tomada em 14/12/2026 — opção 1)
 
 1. **Aceitar o gerador como está e reescrever o papel do estresse** (robustez de cobertura e de alarmes fora de evento, sem exigir mais cópias). O critério (iii) seria declarado reprovado e substituído por um critério de papel, com registro explícito.
 2. **Alterar o gerador** (por exemplo, oscilação mais lenta, amplitude maior ou oscilação também em dx) e validar de novo. Isso é ajuste em desenvolvimento e precisa ficar registrado com todas as variantes tentadas, para não virar busca do estresse que favorece as intervenções.
@@ -56,3 +56,16 @@ Nota: o desenvolvimento passou a ser 14002–14011 (P6); a linha "Sementes" abai
 | Hashes | hash do gerador incluído no cache e no congelamento | — |
 
 Decisão pendente: aceitar ou alterar esta proposta (PENDING_DECISIONS.md, item P1).
+
+## Papel registrado (P1b, 14/12/2026, desvio D7)
+
+Escolhida a **opção 1**. O gerador fica como especificado (A = 0,30; P = 24 quadros), sem nenhum ajuste depois da validação. O critério (iii) permanece **reprovado** e é relatado como tal.
+
+Papel do estresse no EV2:
+1. **Sem seleção e sem critério de aprovação.** Rodam no estresse os mesmos braços do teste nominal final (B0, controles e configurações selecionadas no nominal); nada é escolhido ou descartado pelo estresse.
+2. **Fora da família confirmatória H1–H5.** Nenhuma hipótese é aceita ou rejeitada com base no estresse.
+3. **Relato descritivo** (`analyze.py --stress`): para cada braço, Δ(braço − B0) no mesmo cenário, com limites unilaterais 95% e intervalo bilateral 95% (bootstrap pareado de clusters, 20.000 réplicas, RNG 20261214), em: cobertura (geral, abruptos, progressivos), alertas fora de evento requerido, TTA efetiva, carga, SAR12 e DSR2 bruta.
+4. **Sinalização de limitação:** se o limite inferior de Δcobertura (geral, abruptos ou progressivos) ficar abaixo de −0,02 (a mesma margem do nominal), o braço recebe a marca "perda de cobertura sob estresse além da margem", relatada como limitação, sem reprovar o braço.
+5. **Leitura esperada:** o estresse avalia se as margens de segurança (cobertura, alarmes fora de evento, atraso) se mantêm em um cenário que já as pressiona em B0; ele não avalia o efeito das intervenções sobre o reúso de cópias.
+
+Este papel foi registrado **antes** de qualquer intervenção rodar no cenário A-OSC-SC1 (no desenvolvimento, só B0 rodou nele) e antes de qualquer acesso a 16001–16010.

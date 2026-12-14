@@ -65,7 +65,7 @@ Erro-padrão bootstrap pareado (20.000 réplicas) dos contrastes de **controle**
 
 | Evidência que falta | Onde |
 |---|---|
-| ~~Gerador A-OSC-SC1 implementado~~ implementado; **validação (iii) reprovada** — destino em P1b | `AOSC_SC1_SPEC.md` |
+| ~~Gerador A-OSC-SC1~~ implementado; validação (iii) reprovada; papel descritivo decidido (P1b, D7) | `AOSC_SC1_SPEC.md` |
 | ~~Decisão sobre o tamanho amostral~~ decidida (P2); reavaliar com os EPs reais das intervenções | §3, §5 |
 | ~~Decisão sobre a semente 14001~~ decidida (P6): substituída por 14011 | `EV2_DEVIATIONS.md` D5 |
 | Busca completa em desenvolvimento, seleção, combinação e calibração do controle aleatório — só depois do registro | `COMMANDS.md` |

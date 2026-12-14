@@ -16,7 +16,8 @@ Todos a partir da raiz do repositório, com Python 3.12+ e numpy (desenvolvido c
 | Calibração do controle aleatório | `python -I ev2/src/run_dev.py --arms RF_0,RF_1,RF_2,RF_3,RF_4,RF_5` (escolher a prob. de custo mais próximo ao candidato; registrar erro de pareamento) | após a seleção |
 | Congelamento (marco 2) | `python -I ev2/src/freeze.py` | recusa enquanto algum item de prontidão for falso |
 | Teste final nominal | `python -I ev2/src/run_final.py nominal` | recusa sem congelamento verificado ou com código alterado; `FINAL_LOCK`; retomada só de unidades faltantes com `--resume` |
-| Estresse final | `python -I ev2/src/run_final.py stress` | recusa sem congelamento e enquanto a prontidão do A-OSC-SC1 for falsa (validação (iii) reprovada em 14/12 — ver `AOSC_SC1_SPEC.md`) |
+| Estresse final | `python -I ev2/src/run_final.py stress` | recusa sem congelamento verificado e sem o papel do A-OSC-SC1 registrado (P1b, D7) |
 | Análise | `python -I ev2/src/analyze.py` | recusa sem `FINAL_DONE_nominal` |
+| Análise do estresse (descritiva) | `python -I ev2/src/analyze.py --stress` | recusa sem `FINAL_DONE_stress`; só Δ braço − B0, sem critérios |
 
 Nesta entrega foram executados apenas os testes, a reprodução EV1 e o diagnóstico de frequência (ver `REPORT_2026-12-14.md`).

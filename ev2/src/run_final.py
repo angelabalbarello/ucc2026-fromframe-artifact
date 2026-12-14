@@ -3,7 +3,8 @@
 Refuses to run unless: (1) the freeze milestone exists and every frozen file matches;
 (2) the freeze code hash equals the current code hash (which covers aosc_sc1.py and the
 A-OSC-SC1 parameters in ev2_config.json); (3) for the stress set, the frozen readiness
-records the A-OSC-SC1 generator as implemented and validated on development seeds. A FINAL_LOCK is written before the first stream; a
+records the A-OSC-SC1 generator as implemented, checked on development seeds and with its
+(descriptive) role registered (decision P1b). A FINAL_LOCK is written before the first stream; a
 second start with the lock only resumes MISSING units under identical hashes (technical
 incident, logged), never repeats or replaces finished units. The seed token required for
 final seeds is obtained only here, after these checks.
@@ -34,8 +35,8 @@ def preconditions(which):
         raise SystemExit("final run refused: code changed after freeze")
     if which == "stress":
         r, _ = FZ.readiness()
-        if r["items"].get("aosc_sc1_generator_implemented_and_validated_on_dev") is not True:
-            raise SystemExit("final run refused: A-OSC-SC1 generator not validated (AOSC_SC1_SPEC.md)")
+        if r["items"].get("aosc_sc1_implemented_checked_and_role_registered") is not True:
+            raise SystemExit("final run refused: A-OSC-SC1 role not registered (AOSC_SC1_SPEC.md)")
 
 
 def main():
