@@ -3,12 +3,18 @@
   reproduce-ev1  (reanalysis, labelled) B0 instrumented vs the historical EV1 runner,
                  alert by alert, on EV1 development seeds 12001-12010, and cluster
                  counters vs ev1/outputs/search/search_log.jsonl (M108)
-  frequency      B0 and the two cost/age CONTROLS (C_age, B0_maxskip2) on EV2 development
-                 seeds 14001-14010: metric frequencies, B0's own budget bound, benchmark and
-                 precision projections. Intervention arms are NOT run here.
+  frequency      B0 and the two cost/age CONTROLS (C_age, B0_maxskip2) on the EV2 development
+                 seeds (14002-14011 after decision P6; the first run used 14001-14010):
+                 metric frequencies, B0's own budget bound, benchmark and precision
+                 projections. Intervention arms are NOT run here.
+  aosc-validate  A-OSC-SC1 validation (AOSC_SC1_SPEC.md, decision P1) on the development
+                 seeds, B0 ONLY: (i) amplitude 0 reproduces SC1 bit for bit; (ii) SC1
+                 labels, onsets, intervals, dx and pre-onset observations are unchanged;
+                 (iii) copy and alert frequencies of B0 rise relative to nominal.
+                 Stress has no selection; intervention arms are NOT run here.
 
 Outputs: ev2/outputs/diagnostics/<name>_<code_hash16>/ (never overwritten).
-Usage: python -I ev2/src/diagnose.py reproduce-ev1|frequency [--nproc 2]
+Usage: python -I ev2/src/diagnose.py reproduce-ev1|frequency|aosc-validate [--nproc 2]
 """
 from __future__ import annotations
 
@@ -141,10 +147,74 @@ def frequency(nproc):
     print(json.dumps(summary, indent=1, default=float))
 
 
+AOSC_KEYS = ("alerts_per_trip", "off_required_per_trip", "coverage", "coverage_abrupt",
+             "coverage_progressive", "tta_ef", "sar12", "dsr2_raw", "dsr1_raw", "dom_reused_frac",
+             "executions_per_trip", "hist_force_requests_per_trip", "amax_exhausted_trip_frac", "n_alerts")
+
+
+def _aosc(seed):
+    import aosc_sc1 as AO
+    import arms as A
+    import evmetrics as M
+    import stream as STR
+    t0 = time.time()
+    nom = STR.stream(seed, mode="dev", scenario="nominal")
+    stx = STR.stream(seed, mode="dev", scenario="aosc_sc1")
+    a0 = AO.generate_seed_aosc(seed, amp=0.0, keep=False)          # guard already passed above
+    gen_s = time.time() - t0
+    same_contract = True; pre_onset_equal = True; n_ep = n_changed = 0
+    for (_, _, en), (_, _, es) in zip(nom["trips"], stx["trips"]):
+        for a, b in zip(en, es):
+            n_ep += 1
+            same_contract &= ((a.recipe, a.cat, a.requires, a.onset, a.match_start, a.match_end,
+                               a.response_draw) == (b.recipe, b.cat, b.requires, b.onset, b.match_start,
+                                                    b.match_end, b.response_draw)
+                              and np.array_equal(a.dx, b.dx))
+            if a.requires:
+                pre_onset_equal &= bool(np.array_equal(a.p_obs[:a.onset], b.p_obs[:b.onset]))
+            n_changed += int(not np.array_equal(a.p_obs, b.p_obs))
+    cat = PLAN.arms(); runs = {}
+    for scen, st in (("nominal", nom), ("aosc_sc1", stx)):
+        runs[scen] = M.clusters_of(A.run_m(st, cat["B0"]), seed, st["n_trips"], amax=3)
+    return dict(seed=seed, gen_s=round(gen_s, 1),
+                amp0_identical=(a0.exogenous_hash == nom["exogenous_hash"]),
+                same_contract=bool(same_contract), pre_onset_equal=bool(pre_onset_equal),
+                episodes=n_ep, episodes_with_changed_obs=n_changed, runs=runs)
+
+
+def aosc_validate(nproc):
+    import evmetrics as M
+    import stats as ST
+    import stream as STR
+    od = out_dir("aosc_validate_dev")
+    seeds = sorted(SEEDS.DEV)
+    with Pool(nproc) as pool:
+        res = sorted(pool.imap_unordered(_aosc, seeds), key=lambda r: r["seed"])
+    by = {sc: [c for r in res for c in r["runs"][sc]] for sc in ("nominal", "aosc_sc1")}
+    pts = {sc: {k: M.point(c)[k] for k in AOSC_KEYS} for sc, c in by.items()}
+    rng = np.random.default_rng(PLAN.CFG["inference"]["analysis_rng_seed"])
+    W = ST.weights(len(by["nominal"]), 20000, rng)
+    keys = ("alerts_per_trip", "off_required_per_trip", "sar12", "dsr2_raw", "dom_reused_frac", "coverage")
+    d = ST.bootstrap(by["aosc_sc1"], by["nominal"], keys, kind="diff", w=W)
+    diffs = {k: dict(delta=d[k]["point"], lower_one_sided_95=ST.lower_one_sided(d[k]),
+                     upper_one_sided_95=ST.upper_one_sided(d[k])) for k in keys}
+    checks = dict(i_amp0_bit_identical_all_seeds=all(r["amp0_identical"] for r in res),
+                  ii_sc1_contract_unchanged_all_seeds=all(r["same_contract"] and r["pre_onset_equal"] for r in res),
+                  iii_alerts_rise=diffs["alerts_per_trip"]["lower_one_sided_95"] > 0,
+                  iii_copies_rise_sar12=diffs["sar12"]["lower_one_sided_95"] > 0,
+                  iii_copies_rise_dom_reused=diffs["dom_reused_frac"]["lower_one_sided_95"] > 0)
+    summary = dict(label="A-OSC-SC1 validation on EV2 development seeds; B0 only; stress has no selection",
+                   seeds=seeds, params=STR.aosc_params(), generator_hash=STR.generator_hash("aosc_sc1"),
+                   checks=checks, points=pts, stress_minus_nominal=diffs,
+                   episodes_with_changed_obs_frac=sum(r["episodes_with_changed_obs"] for r in res) / sum(r["episodes"] for r in res))
+    (od / "result.json").write_text(json.dumps(dict(summary=summary, per_seed=res), indent=1, default=float), encoding="utf-8")
+    print(json.dumps(summary, indent=1, default=float))
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("reproduce-ev1", "frequency"))
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("reproduce-ev1", "frequency", "aosc-validate"))
     ap.add_argument("--nproc", type=int, default=2); a = ap.parse_args()
-    reproduce_ev1(a.nproc) if a.what == "reproduce-ev1" else frequency(a.nproc)
+    {"reproduce-ev1": reproduce_ev1, "frequency": frequency, "aosc-validate": aosc_validate}[a.what](a.nproc)
 
 
 if __name__ == "__main__":

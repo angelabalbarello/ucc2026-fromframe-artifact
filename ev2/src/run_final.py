@@ -1,8 +1,9 @@
 """EV2 — PROTECTED final campaign runner (nominal 15001-15020; stress 16001-16010).
 
 Refuses to run unless: (1) the freeze milestone exists and every frozen file matches;
-(2) the freeze code hash equals the current code hash; (3) the A-OSC-SC1 generator is
-implemented and frozen (stress set). A FINAL_LOCK is written before the first stream; a
+(2) the freeze code hash equals the current code hash (which covers aosc_sc1.py and the
+A-OSC-SC1 parameters in ev2_config.json); (3) for the stress set, the frozen readiness
+records the A-OSC-SC1 generator as implemented and validated on development seeds. A FINAL_LOCK is written before the first stream; a
 second start with the lock only resumes MISSING units under identical hashes (technical
 incident, logged), never repeats or replaces finished units. The seed token required for
 final seeds is obtained only here, after these checks.
@@ -32,7 +33,9 @@ def preconditions(which):
     if mark["code_hash"] != PLAN.code_hash():
         raise SystemExit("final run refused: code changed after freeze")
     if which == "stress":
-        raise SystemExit("final run refused: A-OSC-SC1 generator not implemented/frozen (AOSC_SC1_SPEC.md)")
+        r, _ = FZ.readiness()
+        if r["items"].get("aosc_sc1_generator_implemented_and_validated_on_dev") is not True:
+            raise SystemExit("final run refused: A-OSC-SC1 generator not validated (AOSC_SC1_SPEC.md)")
 
 
 def main():
@@ -58,7 +61,8 @@ def main():
         f = OUT / f"{a.which}_{s}.json"
         if f.exists():
             continue                                   # finished unit: never repeated
-        st = STR.stream(s, mode="final", token=SEEDS._FINAL_TOKEN)
+        st = STR.stream(s, mode="final", token=SEEDS._FINAL_TOKEN,
+                        scenario="nominal" if a.which == "nominal" else "aosc_sc1")
         res = {}
         for aid in run_ids:
             arm = cat[aid]

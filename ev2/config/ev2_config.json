@@ -1,6 +1,6 @@
 {
  "schema": "ev2-config/1",
- "status": "draft for freeze; values below are proposals until EV2_PROTOCOL.md is frozen",
+ "status": "draft for freeze; decisions P1-P7 recorded 14/12/2026; not frozen until EV2_PROTOCOL.md is reviewed (P8) and frozen",
  "b0": {"import_from": "ev1/outputs/search/selection.json", "selection_key": "M@2.50", "expected_cfg_id": "M108",
         "expected_cfg": {"theta_on": 0.70, "amax": 3, "gap": 2, "endp": 1, "esc": 0.10, "W": 4},
         "units": "gap and endp in units of 10 frames (families.make_guard multiplies by UNIT_FRAMES=10)"},
@@ -29,5 +29,13 @@
                "z_one_sided_99": 2.3263478740408408},
  "tta_ef": {"definition": "detected: (first valid alert in SC1 match interval - onset) * dt; missed: (T - onset) * dt + 10 s; dt = 10/96 s, T = 96",
             "note": "explicit adaptation of the E10 rule to SC1 match intervals"},
- "seeds": "config/seed_registry.json"
+ "seeds": "config/seed_registry.json",
+ "aosc_sc1": {"amp": 0.30, "period_frames": 24,
+              "phase": "U[0, 2pi) per episode, loop order, channel SeedSequence(seed).spawn(5)[4]",
+              "apply": "reference * (1 + amp*sin(2*pi*t/period + phase)), clipped to [0,1]; t >= onset if the episode requires an alert, whole episode otherwise; before persona exposure and observation noise; dx, onset, labels and SC1 intervals unchanged",
+              "role": "stress without selection; arms fixed by the nominal development selection",
+              "decision": "P1, 14/12/2026 (EV2_DEVIATIONS D4)"},
+ "sample_size": {"final_nominal_seeds": 20, "final_stress_seeds": 10, "personas": 12, "trips_per_seed": 20,
+                 "decision": "P2, 14/12/2026 (EV2_DEVIATIONS D4); evidence in docs/DEV_DIAGNOSTICS.md"},
+ "seed_level_bootstrap": "reported next to the cluster bootstrap; not a gate (P5)"
 }

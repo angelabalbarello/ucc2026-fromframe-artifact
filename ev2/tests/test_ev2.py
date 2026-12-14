@@ -1,5 +1,6 @@
 """EV2 tests (EV2_PROTOCOL.md §7). Fast unit tests run by default; tests marked `slow`
-generate ONE development seed (14001) and never touch final or reserved seeds.
+generate only the retired integration seed 14001 (mode "integration", decision P6) and
+never touch development-selection, final or reserved seeds.
 Run: python -m pytest -q ev2/tests            (add -m "not slow" for the fast subset)
 """
 import dataclasses
@@ -215,7 +216,7 @@ def test_seed_guard_refuses_final_reserved_and_unknown():
                 SEEDS.check(s, mode)
     with pytest.raises(SEEDS.SeedAccessError):
         SEEDS.check(99999, "reanalysis")
-    SEEDS.check(14001, "dev"); SEEDS.check(13005, "reanalysis")
+    SEEDS.check(14002, "dev"); SEEDS.check(14011, "dev"); SEEDS.check(13005, "reanalysis")
     assert all(not v for v in SEEDS.overlaps().values())
 
 
@@ -307,7 +308,7 @@ def test_grid_sizes_are_declared_not_equalised():
 @pytest.mark.slow
 def test_b0_instrumented_equals_ev1_runner_and_c_age_differs_on_dev_seed():
     import stream as STR
-    st = STR.stream(14001, mode="dev")
+    st = STR.stream(14001, mode="integration")
     cat = P.arms()
     hist = A.FAM.run_m(st, cat["B0"]["cfg"])
     b0 = A.run_m(st, cat["B0"])
@@ -342,3 +343,86 @@ def test_seed_level_bootstrap_keeps_personas_of_a_seed_together():
             assert len(set(row[s * 12:(s + 1) * 12])) == 1
     r = ST.bootstrap_by_seed(a, None, ("sar12",), reps=500, kind="level")["sar12"]
     assert r["undefined_share"] == 0 and ST.ci_two_sided(r) is not None
+
+
+# --------------------------------------------------------------- P6 and A-OSC-SC1 (P1)
+def test_retired_seed_14001_only_in_integration_mode():
+    with pytest.raises(SEEDS.SeedAccessError):
+        SEEDS.check(14001, "dev")
+    SEEDS.check(14001, "integration")
+    for s in (14002, 14011, 15001, 16001, 13101):
+        with pytest.raises(SEEDS.SeedAccessError):
+            SEEDS.check(s, "integration")
+    assert 14001 not in SEEDS.DEV and 14011 in SEEDS.DEV and len(SEEDS.DEV) == 10
+
+
+def test_final_seeds_are_bound_to_their_scenario():
+    tok = SEEDS._FINAL_TOKEN
+    SEEDS.check(15001, "final", tok, "nominal"); SEEDS.check(16001, "final", tok, "aosc_sc1")
+    with pytest.raises(SEEDS.SeedAccessError):
+        SEEDS.check(15001, "final", tok, "aosc_sc1")
+    with pytest.raises(SEEDS.SeedAccessError):
+        SEEDS.check(16001, "final", tok, "nominal")
+    with pytest.raises(SEEDS.SeedAccessError):
+        SEEDS.check(14002, "dev", None, "other")
+
+
+def test_stress_stream_refuses_final_seed_even_with_a_cache_file(tmp_path, monkeypatch):
+    import stream as STR
+    monkeypatch.setattr(STR, "CACHE", tmp_path)
+    for s in (15001, 16001):
+        (tmp_path / f"aosc_{s}_{STR.generator_hash('aosc_sc1')[:16]}.pkl").write_bytes(b"poison")
+    import aosc_sc1 as AO
+    called = []
+    monkeypatch.setattr(AO, "generate_seed_aosc", lambda *a, **k: called.append(1))
+    for s in (15001, 16001):
+        for mode in ("dev", "final", "integration"):
+            with pytest.raises(SEEDS.SeedAccessError):
+                STR.stream(s, mode=mode, scenario="aosc_sc1")
+    assert called == []
+
+
+def test_stress_generator_hash_differs_from_nominal_and_tracks_parameters(monkeypatch):
+    import stream as STR
+    g0, g1 = STR.generator_hash("nominal"), STR.generator_hash("aosc_sc1")
+    assert g0 != g1 and STR.generator_hash() == g0
+    monkeypatch.setattr(STR, "aosc_params", lambda: dict(amp=0.2, period=24))
+    assert STR.generator_hash("aosc_sc1") != g1
+
+
+def test_oscillation_is_identity_at_zero_and_respects_onset():
+    import aosc_sc1 as AO
+    rng = np.random.default_rng(3)
+    ref = rng.uniform(0, 1, 96)
+    assert np.array_equal(AO.apply_oscillation(ref, True, 40, 0.0, 24, 1.0), ref)
+    out = AO.apply_oscillation(ref, True, 40, 0.3, 24, 1.0)
+    assert np.array_equal(out[:40], ref[:40]) and not np.array_equal(out[40:], ref[40:])
+    assert out.min() >= 0.0 and out.max() <= 1.0
+    fac = AO.oscillation_factor(96, 0.3, 24, 1.0)
+    assert np.allclose(out[40:], np.clip(ref[40:] * fac[40:], 0, 1))
+    assert fac.min() >= 0.7 - 1e-12 and fac.max() <= 1.3 + 1e-12
+    allep = AO.apply_oscillation(ref, False, -1, 0.3, 24, 1.0)
+    assert not np.array_equal(allep[:40], ref[:40])
+
+
+@pytest.mark.slow
+def test_aosc_amp0_is_bit_identical_to_sc1_and_stress_keeps_sc1_contract():
+    import aosc_sc1 as AO
+    SEEDS.check(14001, "integration", None, "aosc_sc1")
+    sc1 = AO._sc1()
+    nom = sc1.generate_seed_sc1(14001, n_trips=2, keep=True)
+    a0 = AO.generate_seed_aosc(14001, amp=0.0, n_trips=2)
+    assert a0.exogenous_hash == nom.exogenous_hash
+    st = AO.generate_seed_aosc(14001, amp=0.3, period=24, n_trips=2)
+    assert st.exogenous_hash != nom.exogenous_hash
+    changed = 0
+    for en, es in zip(nom.episodes, st.episodes):
+        assert (en.persona, en.trip, en.slot, en.recipe) == (es.persona, es.trip, es.slot, es.recipe)
+        assert en.comm == es.comm                       # requires/onset/interval unchanged
+        assert np.array_equal(en.dx, es.dx) and np.array_equal(en.eps, es.eps)
+        assert en.response_draw == es.response_draw
+        if en.comm.requires_alert:
+            on = en.comm.onset
+            assert np.array_equal(en.p_obs[:on], es.p_obs[:on])
+        changed += int(not np.array_equal(en.p_obs, es.p_obs))
+    assert changed > 0.8 * len(nom.episodes)

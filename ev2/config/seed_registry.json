@@ -16,10 +16,13 @@
   {"seeds": [13101, 13110], "use": "reserved robustness seeds, never opened; EXCLUDED from EV2"}
  ],
  "ev2": {
-  "dev": [14001, 14010],
+  "dev": [14002, 14011],
+  "retired_dev": [14001],
+  "retired_note": "14001 was exposed during integration before registration (EV2_DEVIATIONS D1). Decision P6 (14/12/2026): removed from the development set and replaced by 14011 (inside the audited 14001-16020 range, no recorded use). 14001 stays usable ONLY in mode 'integration' (unit tests and generator checks), never in selection or analysis.",
   "final_nominal": [15001, 15020],
   "final_stress": [16001, 16010],
   "excluded": [[13101, 13110]],
-  "status": "proposed; protected in code; final sets never generated in this delivery"
+  "scenario_binding": {"final_nominal": "nominal", "final_stress": "aosc_sc1"},
+  "status": "decisions P1-P7 recorded 14/12/2026; protected in code; final sets never generated"
  }
 }
