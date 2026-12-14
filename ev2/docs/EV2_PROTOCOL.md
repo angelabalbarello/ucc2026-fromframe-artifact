@@ -1,6 +1,6 @@
 # EV2 — Protocolo (rascunho para congelamento)
 
-**Estado em 14/12/2026 (atualizado depois das decisões P1–P7, D4–D6):** implementado e testado; **não registrado nem congelado** (aberta só a P8, revisão do protocolo; P1b decidida em 14/12, D7). Base documental: `docs/ev2_review_2026-12-14/02_PLANO_EV2_REVISADO.md` (plano revisado, que substitui o plano de 07/12 como proposta). Nenhuma semente final (15001–15020, 16001–16010) foi gerada ou inspecionada. O congelamento depende dos itens de `FREEZE_READINESS.json`, todos falsos nesta entrega.
+**Estado em 14/12/2026 (atualizado depois das decisões P1–P7, D4–D6):** implementado e testado; **registrado em 14/12/2026 (marco 1, aprovação da autora, D8); não congelado.** Base documental: `docs/ev2_review_2026-12-14/02_PLANO_EV2_REVISADO.md` (plano revisado, que substitui o plano de 07/12 como proposta). Nenhuma semente final (15001–15020, 16001–16010) foi gerada ou inspecionada. O congelamento depende dos itens de `FREEZE_READINESS.json`, todos falsos nesta entrega.
 
 ## 1. Pergunta, base e o que não muda
 

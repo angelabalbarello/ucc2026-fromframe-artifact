@@ -1,6 +1,6 @@
 # EV2 — Decisões antes do congelamento
 
-Estado em 14/12/2026, depois das decisões aprovadas pela autora na sessão de 14/12 (13h10). Registro em `EV2_DEVIATIONS.md` D4–D7. **Única decisão aberta: P8.**
+Estado em 14/12/2026, depois das decisões aprovadas pela autora na sessão de 14/12 (13h10). Registro em `EV2_DEVIATIONS.md` D4–D8. **Nenhuma decisão aberta; protocolo registrado (marco 1).**
 
 | # | Decisão | Estado | Registro |
 |---|---|---|---|
@@ -12,4 +12,4 @@ Estado em 14/12/2026, depois das decisões aprovadas pela autora na sessão de 1
 | P5 | Sensibilidade por semente inteira | **decidida**: relatada ao lado do bootstrap de clusters; não é critério | D4 |
 | P6 | Semente 14001 exposta na integração | **decidida**: retirada do desenvolvimento e substituída por 14011; 14001 só no modo `integration` (testes) | D4, D5 |
 | P7 | Variante integralmente causal | **decidida**: estudo separado, fora do EV2 | D4 |
-| P8 | Revisão humana do protocolo | **aberta** — autora ou coautor lê `EV2_PROTOCOL.md` antes do registro | — |
+| P8 | Revisão humana do protocolo | **decidida (14/12, 13h48)**: a autora aprovou o protocolo e todas as decisões; registro (marco 1) feito | D8 |

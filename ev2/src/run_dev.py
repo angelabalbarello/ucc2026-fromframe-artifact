@@ -1,4 +1,4 @@
-"""EV2 — development runner (seeds 14001-14010 only). Resumable and idempotent.
+"""EV2 — development runner (development seeds 14002-14011 only; decision P6). Resumable and idempotent.
 
 Each (arm, seed) unit appends one JSON line to ev2/outputs/dev/dev_log.jsonl with the code
 hash, the arm hash, the generator hash and the per-cluster counters. A unit already present
@@ -6,7 +6,7 @@ with the same hashes is skipped; a unit present with DIFFERENT hashes stops the 
 silent mixing of code versions). Final seeds cannot be reached: streams are requested in
 mode "dev", which the seed guard refuses for any non-development seed.
 
-Usage: python -I ev2/src/run_dev.py [--arms A,B,...] [--seeds 14001,14002] [--nproc 2]
+Usage: python -I ev2/src/run_dev.py [--arms A,B,...] [--seeds 14002,14003] [--nproc 2]
        python -I ev2/src/run_dev.py --dry-run     (lists the planned units)
 """
 from __future__ import annotations
