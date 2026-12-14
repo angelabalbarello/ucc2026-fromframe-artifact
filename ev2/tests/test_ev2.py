@@ -318,3 +318,17 @@ def test_b0_instrumented_equals_ev1_runner_and_c_age_differs_on_dev_seed():
     assert all(all(x[k] == y[k] for k in keys) for x, y in zip(nohook, b0))
     cage = A.run_m(st, cat["C_age"])
     assert sum(r["ev2"]["hist_force_requests"] for r in cage) > 0
+
+
+@pytest.mark.slow
+def test_historical_a2_w8_trace_t92_is_copy_dominated_but_not_sar12_stale():
+    """Paper Table III (A2/W8, seed 3001 reanalysis, P02 trip 1 slot 9): the re-alert at t=92
+    is counted by DSR2 (top-3 raw values are copies) and NOT by SAR12 (rho12 = 5/12)."""
+    import historical_trace as HT
+    r = HT.a2_trace_audit()
+    a, d = r["audit"], r["decision"]
+    assert r["recipe"] == "C10" and r["onset"] == 40
+    assert abs(d.episode_risk - 1.0) < 1e-12 and abs(d.reused_ratio - 0.375) < 1e-12
+    assert abs(a["rho12"] - 5 / 12) < 1e-6 and a["rho12"] <= 0.60          # not SAR12-stale
+    assert a["dsr2_raw"] == 1 and a["dsr1_raw"] == 1                      # copy-dominated
+    assert [x[0] for x in a["top3_raw"]] == [85, 86, 87] and all(x[2] == 1 for x in a["top3_raw"])
