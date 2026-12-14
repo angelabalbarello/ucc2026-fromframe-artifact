@@ -332,3 +332,13 @@ def test_historical_a2_w8_trace_t92_is_copy_dominated_but_not_sar12_stale():
     assert abs(a["rho12"] - 5 / 12) < 1e-6 and a["rho12"] <= 0.60          # not SAR12-stale
     assert a["dsr2_raw"] == 1 and a["dsr1_raw"] == 1                      # copy-dominated
     assert [x[0] for x in a["top3_raw"]] == [85, 86, 87] and all(x[2] == 1 for x in a["top3_raw"])
+
+
+def test_seed_level_bootstrap_keeps_personas_of_a_seed_together():
+    a = [_cl(f"P{p}", s, n_alerts=10.0, n_stale12=float(s % 3)) for s in range(1, 11) for p in range(12)]
+    W = ST.seed_weights(a, 50, np.random.default_rng(1))
+    for row in W:                      # all 12 personas of a seed share the same weight
+        for s in range(10):
+            assert len(set(row[s * 12:(s + 1) * 12])) == 1
+    r = ST.bootstrap_by_seed(a, None, ("sar12",), reps=500, kind="level")["sar12"]
+    assert r["undefined_share"] == 0 and ST.ci_two_sided(r) is not None

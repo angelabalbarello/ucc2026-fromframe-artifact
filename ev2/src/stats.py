@@ -89,3 +89,20 @@ def ci_two_sided(r, level=0.95):
         return None
     a = (1 - level) / 2
     return [float(np.nanquantile(r["reps"], a)), float(np.nanquantile(r["reps"], 1 - a))]
+
+
+def seed_weights(clusters, reps, rng):
+    """Sensitivity: resample whole SEEDS (all personas of a seed together). Returns a weight
+    matrix over clusters, so the same ratio-of-sums machinery applies."""
+    seeds = sorted({c["seed"] for c in clusters})
+    idx = {s: i for i, s in enumerate(seeds)}
+    sw = rng.multinomial(len(seeds), np.full(len(seeds), 1.0 / len(seeds)), size=reps).astype(float)
+    cols = np.array([idx[c["seed"]] for c in clusters])
+    return sw[:, cols]
+
+
+def bootstrap_by_seed(ca, cb=None, names=("sar12",), reps=20000, seed=20261214, kind="diff"):
+    if cb is not None:
+        ca, cb = align(ca, cb)
+    W = seed_weights(ca, reps, np.random.default_rng(seed))
+    return bootstrap(ca, cb, names, reps=reps, seed=seed, kind=kind, w=W)

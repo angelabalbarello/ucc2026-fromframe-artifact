@@ -83,7 +83,7 @@ Limite NA (> 1% de réplicas indefinidas) reprova o critério. Escolha: menor de
 
 ## 6. Inferência e teste único
 
-Unidade: persona × semente, pareada entre braços; inferência condicionada às 12 personas sintéticas. Bootstrap pareado de clusters, 20.000 réplicas, RNG de análise 20261214, razões de somas recalculadas em cada réplica; sensibilidade reamostrando sementes inteiras (a implementar antes do congelamento; ver pendências). `1,645·EP` (e o quantil 95% do bootstrap) é **limite unilateral 95%**; o nome histórico "U90" do E10/EV1 se refere a esse mesmo limite e não é usado no EV2; 1,282 seria o fator unilateral 90%.
+Unidade: persona × semente, pareada entre braços; inferência condicionada às 12 personas sintéticas. Bootstrap pareado de clusters, 20.000 réplicas, RNG de análise 20261214, razões de somas recalculadas em cada réplica; sensibilidade reamostrando sementes inteiras (`stats.bootstrap_by_seed`), relatada ao lado. `1,645·EP` (e o quantil 95% do bootstrap) é **limite unilateral 95%**; o nome histórico "U90" do E10/EV1 se refere a esse mesmo limite e não é usado no EV2; 1,282 seria o fator unilateral 90%.
 
 Família confirmatória H1–H5; Bonferroni: limite superior unilateral 99% de Δ(intervenção − B0) < 0 **e** todos os critérios no teste (`gates.confirmatory`). Hipótese sem candidato continua sem candidato. C e I4 − C_age são secundários. Nominal é confirmatório; A-OSC-SC1 é estresse sem seleção.
 
