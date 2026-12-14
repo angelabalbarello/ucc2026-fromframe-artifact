@@ -17,8 +17,19 @@ apresentação):
         qualidade da evidência suficiente
 
 Proteção contra evidência reutilizada em excesso (force_compute_before_alert):
-    se RISCO e reused_ratio > reused_ratio_max e last_compute_age > max_skip_safe:
+    se RISCO e reused_ratio > reused_ratio_max e idade_refresh > max_skip_safe:
         a EAML PEDE computação ao MHEG e NÃO alerta neste frame.
+
+    idade_refresh (correção da candidata pós-v1.1.0; ver corrections/CHANGELOG.md):
+      * policy.refresh_age_mode == "since_last_compute" (padrão desta candidata):
+        quadros desde a última computação efetiva do episódio (0 num z_t;
+        OSS_t.elapsed_since_compute num quadro suprimido), SEM limite pela janela;
+      * policy.refresh_age_mode == "window_truncated" (comportamento da v1.1.0):
+        EpisodicBuffer.last_compute_age(), limitada a len(janela) <= W.
+    As duas coincidem sempre que W > max_skip_safe (o primeiro quadro de cada
+    episódio é computado); diferem só quando W <= max_skip_safe, caso em que a
+    idade truncada nunca supera max_skip_safe e o pedido de recomputação fica
+    inalcançável. `last_compute_age` continua registrada como antes (idade na janela).
 
 Invariantes:
   * nenhum alerta fora da EAML;
@@ -37,6 +48,12 @@ from .ossl import OSSummary, ZState
 from .policy_state import EdgePolicy
 
 Evidence = Union[ZState, OSSummary]
+REFRESH_AGE_MODES = ("since_last_compute", "window_truncated")
+
+
+def _age_since_compute(ev: Evidence) -> int:
+    """Quadros desde a última computação efetiva (idade real, sem limite de janela)."""
+    return 0 if isinstance(ev, ZState) else int(ev.elapsed_since_compute)
 
 
 def _p_of(ev: Evidence) -> float:
@@ -65,6 +82,8 @@ class AlertDecision:
     guard_blocks: tuple = ()       # quais guardas bloquearam (quando action != alert)
     redundant: bool = False
     episode_id: int = 0
+    refresh_age: int = -1          # idade usada no predicado de recomputação forçada
+    refresh_age_mode: str = ""     # "since_last_compute" | "window_truncated"
 
 
 class EpisodicBuffer:
@@ -155,6 +174,8 @@ class EAML:
             escalation_delta=policy.escalation_delta,
             end_persistence=policy.end_persistence,
         )
+        if policy.refresh_age_mode not in REFRESH_AGE_MODES:
+            raise ValueError(f"refresh_age_mode inválido: {policy.refresh_age_mode!r}")
         self.suppress_alert_noise = False   # sinalizador externo de ruído de HMI
         self._episode_id = 0
         self._guard_was_active = False
@@ -174,6 +195,8 @@ class EAML:
         slope = self.buffer.escalation_slope()
         reused = self.buffer.reused_ratio()
         age = self.buffer.last_compute_age()
+        refresh_age = (_age_since_compute(ev) if pol.refresh_age_mode == "since_last_compute"
+                       else age)
         confidence = self.buffer.mean_confidence()
         episode_risk = 0.7 * top_k + 0.3 * peak
 
@@ -197,13 +220,14 @@ class EAML:
             persistence=persistence, escalation_slope=slope, reused_ratio=reused,
             last_compute_age=age, confidence=confidence, evidence_quality=quality,
             risk_reasons=tuple(risk_reasons), episode_id=self._episode_id,
+            refresh_age=refresh_age, refresh_age_mode=pol.refresh_age_mode,
         )
 
         if not risk_reasons:
             return AlertDecision(action="none", **base)
 
         # ------- force_compute_before_alert (evidência requentada) --------
-        if reused > pol.reused_ratio_max and age > pol.max_skip_safe:
+        if reused > pol.reused_ratio_max and refresh_age > pol.max_skip_safe:
             if self.mheg is not None:
                 self.mheg.request_force_compute()
             return AlertDecision(

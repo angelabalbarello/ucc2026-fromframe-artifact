@@ -25,10 +25,24 @@ def _manifest(p):
     return rows
 
 
+# Candidate after v1.1.0: the refresh-age correction changes exactly these frozen
+# runtime files (corrections/CHANGELOG.md). The v1.1.0 manifest is kept as the historical
+# record; the divergence is asserted explicitly instead of regenerating the manifest.
+CHANGED_VS_V110 = {"edge_runtime/eaml.py", "edge_runtime/policy_state.py"}
+
+
 def test_root_manifest_all_files_match():
     bad = [n for h, n in _manifest(ART / "MANIFEST.sha256")
-           if h not in (_sha(ART / n), _sha_lf(ART / n))]
+           if n not in CHANGED_VS_V110 and h not in (_sha(ART / n), _sha_lf(ART / n))]
     assert bad == []
+
+
+def test_declared_changed_files_really_differ_from_v110_manifest():
+    m = dict((n, h) for h, n in _manifest(ART / "MANIFEST.sha256"))
+    for n in CHANGED_VS_V110:
+        assert m[n] not in (_sha(ART / n), _sha_lf(ART / n)), n
+    listed = (ART.parent / "corrections" / "CHANGED_FILES_VS_V1.1.0.txt").read_text(encoding="utf-8")
+    assert all(("artifact/" + n) in listed for n in CHANGED_VS_V110)
 
 
 def test_freeze_manifest_core_protocol_files_match():

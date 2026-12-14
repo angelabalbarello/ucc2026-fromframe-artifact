@@ -40,6 +40,10 @@ class EdgePolicy:
     theta_conf: float = 0.55       # GUARDA: confiança mínima da janela
     reused_ratio_max: float = 0.60 # GUARDA/força: reutilização excessiva
     max_skip_safe: int = 4         # força: idade máxima da última computação
+    # Como medir essa idade no predicado de recomputação forçada (candidata pós-v1.1.0):
+    # "since_last_compute" = quadros desde a última computação do episódio (padrão);
+    # "window_truncated"   = idade na janela, limitada a W (comportamento da v1.1.0).
+    refresh_age_mode: str = "since_last_compute"
 
     # ---- Guarda de entrega (EGA vendorizada do UCC2026) ------------------
     theta_on: float = 0.55         # abertura do evento (sobre R_E)

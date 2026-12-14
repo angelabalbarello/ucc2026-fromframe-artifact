@@ -1,0 +1,5 @@
+# Files of the frozen v1.1.0 artifact changed by this candidate (refresh-age correction).
+# Format: path | SHA-256 at v1.1.0 (CRLF, as in artifact/MANIFEST.sha256) | reason
+artifact/edge_runtime/eaml.py | 1948263cd47ea28c754aad6a89015a4ff115a03b461a8e0545fb75bbca02a3dd | refresh predicate uses EdgePolicy.refresh_age_mode
+artifact/edge_runtime/policy_state.py | e0da23c46da88f5c9061c257bb508bcd2b14a6f9c489a096b7f38018f4a030cb | new field refresh_age_mode (default "since_last_compute")
+# All frozen outputs (artifact/experiments/*/outputs*) are unchanged.
