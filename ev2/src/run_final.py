@@ -58,6 +58,7 @@ def main():
     cat = PLAN.arms()
     run_ids = ["B0", "C_age", "B0_maxskip2", "B0_W8", "S117", "F116"] + [c for c in sel["selected"].values() if c]
     run_ids += ["C"] if "C" in cat else []
+    run_ids += sorted({m["random_arm"] for m in sel.get("random_control", {}).get("matched", {}).values()})
     for s in seeds:
         f = OUT / f"{a.which}_{s}.json"
         if f.exists():

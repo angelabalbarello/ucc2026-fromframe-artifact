@@ -13,7 +13,7 @@ Todos a partir da raiz do repositório, com Python 3.12+ e numpy (desenvolvido c
 | Busca (desenvolvimento) | `python -I ev2/src/run_dev.py --nproc 2` (lista: `--dry-run`) | só 14002–14011; retomável; recusa misturar versões de código |
 | Seleção | `python -I ev2/src/select.py` | todas as unidades de desenvolvimento presentes |
 | Combinação | `python -I ev2/src/run_dev.py --arms C` e `python -I ev2/src/select.py --check-combination` | ≥ 2 intervenções selecionadas |
-| Calibração do controle aleatório | `python -I ev2/src/run_dev.py --arms RF_0,RF_1,RF_2,RF_3,RF_4,RF_5` (escolher a prob. de custo mais próximo ao candidato; registrar erro de pareamento) | após a seleção |
+| Calibração do controle aleatório | `python -I ev2/src/select.py --calibrate-random` (os braços RF_0–RF_5 já rodam na busca; escolhe a prob. de custo mais próximo de cada I4/I5 selecionado e registra o erro de pareamento em `selection.json`) | após a seleção |
 | Congelamento (marco 2) | `python -I ev2/src/freeze.py` | recusa enquanto algum item de prontidão for falso |
 | Teste final nominal | `python -I ev2/src/run_final.py nominal` | recusa sem congelamento verificado ou com código alterado; `FINAL_LOCK`; retomada só de unidades faltantes com `--resume` |
 | Estresse final | `python -I ev2/src/run_final.py stress` | recusa sem congelamento verificado e sem o papel do A-OSC-SC1 registrado (P1b, D7) |

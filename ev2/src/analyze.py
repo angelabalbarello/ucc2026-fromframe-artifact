@@ -75,6 +75,13 @@ def main():
         out["confirmatory"][h] = "no candidate" if not cid else GT.confirmatory(by[cid], by["B0"], prim[h])
     if sel["selected"].get("I4"):
         out["secondary"]["I4_minus_C_age"] = GT.evaluate(by[sel["selected"]["I4"]], by["C_age"], prim["I4"])
+    for h, m in sel.get("random_control", {}).get("matched", {}).items():
+        d = ST.bootstrap(by[m["candidate"]], by[m["random_arm"]], (prim[h], "executions_per_trip"),
+                         reps=PLAN.CFG["inference"]["bootstrap_reps"],
+                         seed=PLAN.CFG["inference"]["analysis_rng_seed"], kind="diff")
+        out["secondary"][f"{h}_minus_matched_random"] = {
+            k: dict(delta=d[k]["point"], ci95=ST.ci_two_sided(d[k]), upper_one_sided_95=ST.upper_one_sided(d[k]))
+            for k in d}
     if "C" in by:
         out["secondary"]["C_minus_B0"] = {h: GT.evaluate(by["C"], by["B0"], prim[h]) for h, c in sel["selected"].items() if c}
     (RF.OUT / "analysis.json").write_text(json.dumps(out, indent=1, default=float), encoding="utf-8")

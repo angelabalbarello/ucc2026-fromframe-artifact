@@ -456,3 +456,14 @@ def test_stress_final_requires_registered_role(monkeypatch, tmp_path):
         RF.preconditions("stress")
     assert "role not registered" in str(e.value)
     RF.preconditions("nominal")                       # nominal does not depend on the stress item
+
+
+def test_random_control_matching_rule():
+    import importlib.util                              # "select" clashes with the stdlib module
+    spec = importlib.util.spec_from_file_location("ev2_select", SRC / "select.py")
+    SEL = importlib.util.module_from_spec(spec); spec.loader.exec_module(SEL)
+    rf = {"RF_0": (0.0025, 511.0), "RF_1": (0.005, 512.0), "RF_2": (0.01, 515.0), "RF_3": (0.02, 520.0)}
+    rid, err = SEL.match_random(514.9, rf)
+    assert rid == "RF_2" and abs(err - (515.0 - 514.9) / 514.9) < 1e-12
+    rid, _ = SEL.match_random(513.5, rf)               # tie 512 vs 515 -> 1.5 each -> smaller prob
+    assert rid == "RF_1"
