@@ -56,7 +56,7 @@ Erro-padrão bootstrap pareado (20.000 réplicas) dos contrastes de **controle**
 | DSR2 bruta (B0 = 0,067) | C_age − B0 | 0,0010 | 0,0023 (3%) | 0,0016 | 0,0013 |
 | DSR2 bruta | max_skip 2 − B0 | 0,0019 | 0,0043 (6%) | 0,0031 | 0,0025 |
 
-**Recomendação (a decidir em P2, antes do registro):**
+**Recomendação (decidida em P2, 14/12: 20 sementes nominais e 10 de estresse; ver §5 para a repetição no novo conjunto):**
 1. Manter **20 sementes** no teste nominal se a equipe aceitar como meta detectar reduções de SAR12 a partir de ≈ 0,005 (≈ 25% da base) e de DSR2 a partir de ≈ 0,005. Para efeitos menores, 40 sementes reduzem o MDE em ~30%; o custo computacional é desprezível (seção 2), mas novas sementes finais precisam ser acrescentadas ao registro antes de qualquer acesso.
 2. Repetir esta estimativa com os contrastes reais das intervenções **depois** da busca em desenvolvimento e **antes** do congelamento; se o EP observado for maior que o dos controles, revisar o tamanho antes de abrir o teste.
 3. Limites: EPs condicionados às 12 personas sintéticas; clusters de uma mesma semente compartilham a semente (relatar a sensibilidade por semente inteira, `stats.bootstrap_by_seed`); para diferenças pequenas o critério de não inferioridade de cobertura (−0,02) é folgado e não deve ser lido como equivalência.
@@ -65,8 +65,29 @@ Erro-padrão bootstrap pareado (20.000 réplicas) dos contrastes de **controle**
 
 | Evidência que falta | Onde |
 |---|---|
-| Gerador A-OSC-SC1 implementado e validado em desenvolvimento | `AOSC_SC1_SPEC.md` (P1) |
-| Decisão sobre o tamanho amostral com base nesta seção e nos contrastes reais | P2 |
-| Decisão sobre a semente 14001 exposta na integração | P6 / `EV2_DEVIATIONS.md` D1 |
+| ~~Gerador A-OSC-SC1 implementado~~ implementado; **validação (iii) reprovada** — destino em P1b | `AOSC_SC1_SPEC.md` |
+| ~~Decisão sobre o tamanho amostral~~ decidida (P2); reavaliar com os EPs reais das intervenções | §3, §5 |
+| ~~Decisão sobre a semente 14001~~ decidida (P6): substituída por 14011 | `EV2_DEVIATIONS.md` D5 |
 | Busca completa em desenvolvimento, seleção, combinação e calibração do controle aleatório — só depois do registro | `COMMANDS.md` |
 | Revisão humana do protocolo | P8 |
+
+## 5. Repetição no conjunto de desenvolvimento definitivo (14002–14011), 14/12/2026
+
+Depois de P6 (D5), o diagnóstico de frequência foi refeito no novo conjunto, só com B0 e controles (`outputs/diagnostics/frequency_dev_5b2dcacb875c5537/`, commit `b288296`). O anterior (14001–14010) foi preservado.
+
+| B0 | 14001–14010 | 14002–14011 |
+|---|---|---|
+| Alertas/viagem (LS95) | 2,445 (2,472) | 2,437 (2,462) |
+| Cobertura | 0,983 | 0,984 |
+| SAR12 | 0,0199 | 0,0203 |
+| DSR2 bruta | 0,0675 | 0,0672 |
+| SAR12 de C_age | 0,0121 | 0,0127 |
+
+| MDE (unilateral 99%, poder 80%), 20 sementes | 14001–14010 | 14002–14011 |
+|---|---|---|
+| SAR12, C_age − B0 | 0,0028 | 0,0031 |
+| SAR12, max_skip 2 − B0 | 0,0046 | 0,0049 |
+| DSR2 bruta, C_age − B0 | 0,0023 | 0,0024 |
+| DSR2 bruta, max_skip 2 − B0 | 0,0043 | 0,0041 |
+
+Conclusão: a troca de semente não muda a recomendação de P2. A validação do A-OSC-SC1 está em `AOSC_SC1_SPEC.md`.

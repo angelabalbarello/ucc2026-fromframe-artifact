@@ -1,6 +1,6 @@
 # EV2 — Protocolo (rascunho para congelamento)
 
-**Estado em 14/12/2026:** implementado e testado; **não registrado nem congelado**. Base documental: `docs/ev2_review_2026-12-14/02_PLANO_EV2_REVISADO.md` (plano revisado, que substitui o plano de 07/12 como proposta). Nenhuma semente final (15001–15020, 16001–16010) foi gerada ou inspecionada. O congelamento depende dos itens de `FREEZE_READINESS.json`, todos falsos nesta entrega.
+**Estado em 14/12/2026 (atualizado depois das decisões P1–P7, D4–D6):** implementado e testado; **não registrado nem congelado** (abertas: P1b, destino do A-OSC-SC1, e P8, revisão do protocolo). Base documental: `docs/ev2_review_2026-12-14/02_PLANO_EV2_REVISADO.md` (plano revisado, que substitui o plano de 07/12 como proposta). Nenhuma semente final (15001–15020, 16001–16010) foi gerada ou inspecionada. O congelamento depende dos itens de `FREEZE_READINESS.json`, todos falsos nesta entrega.
 
 ## 1. Pergunta, base e o que não muda
 
@@ -64,7 +64,7 @@ Desfecho primário: H1, H2 e H5 → SAR12; H3 e H4 → DSR2 bruta. Não há troc
 
 ## 4. Sementes e proteção
 
-Registro em `config/seed_registry.json`. Desenvolvimento 14001–14010; nominal final 15001–15020; estresse final 16001–16010; 13101–13110 excluídas. A auditoria de uso (14/12/2026) não encontrou essas faixas nos 4 branches publicados nem nos 8 branches locais e na árvore aberta da autora; outros projetos e lotes de nuvem não foram auditados. `seeds.check()` roda antes de qualquer leitura de cache ou chamada ao gerador; o cache é indexado também pelo hash dos arquivos do gerador/contrato. Sementes finais só com o token obtido por `run_final.py` depois do congelamento verificado.
+Registro em `config/seed_registry.json`. Desenvolvimento **14002–14011** (14001 retirada por exposição na integração, decisão P6; usada só no modo `integration` pelos testes); nominal final 15001–15020 (20 sementes, P2), presas ao cenário nominal; estresse final 16001–16010 (10 sementes), presas ao cenário A-OSC-SC1; 13101–13110 excluídas. A auditoria de uso (14/12/2026) não encontrou essas faixas nos 4 branches publicados nem nos 8 branches locais e na árvore aberta da autora; outros projetos e lotes de nuvem não foram auditados. `seeds.check()` roda antes de qualquer leitura de cache ou chamada ao gerador; o cache é indexado também pelo hash dos arquivos do gerador/contrato. Sementes finais só com o token obtido por `run_final.py` depois do congelamento verificado.
 
 ## 5. Desenvolvimento, seleção e combinação
 
@@ -83,9 +83,9 @@ Limite NA (> 1% de réplicas indefinidas) reprova o critério. Escolha: menor de
 
 ## 6. Inferência e teste único
 
-Unidade: persona × semente, pareada entre braços; inferência condicionada às 12 personas sintéticas. Bootstrap pareado de clusters, 20.000 réplicas, RNG de análise 20261214, razões de somas recalculadas em cada réplica; sensibilidade reamostrando sementes inteiras (`stats.bootstrap_by_seed`), relatada ao lado. `1,645·EP` (e o quantil 95% do bootstrap) é **limite unilateral 95%**; o nome histórico "U90" do E10/EV1 se refere a esse mesmo limite e não é usado no EV2; 1,282 seria o fator unilateral 90%.
+Unidade: persona × semente, pareada entre braços; inferência condicionada às 12 personas sintéticas. Bootstrap pareado de clusters, 20.000 réplicas, RNG de análise 20261214, razões de somas recalculadas em cada réplica; sensibilidade reamostrando sementes inteiras (`stats.bootstrap_by_seed`), relatada ao lado e **não usada como critério** (P5). `1,645·EP` (e o quantil 95% do bootstrap) é **limite unilateral 95%**; o nome histórico "U90" do E10/EV1 se refere a esse mesmo limite e não é usado no EV2; 1,282 seria o fator unilateral 90%.
 
-Família confirmatória H1–H5; Bonferroni: limite superior unilateral 99% de Δ(intervenção − B0) < 0 **e** todos os critérios no teste (`gates.confirmatory`). Hipótese sem candidato continua sem candidato. C e I4 − C_age são secundários. Nominal é confirmatório; A-OSC-SC1 é estresse sem seleção.
+Família confirmatória H1–H5; Bonferroni: limite superior unilateral 99% de Δ(intervenção − B0) < 0 **e** todos os critérios no teste (`gates.confirmatory`). Hipótese sem candidato continua sem candidato. C e I4 − C_age são secundários. Nominal é confirmatório; A-OSC-SC1 é estresse sem seleção (gerador em `src/aosc_sc1.py`, parâmetros A = 0,30 e P = 24 quadros; validação (iii) reprovada em desenvolvimento, destino em P1b). A variante integralmente causal do gerador é estudo separado, fora do EV2 (P7).
 
 Execução única: `run_final.py` exige o marco de congelamento, cria `FINAL_LOCK`, nunca repete unidades concluídas; retomada técnica só de unidades faltantes com hashes idênticos e registro de incidente.
 

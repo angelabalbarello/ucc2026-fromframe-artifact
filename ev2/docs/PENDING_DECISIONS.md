@@ -1,12 +1,15 @@
-# EV2 — Decisões pendentes antes do congelamento
+# EV2 — Decisões antes do congelamento
 
-| # | Decisão | Proposta / evidência | Bloqueia |
+Estado em 14/12/2026, depois das decisões aprovadas pela autora na sessão de 14/12 (13h10). Registro em `EV2_DEVIATIONS.md` D4–D6.
+
+| # | Decisão | Estado | Registro |
 |---|---|---|---|
-| P1 | Gerador A-OSC-SC1 | proposta em `AOSC_SC1_SPEC.md`; não implementado | estresse final |
-| P2 | Tamanho amostral | ver `DEV_DIAGNOSTICS.md`: precisão estimada com B0 e controles em 10 sementes de desenvolvimento | teste nominal |
-| P3 | B0 e o próprio orçamento | ver `DEV_DIAGNOSTICS.md` (limite superior da carga de B0 no desenvolvimento). Se B0 não cumprir B, decidir antes do registro: manter B0 histórico e relatar (recomendado pelo plano) ou mudar o desenho explicitamente | interpretação do critério de carga |
-| P4 | Controle aleatório | grade de probabilidades registrada; calibração só após a seleção de I4/I5, em desenvolvimento | contraste "onde × quanto" |
-| P5 | Sensibilidade por semente inteira | implementada (`stats.bootstrap_by_seed`); falta decidir se entra como critério ou só como relato | relatório final |
-| P6 | Integração exploratória já feita | ver `EV2_DEVIATIONS.md` D1: uma semente de desenvolvimento (14001) rodou todos os braços uma vez durante a integração, antes do registro | decidir se 14001 continua no conjunto de desenvolvimento |
-| P7 | Variante integralmente causal | extensão separada; não implementada | — |
-| P8 | Revisão humana do protocolo | — | registro |
+| P1 | Gerador A-OSC-SC1 | **decidida e implementada** (proposta de `AOSC_SC1_SPEC.md`, A = 0,30, P = 24 quadros); **validação (iii) falhou** | D4, D6 |
+| P1b | O que fazer com o A-OSC-SC1 depois da validação | **aberta** — opções em `AOSC_SC1_SPEC.md`: aceitar com novo papel, alterar e revalidar, ou retirar o estresse | D6 |
+| P2 | Tamanho amostral | **decidida**: 20 sementes nominais (15001–15020), 10 de estresse (16001–16010); reavaliar com os EPs reais das intervenções antes do congelamento (`DEV_DIAGNOSTICS.md` §3, §5) | D4 |
+| P3 | B0 e o próprio orçamento | **decidida**: B0 histórico mantido; cumpre B no desenvolvimento (LS95 da carga 2,472 em 14001–14010 e 2,462 em 14002–14011) | D4 |
+| P4 | Controle aleatório | **decidida**: calibração só depois da seleção de I4/I5, em desenvolvimento (como no protocolo) | D4 |
+| P5 | Sensibilidade por semente inteira | **decidida**: relatada ao lado do bootstrap de clusters; não é critério | D4 |
+| P6 | Semente 14001 exposta na integração | **decidida**: retirada do desenvolvimento e substituída por 14011; 14001 só no modo `integration` (testes) | D4, D5 |
+| P7 | Variante integralmente causal | **decidida**: estudo separado, fora do EV2 | D4 |
+| P8 | Revisão humana do protocolo | **aberta** — autora ou coautor lê `EV2_PROTOCOL.md` antes do registro | — |

@@ -3,11 +3,12 @@
  "items": {
   "protocol_reviewed_by_authors": false,
   "aosc_sc1_generator_implemented_and_validated_on_dev": false,
-  "sample_size_and_precision_decided_on_dev_evidence": false,
+  "sample_size_and_precision_decided_on_dev_evidence": true,
   "search_budget_measured_and_recorded": true,
   "full_dev_search_completed": false,
   "random_force_control_calibrated_on_dev": false,
   "combination_checked_on_dev": false,
   "pending_decisions_resolved": false
- }
+ },
+ "decided": "14/12/2026: sample size set by decision P2 (EV2_DEVIATIONS D4). A-OSC-SC1 implemented but NOT validated: check (iii) failed on development seeds (D6), so its item stays false; pending_decisions_resolved stays false because P1b and P8 are open."
 }
