@@ -1,0 +1,33 @@
+{
+ "schema": "ev2-config/1",
+ "status": "draft for freeze; values below are proposals until EV2_PROTOCOL.md is frozen",
+ "b0": {"import_from": "ev1/outputs/search/selection.json", "selection_key": "M@2.50", "expected_cfg_id": "M108",
+        "expected_cfg": {"theta_on": 0.70, "amax": 3, "gap": 2, "endp": 1, "esc": 0.10, "W": 4},
+        "units": "gap and endp in units of 10 frames (families.make_guard multiplies by UNIT_FRAMES=10)"},
+ "interventions": {
+  "I1": {"grid": [{"fresh_w": 12}]},
+  "I2": {"grid": [{"alpha": 0.25}, {"alpha": 0.50}, {"alpha": 1.00}]},
+  "I3": {"grid": [{"lam": 0.50}, {"lam": 0.70}, {"lam": 0.90}]},
+  "I4": {"grid": [{"i4_age": 2}, {"i4_age": 4}, {"i4_age": 6}]},
+  "I5": {"grid": [{"max_skip_risk": 2, "q": 0.55}, {"max_skip_risk": 2, "q": 0.70},
+                  {"max_skip_risk": 4, "q": 0.55}, {"max_skip_risk": 4, "q": 0.70}]}
+ },
+ "primary_outcome": {"I1": "sar12", "I2": "sar12", "I3": "dsr2_raw", "I4": "dsr2_raw", "I5": "sar12"},
+ "controls": ["S117", "F116", "B0_maxskip2", "C_age", "B0_W8", "RAND_FORCE"],
+ "random_force_prob_grid": [0.0025, 0.005, 0.01, 0.02, 0.04, 0.08],
+ "gates": {"alpha_one_sided": 0.05, "z_one_sided_95": 1.6448536269514722,
+           "load_upper_le": 2.5, "coverage_delta_lower_ge": -0.02, "tta_ef_delta_upper_lt": 1.0,
+           "off_required_delta_upper_le": 0.05, "exec_ratio_upper_le": 1.10,
+           "primary_strict_point_improvement": true,
+           "regimes": ["all", "abrupt", "progressive"],
+           "labels": {"coverage/TTA margins": "from the paper-linked proposal", "off-required and cost margins": "EV2 engineering choices"}},
+ "tie_tolerance": 1e-12,
+ "tie_break": ["primary", "executions_per_trip", "tta_ef", "cfg_id"],
+ "inference": {"unit": "persona x seed", "bootstrap_reps": 20000, "analysis_rng_seed": 20261214,
+               "family": ["H1", "H2", "H3", "H4", "H5"], "familywise_alpha": 0.05,
+               "correction": "Bonferroni: one-sided 99% upper bound (alpha 0.01 each)",
+               "z_one_sided_99": 2.3263478740408408},
+ "tta_ef": {"definition": "detected: (first valid alert in SC1 match interval - onset) * dt; missed: (T - onset) * dt + 10 s; dt = 10/96 s, T = 96",
+            "note": "explicit adaptation of the E10 rule to SC1 match intervals"},
+ "seeds": "config/seed_registry.json"
+}

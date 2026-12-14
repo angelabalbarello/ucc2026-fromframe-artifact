@@ -1,0 +1,25 @@
+{
+ "schema": "ev2-seed-registry/1",
+ "audited": "2026-12-14",
+ "audit_scope": "git grep of *.py/*.md (literals 14001-16020 and range(14|15|16...)) and *.json (\"seed\": 14xxx-16xxx) in the 4 published branches (main 7d6fb24, release/v1.0.0 6c753ec, release/v1.1.0-candidate 88f577e, studies/ev1-sc1-reselection d8079fd) and in the 8 local branches plus the open working tree of the author's local repository (14/12/2026). The only hit was range(1500) in artifact/tests/test_e13_lifecycle.py (a loop length, not a seed). Other projects (tera-adhoc-artifact, ProjetoDoc) and cloud batches were NOT audited; they use other generators.",
+ "historical_uses": [
+  {"seeds": [101, 105], "use": "E9 companion study (external)"},
+  {"seeds": [1001, 1020], "use": "E9 companion study (external)"},
+  {"seeds": [2011, 2015], "use": "E9 companion study (external)"},
+  {"seeds": [201, 205], "use": "E10 development (selection); 201-202 also SC1 diagnostics"},
+  {"seeds": [3001, 3020], "use": "E10 holdout (paper); reanalysed by corrections/ (A2, original and peak)"},
+  {"seeds": [5001, 5010], "use": "E10 A-OSC stress"},
+  {"seeds": [6001, 6010], "use": "E11 re-optimised EGS test"},
+  {"seeds": [7001, 7010], "use": "E11 one-factor sensitivity"},
+  {"seeds": [12001, 12010], "use": "R1/SC1 pilots and EV1 development search; reanalysed by corrections/ (M)"},
+  {"seeds": [13001, 13020], "use": "EV1 final test (done); reanalysed by corrections/ (M, labelled reanalysis)"},
+  {"seeds": [13101, 13110], "use": "reserved robustness seeds, never opened; EXCLUDED from EV2"}
+ ],
+ "ev2": {
+  "dev": [14001, 14010],
+  "final_nominal": [15001, 15020],
+  "final_stress": [16001, 16010],
+  "excluded": [[13101, 13110]],
+  "status": "proposed; protected in code; final sets never generated in this delivery"
+ }
+}

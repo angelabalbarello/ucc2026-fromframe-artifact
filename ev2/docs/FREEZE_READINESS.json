@@ -1,0 +1,13 @@
+{
+ "note": "Each item becomes true only by a recorded decision (EV2_DEVIATIONS.md). freeze.py refuses while any item is not true.",
+ "items": {
+  "protocol_reviewed_by_authors": false,
+  "aosc_sc1_generator_implemented_and_validated_on_dev": false,
+  "sample_size_and_precision_decided_on_dev_evidence": false,
+  "search_budget_measured_and_recorded": false,
+  "full_dev_search_completed": false,
+  "random_force_control_calibrated_on_dev": false,
+  "combination_checked_on_dev": false,
+  "pending_decisions_resolved": false
+ }
+}
