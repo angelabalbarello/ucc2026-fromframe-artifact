@@ -241,10 +241,17 @@ def test_final_runner_refuses_before_freeze(monkeypatch):
     assert "freeze" in str(e.value)
 
 
-def test_freeze_refuses_while_readiness_items_are_false():
+def test_freeze_refuses_while_readiness_items_are_false(tmp_path, monkeypatch):
     import freeze as FZ
-    r, missing = FZ.readiness()
-    assert missing                                     # this delivery is not frozen
+    f = tmp_path / "ready.json"
+    f.write_text(json.dumps({"items": {"a": True, "b": False}}), encoding="utf-8")
+    monkeypatch.setattr(FZ, "READY", f)
+    _, missing = FZ.readiness()
+    assert missing == ["b"]
+    monkeypatch.setattr(sys, "argv", ["freeze.py", "--check"])
+    with pytest.raises(SystemExit) as e:
+        FZ.main()
+    assert "readiness items not satisfied: b" in str(e.value)
 
 
 # ------------------------------------------------------------------ metrics and statistics
