@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased — correction candidate after v1.1.0 (local; not published, no tag, no DOI)
+- Runtime correction: the EAML forced-refresh predicate uses the age since the last
+  computation (`EdgePolicy.refresh_age_mode = "since_last_compute"`, default here) instead of
+  the window-bounded age (`"window_truncated"`, the v1.1.0 behaviour, still available). The two
+  coincide whenever W > max_skip_safe; with W <= max_skip_safe (EV1 family M with W=4) the
+  v1.1.0 refresh was unreachable. Details, evidence and impact: `corrections/CHANGELOG.md`,
+  `corrections/IMPACT_REPORT.md`, `corrections/RESULTS_BEFORE_AFTER.csv`.
+- Paper results (A2, W=8, and all published variants) are unchanged; re-executed on the
+  holdout 3001-3020 (original and peak scenarios) with 0 changed episodes.
+- Documentation addenda (historical reports are not rewritten):
+  `supplementary/ev1_separate_study/ADDENDUM_2026-12-14.md`, `corrections/U90_NOTE.md`.
+- `artifact/MANIFEST.sha256` is kept as the v1.1.0 record; the two changed runtime files are
+  listed in `corrections/CHANGED_FILES_VS_V1.1.0.txt` and asserted by the tests.
+
+## v1.1.0 — published on 2026-12-07 (tag `v1.1.0` -> `88f577e`; GitHub release; Zenodo DOI 10.5281/zenodo.24956529)
+The entry below was written before publication and is kept as written.
+
 ## v1.1.0 (release candidate, local; not published)
 - Supersedes the v1.0.1 errata draft and includes it.
 - Contains all evidence cited by the final camera-ready text: supplementary tables

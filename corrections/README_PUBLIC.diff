@@ -1,0 +1,30 @@
+--- README.md@7d6fb24
++++ README.md@proposed
+@@ -1,7 +1,8 @@
+ # Artifact — From Frame to Episode: Evidence-Preserving Alert Mediation for Selective Inference in Vehicular Edge Systems
+->[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24956529.svg)](https://doi.org/10.5281/zenodo.24956529)
+-> **Version matching the published paper:
+-> ** the artifact that corresponds to the final
++
++[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24956529.svg)](https://doi.org/10.5281/zenodo.24956529)
++
++> **Version matching the published paper:** the artifact that corresponds to the final
+ > UCC 2026 paper (camera-ready, paper 3998) is tag
+ > [`v1.1.0`](https://github.com/angelabalbarello/ucc2026-fromframe-artifact/tree/v1.1.0)
+ > (commit `88f577e`, branch `release/v1.1.0-candidate`). It contains every result cited
+@@ -11,6 +12,15 @@
+ > [`studies/ev1-sc1-reselection`](https://github.com/angelabalbarello/ucc2026-fromframe-artifact/tree/studies/ev1-sc1-reselection)
+ > (commit `d8079fd`).
+ >
++> **Correction in preparation (not released):** a candidate after v1.1.0 fixes the age used
++> by the EAML forced-refresh rule, which was bounded by the window length. The fix does not
++> change any result of the paper (W = 8; re-executed with 0 changed episodes). It changes the
++> EV1 mediation configurations with W = 4, where the refresh was unreachable. Until it is
++> released, v1.1.0 remains the version of record.
++>
++> **EV2 (in preparation):** a follow-up study on the provenance of the evidence behind each
++> alert is being prepared from the EV1 code. It has not been run on its final seeds.
++>
+ > This `main` branch keeps the version attached to the submission, unchanged. Branch
+ > `release/v1.0.0` (commit `6c753ec`) is the earlier camera-ready release.
+ 

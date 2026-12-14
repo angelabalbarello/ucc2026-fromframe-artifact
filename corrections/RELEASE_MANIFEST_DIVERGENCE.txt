@@ -1,0 +1,6 @@
+# Entries of RELEASE_MANIFEST.sha256 (v1.1.0) whose files differ in this candidate. Verified with sha256sum -c on 2026-12-14.
+# All other 141 entries match. New files are listed in CANDIDATE_MANIFEST.sha256.
+CHANGELOG.md
+artifact/edge_runtime/eaml.py
+artifact/edge_runtime/policy_state.py
+artifact/tests/test_integrity.py

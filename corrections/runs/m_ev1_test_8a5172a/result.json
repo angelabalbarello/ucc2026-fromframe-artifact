@@ -1,0 +1,1003 @@
+{
+ "env": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "started": "2026-12-14T07:54:55-0300",
+  "candidate_head": "8a5172a781a77663350164cdd28d4a38a9d9ffff",
+  "runtime_dirty": false,
+  "eaml_sha256": "1630a82ea520c69964a6eeeff33c7853cf78c23bef71535755c8bd273f7f3747",
+  "policy_sha256": "da3781cc4bbd70cca77d2faa43d2ba9d14887120e57d03f4a01ba1a66c893b5c",
+  "set": "test",
+  "seeds": [
+   13001,
+   13002,
+   13003,
+   13004,
+   13005,
+   13006,
+   13007,
+   13008,
+   13009,
+   13010,
+   13011,
+   13012,
+   13013,
+   13014,
+   13015,
+   13016,
+   13017,
+   13018,
+   13019,
+   13020
+  ],
+  "configs": [
+   "M068",
+   "M092",
+   "M108",
+   "M124"
+  ],
+  "ev1_root_head": "d8079fd75654b98b8576a7abae801fe021c147ce",
+  "reanalysis_of_published": true
+ },
+ "before_vs_historical_mismatches": [],
+ "summary": {
+  "M068": {
+   "window_truncated": {
+    "coverage": 0.9987499999999999,
+    "coverage_ci95": [
+     0.9978035484313357,
+     0.9996964515686642
+    ],
+    "coverage_abrupt": 0.9995833333333334,
+    "coverage_abrupt_ci95": [
+     0.9990070721590749,
+     1.0001595945075918
+    ],
+    "coverage_progressive": 0.9979166666666667,
+    "coverage_progressive_ci95": [
+     0.9963013722771923,
+     0.9995319610561411
+    ],
+    "delay_s": 1.6340598050764579,
+    "delay_s_ci95": [
+     1.6198570890279587,
+     1.648262521124957
+    ],
+    "alerts_per_trip": 2.818125,
+    "alerts_per_trip_ci95": [
+     2.7792555752539267,
+     2.8569944247460737
+    ],
+    "off_required_per_trip": 0.043541666666666666,
+    "off_required_per_trip_ci95": [
+     0.027826575633495842,
+     0.05925675769983749
+    ],
+    "off_normal_per_trip": 0.0,
+    "off_normal_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_attention_per_trip": 0.0,
+    "off_attention_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_borderline_per_trip": 0.043541666666666666,
+    "off_borderline_per_trip_ci95": [
+     0.027826575633495842,
+     0.05925675769983749
+    ],
+    "off_critical_preonset_per_trip": 0.0,
+    "off_critical_preonset_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "repeats_in_required_per_trip": 0.7770833333333333,
+    "repeats_in_required_per_trip_ci95": [
+     0.7452782242473666,
+     0.8088884424193001
+    ],
+    "redundant_class_per_trip": 0.7418750000000001,
+    "redundant_class_per_trip_ci95": [
+     0.7174651615416354,
+     0.7662848384583647
+    ],
+    "executions_per_episode": 42.59366319444444,
+    "executions_per_episode_ci95": [
+     42.312856690362146,
+     42.87446969852673
+    ],
+    "forced_requests_per_trip": 0.0,
+    "forced_requests_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "forced_not_otherwise_per_trip": 0.0,
+    "forced_not_otherwise_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "alerts_per_trip_u90": 2.850747552911883,
+    "sar": 0.023434612256967545,
+    "dominant_reused_frac": 0.0854587122052192,
+    "n_alerts": 13527,
+    "n_clusters": 240,
+    "n_required": 9600,
+    "n_detected": 9588
+   },
+   "since_last_compute": {
+    "coverage": 0.9987499999999999,
+    "coverage_ci95": [
+     0.9978035484313357,
+     0.9996964515686642
+    ],
+    "coverage_abrupt": 0.9995833333333334,
+    "coverage_abrupt_ci95": [
+     0.9990070721590749,
+     1.0001595945075918
+    ],
+    "coverage_progressive": 0.9979166666666667,
+    "coverage_progressive_ci95": [
+     0.9963013722771923,
+     0.9995319610561411
+    ],
+    "delay_s": 1.6340598050764579,
+    "delay_s_ci95": [
+     1.6198570890279587,
+     1.648262521124957
+    ],
+    "alerts_per_trip": 2.8170833333333336,
+    "alerts_per_trip_ci95": [
+     2.7781955607668363,
+     2.855971105899831
+    ],
+    "off_required_per_trip": 0.043541666666666666,
+    "off_required_per_trip_ci95": [
+     0.027826575633495842,
+     0.05925675769983749
+    ],
+    "off_normal_per_trip": 0.0,
+    "off_normal_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_attention_per_trip": 0.0,
+    "off_attention_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_borderline_per_trip": 0.043541666666666666,
+    "off_borderline_per_trip_ci95": [
+     0.027826575633495842,
+     0.05925675769983749
+    ],
+    "off_critical_preonset_per_trip": 0.0,
+    "off_critical_preonset_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "repeats_in_required_per_trip": 0.7760416666666666,
+    "repeats_in_required_per_trip_ci95": [
+     0.7443147967538409,
+     0.8077685365794923
+    ],
+    "redundant_class_per_trip": 0.74375,
+    "redundant_class_per_trip_ci95": [
+     0.719555160580554,
+     0.767944839419446
+    ],
+    "executions_per_episode": 42.61529513888889,
+    "executions_per_episode_ci95": [
+     42.33355900332441,
+     42.89703127445337
+    ],
+    "forced_requests_per_trip": 0.42291666666666666,
+    "forced_requests_per_trip_ci95": [
+     0.39596128281662624,
+     0.4498720505167071
+    ],
+    "forced_not_otherwise_per_trip": 0.24125000000000002,
+    "forced_not_otherwise_per_trip_ci95": [
+     0.22282001138160423,
+     0.2596799886183958
+    ],
+    "alerts_per_trip_u90": 2.849721285308787,
+    "sar": 0.014494897204555539,
+    "dominant_reused_frac": 0.08290193758319775,
+    "n_alerts": 13522,
+    "n_clusters": 240,
+    "n_required": 9600,
+    "n_detected": 9588
+   },
+   "paired_after_minus_before": {
+    "coverage": {
+     "n": 240,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "coverage_abrupt": {
+     "n": 240,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "coverage_progressive": {
+     "n": 240,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "delay_s": {
+     "n": 240,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "alerts_per_trip": {
+     "n": 240,
+     "mean": -0.001041666666666665,
+     "ci95": [
+      -0.003241243395210428,
+      0.0011579100618770981
+     ]
+    },
+    "off_required_per_trip": {
+     "n": 240,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "executions_per_episode": {
+     "n": 240,
+     "mean": 0.02163194444444431,
+     "ci95": [
+      0.01959307500235693,
+      0.023670813886531694
+     ]
+    },
+    "forced_requests_per_trip": {
+     "n": 240,
+     "mean": 0.42291666666666666,
+     "ci95": [
+      0.39596128281662624,
+      0.4498720505167071
+     ]
+    }
+   }
+  },
+  "M092": {
+   "window_truncated": {
+    "coverage": 0.9997916666666666,
+    "coverage_ci95": [
+     0.9995035360795375,
+     1.0000797972537958
+    ],
+    "coverage_abrupt": 1.0,
+    "coverage_abrupt_ci95": [
+     1.0,
+     1.0
+    ],
+    "coverage_progressive": 0.9995833333333334,
+    "coverage_progressive_ci95": [
+     0.9990070721590749,
+     1.0001595945075918
+    ],
+    "delay_s": 1.7010427795584044,
+    "delay_s_ci95": [
+     1.6869068169390726,
+     1.7151787421777362
+    ],
+    "alerts_per_trip": 2.6993749999999994,
+    "alerts_per_trip_ci95": [
+     2.668697013759312,
+     2.730052986240687
+    ],
+    "off_required_per_trip": 0.00625,
+    "off_required_per_trip_ci95": [
+     0.0028695631115955808,
+     0.00963043688840442
+    ],
+    "off_normal_per_trip": 0.0,
+    "off_normal_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_attention_per_trip": 0.0,
+    "off_attention_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_borderline_per_trip": 0.00625,
+    "off_borderline_per_trip_ci95": [
+     0.0028695631115955808,
+     0.00963043688840442
+    ],
+    "off_critical_preonset_per_trip": 0.0,
+    "off_critical_preonset_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "repeats_in_required_per_trip": 0.6935416666666667,
+    "repeats_in_required_per_trip_ci95": [
+     0.6638509609612067,
+     0.7232323723721268
+    ],
+    "redundant_class_per_trip": 0.9658333333333334,
+    "redundant_class_per_trip_ci95": [
+     0.932986234009585,
+     0.9986804326570818
+    ],
+    "executions_per_episode": 42.59366319444444,
+    "executions_per_episode_ci95": [
+     42.312856690362146,
+     42.87446969852673
+    ],
+    "forced_requests_per_trip": 0.0,
+    "forced_requests_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "forced_not_otherwise_per_trip": 0.0,
+    "forced_not_otherwise_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "alerts_per_trip_u90": 2.725122595594862,
+    "sar": 0.024542718221810603,
+    "dominant_reused_frac": 0.08134599058424018,
+    "n_alerts": 12957,
+    "n_clusters": 240,
+    "n_required": 9600,
+    "n_detected": 9598
+   },
+   "since_last_compute": {
+    "coverage": 0.9997916666666666,
+    "coverage_ci95": [
+     0.9995035360795375,
+     1.0000797972537958
+    ],
+    "coverage_abrupt": 1.0,
+    "coverage_abrupt_ci95": [
+     1.0,
+     1.0
+    ],
+    "coverage_progressive": 0.9995833333333334,
+    "coverage_progressive_ci95": [
+     0.9990070721590749,
+     1.0001595945075918
+    ],
+    "delay_s": 1.7010427795584044,
+    "delay_s_ci95": [
+     1.6869068169390726,
+     1.7151787421777362
+    ],
+    "alerts_per_trip": 2.6991666666666663,
+    "alerts_per_trip_ci95": [
+     2.6684151680430794,
+     2.729918165290253
+    ],
+    "off_required_per_trip": 0.00625,
+    "off_required_per_trip_ci95": [
+     0.0028695631115955808,
+     0.00963043688840442
+    ],
+    "off_normal_per_trip": 0.0,
+    "off_normal_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_attention_per_trip": 0.0,
+    "off_attention_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_borderline_per_trip": 0.00625,
+    "off_borderline_per_trip_ci95": [
+     0.0028695631115955808,
+     0.00963043688840442
+    ],
+    "off_critical_preonset_per_trip": 0.0,
+    "off_critical_preonset_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "repeats_in_required_per_trip": 0.6933333333333332,
+    "repeats_in_required_per_trip_ci95": [
+     0.6635785853051865,
+     0.72308808136148
+    ],
+    "redundant_class_per_trip": 0.9662499999999999,
+    "redundant_class_per_trip_ci95": [
+     0.9333348787679845,
+     0.9991651212320154
+    ],
+    "executions_per_episode": 42.61529513888889,
+    "executions_per_episode_ci95": [
+     42.33355900332441,
+     42.89703127445337
+    ],
+    "forced_requests_per_trip": 0.42291666666666666,
+    "forced_requests_per_trip_ci95": [
+     0.39596128281662624,
+     0.4498720505167071
+    ],
+    "forced_not_otherwise_per_trip": 0.24125000000000002,
+    "forced_not_otherwise_per_trip_ci95": [
+     0.22282001138160423,
+     0.2596799886183958
+    ],
+    "alerts_per_trip_u90": 2.7249759601543198,
+    "sar": 0.015128125964803951,
+    "dominant_reused_frac": 0.07888237110219204,
+    "n_alerts": 12956,
+    "n_clusters": 240,
+    "n_required": 9600,
+    "n_detected": 9598
+   },
+   "paired_after_minus_before": {
+    "coverage": {
+     "n": 240,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "coverage_abrupt": {
+     "n": 240,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "coverage_progressive": {
+     "n": 240,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "delay_s": {
+     "n": 240,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "alerts_per_trip": {
+     "n": 240,
+     "mean": -0.00020833333333333814,
+     "ci95": [
+      -0.0022540963090839773,
+      0.001837429642417301
+     ]
+    },
+    "off_required_per_trip": {
+     "n": 240,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "executions_per_episode": {
+     "n": 240,
+     "mean": 0.02163194444444431,
+     "ci95": [
+      0.01959307500235693,
+      0.023670813886531694
+     ]
+    },
+    "forced_requests_per_trip": {
+     "n": 240,
+     "mean": 0.42291666666666666,
+     "ci95": [
+      0.39596128281662624,
+      0.4498720505167071
+     ]
+    }
+   }
+  },
+  "M108": {
+   "window_truncated": {
+    "coverage": 0.9833333333333332,
+    "coverage_ci95": [
+     0.9807998981522343,
+     0.985866768514432
+    ],
+    "coverage_abrupt": 0.9997916666666666,
+    "coverage_abrupt_ci95": [
+     0.9993833333333333,
+     1.0002
+    ],
+    "coverage_progressive": 0.9668749999999999,
+    "coverage_progressive_ci95": [
+     0.9618026939290627,
+     0.9719473060709372
+    ],
+    "delay_s": 1.7453649646135256,
+    "delay_s_ci95": [
+     1.7294237353542594,
+     1.7613061938727919
+    ],
+    "alerts_per_trip": 2.466041666666667,
+    "alerts_per_trip_ci95": [
+     2.4440584153144154,
+     2.4880249180189185
+    ],
+    "off_required_per_trip": 0.0,
+    "off_required_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_normal_per_trip": 0.0,
+    "off_normal_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_attention_per_trip": 0.0,
+    "off_attention_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_borderline_per_trip": 0.0,
+    "off_borderline_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_critical_preonset_per_trip": 0.0,
+    "off_critical_preonset_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "repeats_in_required_per_trip": 0.49937499999999996,
+    "repeats_in_required_per_trip_ci95": [
+     0.47593691431229235,
+     0.5228130856877076
+    ],
+    "redundant_class_per_trip": 1.2627083333333333,
+    "redundant_class_per_trip_ci95": [
+     1.228868084406823,
+     1.2965485822598437
+    ],
+    "executions_per_episode": 42.59366319444444,
+    "executions_per_episode_ci95": [
+     42.312856690362146,
+     42.87446969852673
+    ],
+    "forced_requests_per_trip": 0.0,
+    "forced_requests_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "forced_not_otherwise_per_trip": 0.0,
+    "forced_not_otherwise_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "alerts_per_trip_u90": 2.4844918954801636,
+    "sar": 0.02145813973135085,
+    "dominant_reused_frac": 0.0663174790909859,
+    "n_alerts": 11837,
+    "n_clusters": 240,
+    "n_required": 9600,
+    "n_detected": 9440
+   },
+   "since_last_compute": {
+    "coverage": 0.9833333333333332,
+    "coverage_ci95": [
+     0.9807998981522343,
+     0.985866768514432
+    ],
+    "coverage_abrupt": 0.9997916666666666,
+    "coverage_abrupt_ci95": [
+     0.9993833333333333,
+     1.0002
+    ],
+    "coverage_progressive": 0.9668749999999999,
+    "coverage_progressive_ci95": [
+     0.9618026939290627,
+     0.9719473060709372
+    ],
+    "delay_s": 1.7452836063701607,
+    "delay_s_ci95": [
+     1.7293640478695251,
+     1.7612031648707962
+    ],
+    "alerts_per_trip": 2.465416666666667,
+    "alerts_per_trip_ci95": [
+     2.4433995958468486,
+     2.4874337374864854
+    ],
+    "off_required_per_trip": 0.0,
+    "off_required_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_normal_per_trip": 0.0,
+    "off_normal_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_attention_per_trip": 0.0,
+    "off_attention_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_borderline_per_trip": 0.0,
+    "off_borderline_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_critical_preonset_per_trip": 0.0,
+    "off_critical_preonset_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "repeats_in_required_per_trip": 0.49875,
+    "repeats_in_required_per_trip_ci95": [
+     0.4752374260619161,
+     0.522262573938084
+    ],
+    "redundant_class_per_trip": 1.2625,
+    "redundant_class_per_trip_ci95": [
+     1.2285720315486515,
+     1.2964279684513484
+    ],
+    "executions_per_episode": 42.61529513888889,
+    "executions_per_episode_ci95": [
+     42.33355900332441,
+     42.89703127445337
+    ],
+    "forced_requests_per_trip": 0.42291666666666666,
+    "forced_requests_per_trip_ci95": [
+     0.39596128281662624,
+     0.4498720505167071
+    ],
+    "forced_not_otherwise_per_trip": 0.24125000000000002,
+    "forced_not_otherwise_per_trip_ci95": [
+     0.22282001138160423,
+     0.2596799886183958
+    ],
+    "alerts_per_trip_u90": 2.4838952796761573,
+    "sar": 0.012759844515801927,
+    "dominant_reused_frac": 0.06481324995774886,
+    "n_alerts": 11834,
+    "n_clusters": 240,
+    "n_required": 9600,
+    "n_detected": 9440
+   },
+   "paired_after_minus_before": {
+    "coverage": {
+     "n": 240,
+     "mean": 0.0,
+     "ci95": [
+      -0.00040918669546232246,
+      0.00040918669546232246
+     ]
+    },
+    "coverage_abrupt": {
+     "n": 240,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "coverage_progressive": {
+     "n": 240,
+     "mean": 0.0,
+     "ci95": [
+      -0.000818373390924644,
+      0.000818373390924644
+     ]
+    },
+    "delay_s": {
+     "n": 240,
+     "mean": -8.135824336482078e-05,
+     "ci95": [
+      -0.0006547500590411219,
+      0.0004920335723114802
+     ]
+    },
+    "alerts_per_trip": {
+     "n": 240,
+     "mean": -0.0006250000000000052,
+     "ci95": [
+      -0.002669398451352872,
+      0.0014193984513528614
+     ]
+    },
+    "off_required_per_trip": {
+     "n": 240,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "executions_per_episode": {
+     "n": 240,
+     "mean": 0.02163194444444431,
+     "ci95": [
+      0.01959307500235693,
+      0.023670813886531694
+     ]
+    },
+    "forced_requests_per_trip": {
+     "n": 240,
+     "mean": 0.42291666666666666,
+     "ci95": [
+      0.39596128281662624,
+      0.4498720505167071
+     ]
+    }
+   }
+  },
+  "M124": {
+   "window_truncated": {
+    "coverage": 0.8711458333333333,
+    "coverage_ci95": [
+     0.8640076191246432,
+     0.8782840475420234
+    ],
+    "coverage_abrupt": 0.88875,
+    "coverage_abrupt_ci95": [
+     0.878778513978709,
+     0.8987214860212911
+    ],
+    "coverage_progressive": 0.8535416666666666,
+    "coverage_progressive_ci95": [
+     0.8430630046932717,
+     0.8640203286400616
+    ],
+    "delay_s": 1.8047090436197455,
+    "delay_s_ci95": [
+     1.786217308286677,
+     1.823200778952814
+    ],
+    "alerts_per_trip": 1.9691666666666667,
+    "alerts_per_trip_ci95": [
+     1.9554681781842151,
+     1.9828651551491183
+    ],
+    "off_required_per_trip": 0.0,
+    "off_required_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_normal_per_trip": 0.0,
+    "off_normal_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_attention_per_trip": 0.0,
+    "off_attention_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_borderline_per_trip": 0.0,
+    "off_borderline_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_critical_preonset_per_trip": 0.0,
+    "off_critical_preonset_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "repeats_in_required_per_trip": 0.22687500000000002,
+    "repeats_in_required_per_trip_ci95": [
+     0.2118646928427374,
+     0.24188530715726264
+    ],
+    "redundant_class_per_trip": 0.9727083333333333,
+    "redundant_class_per_trip_ci95": [
+     0.9606564421125852,
+     0.9847602245540814
+    ],
+    "executions_per_episode": 42.59366319444444,
+    "executions_per_episode_ci95": [
+     42.312856690362146,
+     42.87446969852673
+    ],
+    "forced_requests_per_trip": 0.0,
+    "forced_requests_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "forced_not_otherwise_per_trip": 0.0,
+    "forced_not_otherwise_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "alerts_per_trip_u90": 1.9806636123572958,
+    "sar": 0.011955141768937791,
+    "dominant_reused_frac": 0.03628861616589082,
+    "n_alerts": 9452,
+    "n_clusters": 240,
+    "n_required": 9600,
+    "n_detected": 8363
+   },
+   "since_last_compute": {
+    "coverage": 0.8717708333333333,
+    "coverage_ci95": [
+     0.8645056206160798,
+     0.8790360460505867
+    ],
+    "coverage_abrupt": 0.8897916666666668,
+    "coverage_abrupt_ci95": [
+     0.8797104172566186,
+     0.8998729160767149
+    ],
+    "coverage_progressive": 0.85375,
+    "coverage_progressive_ci95": [
+     0.8432804964024649,
+     0.8642195035975351
+    ],
+    "delay_s": 1.8041317265428305,
+    "delay_s_ci95": [
+     1.7856710944504375,
+     1.8225923586352235
+    ],
+    "alerts_per_trip": 1.9691666666666667,
+    "alerts_per_trip_ci95": [
+     1.9554681781842151,
+     1.9828651551491183
+    ],
+    "off_required_per_trip": 0.0,
+    "off_required_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_normal_per_trip": 0.0,
+    "off_normal_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_attention_per_trip": 0.0,
+    "off_attention_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_borderline_per_trip": 0.0,
+    "off_borderline_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "off_critical_preonset_per_trip": 0.0,
+    "off_critical_preonset_per_trip_ci95": [
+     0.0,
+     0.0
+    ],
+    "repeats_in_required_per_trip": 0.225625,
+    "repeats_in_required_per_trip_ci95": [
+     0.2104135843478112,
+     0.24083641565218877
+    ],
+    "redundant_class_per_trip": 0.9727083333333333,
+    "redundant_class_per_trip_ci95": [
+     0.9606564421125852,
+     0.9847602245540814
+    ],
+    "executions_per_episode": 42.61529513888889,
+    "executions_per_episode_ci95": [
+     42.33355900332441,
+     42.89703127445337
+    ],
+    "forced_requests_per_trip": 0.42291666666666666,
+    "forced_requests_per_trip_ci95": [
+     0.39596128281662624,
+     0.4498720505167071
+    ],
+    "forced_not_otherwise_per_trip": 0.24125000000000002,
+    "forced_not_otherwise_per_trip_ci95": [
+     0.22282001138160423,
+     0.2596799886183958
+    ],
+    "alerts_per_trip_u90": 1.9806636123572958,
+    "sar": 0.008358019466779517,
+    "dominant_reused_frac": 0.03523063901819721,
+    "n_alerts": 9452,
+    "n_clusters": 240,
+    "n_required": 9600,
+    "n_detected": 8369
+   },
+   "paired_after_minus_before": {
+    "coverage": {
+     "n": 240,
+     "mean": 0.0006249999999999991,
+     "ci95": [
+      -0.00028653167417621846,
+      0.0015365316741762169
+     ]
+    },
+    "coverage_abrupt": {
+     "n": 240,
+     "mean": 0.0010416666666666667,
+     "ci95": [
+      -0.0004277542249968738,
+      0.002511087558330207
+     ]
+    },
+    "coverage_progressive": {
+     "n": 240,
+     "mean": 0.0002083333333333335,
+     "ci95": [
+      -0.0008739506504580559,
+      0.001290617317124723
+     ]
+    },
+    "delay_s": {
+     "n": 240,
+     "mean": -0.000577317076914959,
+     "ci95": [
+      -0.0020190565112752916,
+      0.0008644223574453736
+     ]
+    },
+    "alerts_per_trip": {
+     "n": 240,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "off_required_per_trip": {
+     "n": 240,
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "executions_per_episode": {
+     "n": 240,
+     "mean": 0.02163194444444431,
+     "ci95": [
+      0.01959307500235693,
+      0.023670813886531694
+     ]
+    },
+    "forced_requests_per_trip": {
+     "n": 240,
+     "mean": 0.42291666666666666,
+     "ci95": [
+      0.39596128281662624,
+      0.4498720505167071
+     ]
+    }
+   }
+  }
+ },
+ "episodes_changed": {
+  "M068": 1707,
+  "M092": 1707,
+  "M108": 1712,
+  "M124": 1718
+ },
+ "alerts_changed": {
+  "M068": 285,
+  "M092": 288,
+  "M108": 244,
+  "M124": 124
+ },
+ "elapsed_s": 347.4
+}
